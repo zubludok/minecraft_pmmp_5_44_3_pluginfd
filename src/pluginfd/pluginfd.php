@@ -91,7 +91,7 @@ class pluginfd extends PluginBase{
 			"marble_e" 		=> ["name" => "Marble_e", 		"hardness" => 1.5, "gravity" => false,	"voxel"=>"cuber"],
 			"marble_f" 		=> ["name" => "Marble_f", 		"hardness" => 1.5, "gravity" => false,	"voxel"=>"cuber"],*/
 			
-			"quartzites_a" 	=> ["name" => "Quartzites_a", 	"hardness" => 1.5, "gravity" => false,	"voxel"=>"layeredvs"],/*
+			"quartzites_a" 	=> ["name" => "Quartzites_a", 	"hardness" => 1.5, "gravity" => false,	"voxel"=>"layeredvn, layeredvw"],/*
 			"quartzites_b" 	=> ["name" => "Quartzites_b", 	"hardness" => 1.5, "gravity" => false,	"voxel"=>"cuber"],
 			"quartzites_c" 	=> ["name" => "Quartzites_c", 	"hardness" => 1.5, "gravity" => false,	"voxel"=>"cuber"],
 			"quartzites_d" 	=> ["name" => "Quartzites_d", 	"hardness" => 1.5, "gravity" => false,	"voxel"=>"cuber"],

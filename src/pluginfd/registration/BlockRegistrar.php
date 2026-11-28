@@ -34,16 +34,22 @@ final class BlockRegistrar{
         $progress?->__invoke("Начало регистрации семейства {$family}. Всего блоков: {$total}");
         foreach($materials as $materialKey=>$materialData){
             $progress?->__invoke("Обработка материала: {$materialKey}");
-            $voxelType=strtolower(trim((string)($materialData["voxel"]??"")));
-            if($voxelType===""){
-                throw new \InvalidArgumentException("Voxel type is not defined for material: ".$materialKey);
-            }
+			$voxelTypes=array_values(array_unique(array_filter(
+				array_map("trim",explode(",",strtolower((string)($materialData["voxel"]??"")))),
+				static fn(string $type):bool=>$type!==""
+			)));
+
+			if($voxelTypes===[]){
+				throw new \InvalidArgumentException("Voxel type is not defined for material: ".$materialKey);
+			}
+
+			foreach($voxelTypes as $voxelType){
+				VoxelCatalog::getProfile($voxelType);
+			}
 			$placement=isset($materialData["placement"])?strtolower(trim((string)$materialData["placement"])):null;
 			if($placement!==null && !in_array($placement,["block","icon"],true)){
 				throw new \InvalidArgumentException("Unknown placement type: ".$placement);
 			}
-            $profile=VoxelCatalog::getProfile($voxelType);
-			$voxelTypes=$voxelType==="layeredvs"?["layeredvn","layeredvw"]:[$voxelType];
 			foreach($voxelTypes as $voxelType){
 				$profile=VoxelCatalog::getProfile($voxelType);
 				$geometry=$profile["geometry"];

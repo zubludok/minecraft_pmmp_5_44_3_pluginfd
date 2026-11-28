@@ -48,7 +48,7 @@ final class VoxelCatalog{
         return self::PROFILES[$type];
     }
 
-	public static function getTypes(): array{
-		return [...array_keys(self::PROFILES),"layeredvs"];
+	public static function getTypes():array{
+		return array_keys(self::PROFILES);
 	}
 }
