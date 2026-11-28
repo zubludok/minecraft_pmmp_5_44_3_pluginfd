@@ -14,104 +14,65 @@ use pocketmine\math\Vector3;
 
 final class ConfiguredBlockInteraction{
 
-    public function handle(PlayerInteractEvent $event): void{
-        $block=$event->getBlock();
-        $player=$event->getPlayer();
-        $item=$event->getItem();
-
-        if(!$block instanceof ConfiguredBlock){
-            return;
-        }
-
-        if(!$block->hasBones()){
-            return;
-        }
-
-        $action=$event->getAction();
-
-        // ЛКМ: удаляем кость.
-        if($action===PlayerInteractEvent::LEFT_CLICK_BLOCK){
-            $event->cancel();
-
-            $bit=$this->getBoneBit($event,$player);
-
-            if($bit===null || !$block->canRemoveBone($bit)){
-                return;
-            }
-
-            $mask=$block->getMask();
-            $newMask=$mask&~(1<<$bit);
-
-            if($newMask===0){
-                $player->getWorld()->setBlock(
-                    $block->getPosition(),
-                    VanillaBlocks::AIR()
-                );
-
-                $player->sendMessage("§cVoxel block removed");
-                return;
-            }
-
+	public function handle(PlayerInteractEvent $event): void{
+		$block=$event->getBlock();
+		$player=$event->getPlayer();
+		$item=$event->getItem();
+		if(!$block instanceof ConfiguredBlock || !$block->hasBones()){
+			return;
+		}
+		$action=$event->getAction();
+		if($action===PlayerInteractEvent::LEFT_CLICK_BLOCK){
+			$event->cancel();
+			$type=$block->getVoxelType();
+			if($type==="layered"){
+				$this->handleLayered($block,$player,$event->getFace());
+				return;
+			}
+			if($type==="layeredvn" || $type==="layeredvw"){
+				$this->handleVerticalLayered($block,$player,$event->getFace());
+				return;
+			}
+			$bit=$this->getBoneBit($event,$player);
+			if($bit===null || !$block->canRemoveBone($bit)){
+				return;
+			}
+			$newMask=$block->getMask()&~(1<<$bit);
+			if($newMask===0){
+				$player->getWorld()->setBlock($block->getPosition(),VanillaBlocks::AIR());
+				return;
+			}
 			$newBlock=clone $block;
 			$newBlock->setMask($newMask);
-
-            $player->getWorld()->setBlock(
-                $block->getPosition(),
-                $newBlock
-            );
-
-            $player->sendMessage("§cRemoved bone: §f".$bit);
-            return;
-        }
-
-        if($action!==PlayerInteractEvent::RIGHT_CLICK_BLOCK){
-            return;
-        }
-
-        $materialItem=match($block->getMaterialKey()){
-            "sand","sand_white","sand_beige","sand_orange"=>VanillaBlocks::SAND()->asItem(),
-            "dirt"=>VanillaBlocks::DIRT()->asItem(),
-            "stone"=>VanillaBlocks::STONE()->asItem(),
-            default=>null
-        };
-
-        if($materialItem===null){
-            return;
-        }
-
-        if(!$item->equals($materialItem)){
-            return;
-        }
-
-        $bit=$this->getBoneBit($event,$player);
-
-        if($bit===null){
-            return;
-        }
-
-        $mask=$block->getMask();
-
-        if(($mask&(1<<$bit))!==0){
-            return;
-        }
-
-        $event->cancel();
-
+			$player->getWorld()->setBlock($block->getPosition(),$newBlock);
+			return;
+		}
+		if($action!==PlayerInteractEvent::RIGHT_CLICK_BLOCK){
+			return;
+		}
+		$materialItem=match($block->getMaterialKey()){
+			"sand","sand_white","sand_beige","sand_orange"=>VanillaBlocks::SAND()->asItem(),
+			"dirt"=>VanillaBlocks::DIRT()->asItem(),
+			"stone"=>VanillaBlocks::STONE()->asItem(),
+			default=>null
+		};
+		if($materialItem===null || !$item->equals($materialItem)){
+			return;
+		}
+		$bit=$this->getBoneBit($event,$player);
+		if($bit===null){
+			return;
+		}
+		$mask=$block->getMask();
+		if(($mask&(1<<$bit))!==0){
+			return;
+		}
+		$event->cancel();
 		$newBlock=clone $block;
-
-		$newMask=$block->getVoxelType()==="cuber"
-			?(1<<$bit)
-			:($mask|(1<<$bit));
-
+		$newMask=$block->getVoxelType()==="cuber"?(1<<$bit):($mask|(1<<$bit));
 		$newBlock->setMask($newMask);
-
-        $player->getWorld()->setBlock(
-            $block->getPosition(),
-            $newBlock
-        );
-
-        $player->sendMessage("§aAdded bone: §f".$bit);
-    }
+		$player->getWorld()->setBlock($block->getPosition(),$newBlock);
+	}
 
 	private function getBoneBit(
 		PlayerInteractEvent $event,
@@ -126,7 +87,6 @@ final class ConfiguredBlockInteraction{
 		){
 			$touch=$event->getTouchVector();
 			$upper=$touch->y>=0.5;
-
 			$side=match($player->getHorizontalFacing()){
 				Facing::NORTH=>0,
 				Facing::EAST=>1,
@@ -134,7 +94,6 @@ final class ConfiguredBlockInteraction{
 				Facing::WEST=>3,
 				default=>0
 			};
-
 			return ($upper?4:0)+$side;
 		}
 		// Для слоистых блоков сверху и снизу выбираем
@@ -145,31 +104,25 @@ final class ConfiguredBlockInteraction{
 		){
 			$mask=$block->getMask();
 			$count=$block->getBoneCount();
-
 			if($face===Facing::UP){
 				for($bit=$count-1;$bit>=0;--$bit){
 					if(($mask&(1<<$bit))!==0){
 						return $bit;
 					}
 				}
-
 				return null;
 			}
-
 			if($face===Facing::DOWN){
 				for($bit=0;$bit<$count;++$bit){
 					if(($mask&(1<<$bit))!==0){
 						return $bit;
 					}
 				}
-
 				return null;
 			}
 		}
-
 		if($event->getAction()===PlayerInteractEvent::RIGHT_CLICK_BLOCK){
 			$touch=$event->getTouchVector();
-
 			$hit=new Vector3(
 				$position->x+$touch->x,
 				$position->y+$touch->y,
@@ -181,18 +134,15 @@ final class ConfiguredBlockInteraction{
 				$position,
 				$face
 			);
-
 			if($hit===null){
 				return null;
 			}
 		}
-
 		$bit=$block->getBoneBitAt(
 			$hit->x-$position->x,
 			$hit->y-$position->y,
 			$hit->z-$position->z
 		);
-
 		if(
 			$bit===null ||
 			$event->getAction()!==PlayerInteractEvent::LEFT_CLICK_BLOCK
@@ -203,7 +153,6 @@ final class ConfiguredBlockInteraction{
 		if(($block->getMask()&(1<<$bit))!==0){
 			return $bit;
 		}
-
 		return $this->getFallbackBoneBit($block,$bit,$face);
 	}
 
@@ -214,7 +163,6 @@ final class ConfiguredBlockInteraction{
     ): ?Vector3{
         $origin=$player->getEyePos();
         $direction=$player->getDirectionVector();
-
         $plane=match($face){
             Facing::DOWN=>["y",$position->y],
             Facing::UP=>["y",$position->y+1],
@@ -224,30 +172,23 @@ final class ConfiguredBlockInteraction{
             Facing::EAST=>["x",$position->x+1],
             default=>null
         };
-
         if($plane===null){
             return null;
         }
-
         [$axis,$coordinate]=$plane;
         $component=$direction->{$axis};
-
         if(abs($component)<0.000001){
             return null;
         }
-
         $distance=($coordinate-$origin->{$axis})/$component;
-
         if($distance<0){
             return null;
         }
-
         $hit=$origin->add(
             $direction->x*$distance,
             $direction->y*$distance,
             $direction->z*$distance
         );
-
         if(
             $hit->x<$position->x-0.0001 ||
             $hit->x>$position->x+1.0001 ||
@@ -258,9 +199,99 @@ final class ConfiguredBlockInteraction{
         ){
             return null;
         }
-
         return $hit;
     }
+	
+	private function handleLayered(
+		ConfiguredBlock $block,
+		Player $player,
+		int $face
+	): void{
+		$mask=$block->getMask();
+		// Удар снизу: снимаем пары 0-1, затем 2-3.
+		if($face===Facing::DOWN){
+			if($mask===15){
+				$removeMask=3;
+			}elseif($mask===12){
+				$removeMask=12;
+			}else{
+				$player->getWorld()->setBlock($block->getPosition(),VanillaBlocks::AIR());
+				return;
+			}
+			if(($mask&$removeMask)!==$removeMask){
+				$player->getWorld()->setBlock($block->getPosition(),VanillaBlocks::AIR());
+				return;
+			}
+			$newMask=$mask&~$removeMask;
+			if($newMask===0){
+				$player->getWorld()->setBlock($block->getPosition(),VanillaBlocks::AIR());
+				return;
+			}
+			$newBlock=clone $block;
+			$newBlock->setMask($newMask);
+			$player->getWorld()->setBlock($block->getPosition(),$newBlock);
+			return;
+		}
+		// Сверху и с боковых стенок снимаем сверху вниз.
+		$bit=null;
+		for($i=$block->getBoneCount()-1;$i>=0;--$i){
+			if(($mask&(1<<$i))!==0){
+				$bit=$i;
+				break;
+			}
+		}
+		if($bit===null || $bit===0){
+			$player->getWorld()->setBlock($block->getPosition(),VanillaBlocks::AIR());
+			return;
+		}
+		$newBlock=clone $block;
+		$newBlock->setMask($mask&~(1<<$bit));
+		$player->getWorld()->setBlock($block->getPosition(),$newBlock);
+	}
+
+	private function handleVerticalLayered(
+		ConfiguredBlock $block,
+		Player $player,
+		int $face
+	): void{
+		$type=$block->getVoxelType();
+		if($type==="layeredvn"){
+			$reverse=$face===Facing::EAST;
+			$forward=$face===Facing::WEST;
+		}else{
+			$reverse=$face===Facing::SOUTH;
+			$forward=$face===Facing::NORTH;
+		}
+		// Остальные стороны считаются ударом сверху.
+		if(!$reverse && !$forward){
+			$forward=true;
+		}
+		$mask=$block->getMask();
+		if($forward){
+			$bit=match($mask){
+				15=>0,
+				14=>1,
+				12=>2,
+				default=>null
+			};
+		}else{
+			$bit=match($mask){
+				15=>3,
+				7=>2,
+				3=>1,
+				default=>null
+			};
+		}
+		// Неверная сторона или закончилась последовательность.
+		if($bit===null){
+			$player->getWorld()->setBlock($block->getPosition(),VanillaBlocks::AIR());
+			return;
+		}
+		$newMask=$mask&~(1<<$bit);
+		$newBlock=clone $block;
+		$newBlock->setMask($newMask);
+		$player->getWorld()->setBlock($block->getPosition(),$newBlock);
+	}
 	
 	private function getFallbackBoneBit(
 		ConfiguredBlock $block,
@@ -269,7 +300,6 @@ final class ConfiguredBlockInteraction{
 	): ?int{
 		$type=$block->getVoxelType();
 		$fallback=null;
-
 		if($type==="cubev"){
 			if($face===Facing::UP){
 				$fallback=$bit+4;

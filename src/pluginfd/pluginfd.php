@@ -31,8 +31,7 @@ class pluginfd extends PluginBase{
 
     protected function onEnable(): void{
 		$materials = [
-			"grass" 		=> ["name" => "Grass", 			"hardness" => 0.5, "gravity" => false,	"voxel"=>"cubev"]/* ,
-			"stone" 		=> ["name" => "Stone", 			"hardness" => 1.5, "gravity" => false,	"voxel"=>"cubev"],
+			"grass" 		=> ["name" => "Grass", 			"hardness" => 0.5, "gravity" => false,	"voxel"=>"cube"],/* 
 			"dirt" 			=> ["name" => "Dirt", 			"hardness" => 0.5, "gravity" => false,	"voxel"=>"cubev"],
 			"sand_white" 	=> ["name" => "Sand White", 	"hardness" => 0.2, "gravity" => true,	"voxel"=>"cubev"],
  			"sand_beige" 	=> ["name" => "Sand Beige", 	"hardness" => 0.2, "gravity" => true,	"voxel"=>"cubev"],
@@ -90,14 +89,14 @@ class pluginfd extends PluginBase{
 			"marble_c" 		=> ["name" => "Marble_c", 		"hardness" => 1.5, "gravity" => false,	"voxel"=>"cuber"],
 			"marble_d" 		=> ["name" => "Marble_d", 		"hardness" => 1.5, "gravity" => false,	"voxel"=>"cuber"],
 			"marble_e" 		=> ["name" => "Marble_e", 		"hardness" => 1.5, "gravity" => false,	"voxel"=>"cuber"],
-			"marble_f" 		=> ["name" => "Marble_f", 		"hardness" => 1.5, "gravity" => false,	"voxel"=>"cuber"],
+			"marble_f" 		=> ["name" => "Marble_f", 		"hardness" => 1.5, "gravity" => false,	"voxel"=>"cuber"],*/
 			
-			"quartzites_a" 	=> ["name" => "Йuartzites_a", 	"hardness" => 1.5, "gravity" => false,	"voxel"=>"cuber"],
-			"quartzites_b" 	=> ["name" => "Йuartzites_b", 	"hardness" => 1.5, "gravity" => false,	"voxel"=>"cuber"],
-			"quartzites_c" 	=> ["name" => "Йuartzites_c", 	"hardness" => 1.5, "gravity" => false,	"voxel"=>"cuber"],
-			"quartzites_d" 	=> ["name" => "Йuartzites_d", 	"hardness" => 1.5, "gravity" => false,	"voxel"=>"cuber"],
-			"quartzites_e" 	=> ["name" => "Йuartzites_e", 	"hardness" => 1.5, "gravity" => false,	"voxel"=>"cuber"],
-			"quartzites_f" 	=> ["name" => "Йuartzites_f", 	"hardness" => 1.5, "gravity" => false,	"voxel"=>"cuber"],
+			"quartzites_a" 	=> ["name" => "Quartzites_a", 	"hardness" => 1.5, "gravity" => false,	"voxel"=>"layeredvs"],/*
+			"quartzites_b" 	=> ["name" => "Quartzites_b", 	"hardness" => 1.5, "gravity" => false,	"voxel"=>"cuber"],
+			"quartzites_c" 	=> ["name" => "Quartzites_c", 	"hardness" => 1.5, "gravity" => false,	"voxel"=>"cuber"],
+			"quartzites_d" 	=> ["name" => "Quartzites_d", 	"hardness" => 1.5, "gravity" => false,	"voxel"=>"cuber"],
+			"quartzites_e" 	=> ["name" => "Quartzites_e", 	"hardness" => 1.5, "gravity" => false,	"voxel"=>"cuber"],
+			"quartzites_f" 	=> ["name" => "Quartzites_f", 	"hardness" => 1.5, "gravity" => false,	"voxel"=>"cuber"],
 			
 			"shales_a" 		=> ["name" => "Shales_a", 		"hardness" => 1.5, "gravity" => false,	"voxel"=>"layered"],
 			"shales_b" 		=> ["name" => "Shales_b", 		"hardness" => 1.5, "gravity" => false,	"voxel"=>"layered"],
@@ -109,9 +108,9 @@ class pluginfd extends PluginBase{
 			"tuff_b" 		=> ["name" => "Tuff_b", 		"hardness" => 0.3, "gravity" => false,	"voxel"=>"cubev"],
 			"tuff_c" 		=> ["name" => "Tuff_c", 		"hardness" => 0.3, "gravity" => false,	"voxel"=>"cubev"],
 			"tuff_d" 		=> ["name" => "Tuff_d", 		"hardness" => 0.3, "gravity" => false,	"voxel"=>"cubev"],
-			"tuff_e" 		=> ["name" => "Tuff_e", 		"hardness" => 0.3, "gravity" => false,	"voxel"=>"cubev"],
+			"tuff_e" 		=> ["name" => "Tuff_e", 		"hardness" => 0.3, "gravity" => false,	"voxel"=>"cubev"],*/
 			
-			"ferrum" 		=> ["name" => "Ferrum", 		"hardness" => 1.5, "gravity" => false,	"voxel"=>"cubev"] */
+			"ferrum" 		=> ["name" => "Ferrum", 		"hardness" => 1.5, "gravity" => false,	"voxel"=>"cube"] 
 		];
 		
 		$resourceMaterials=[

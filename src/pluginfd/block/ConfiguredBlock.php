@@ -103,22 +103,15 @@ final class ConfiguredBlock extends Block implements BlockComponents,BlockPermut
         $this->addComponent(new CollisionBoxComponent(false));
     }
 
-    public function getCurrentStates(): array{
-        return [$this->mask];
-    }
-
-    public function serializeState(BlockStateWriter $out): void{
-        $out->writeInt(self::STATE_MASK,$this->mask);
-    }
+    public function getCurrentStates(): array{return [$this->mask];}
+    public function serializeState(BlockStateWriter $out): void{$out->writeInt(self::STATE_MASK,$this->mask);}
 
     public function deserializeState(BlockStateReader $in): void{
         $this->mask=$in->readBoundedInt(self::STATE_MASK,0,$this->maxMask);
         $this->collisionBoxes=null;
     }
 
-    public function getMask(): int{
-        return $this->mask;
-    }
+    public function getMask(): int{return $this->mask;}
 
     public function isBoneVisible(int $bit): bool{
         if($bit<0 || $bit>=$this->boneCount){
@@ -145,7 +138,7 @@ final class ConfiguredBlock extends Block implements BlockComponents,BlockPermut
 		if($this->boneCount===0){
 			return null;
 		}
-		if($this->voxelType==="layered" || $this->voxelType==="layered_half" || $this->voxelType==="layeredv"){
+		if($this->voxelType==="layered" || $this->voxelType==="layered_half"){
 			if($y>=1.0){
 				return $this->getOuterLayerBit(true);
 			}
@@ -156,39 +149,29 @@ final class ConfiguredBlock extends Block implements BlockComponents,BlockPermut
 		$x=max(0.0,min(0.999999,$x));
 		$y=max(0.0,min(0.999999,$y));
 		$z=max(0.0,min(0.999999,$z));
-		
-		$east=$x<0.5;
+		if($this->voxelType==="layeredvn"){return min(3,(int)floor($z*4));}
+		if($this->voxelType==="layeredvw"){return min(3,(int)floor($x*4));}
 		$south=$z>=0.5;
-		
-		// Порядок: NW, SW, NE, SE.
-		$corner=!$east?($south?1:0):($south?3:2);
-		$columnEast=$x>=0.5;
-		$columnCorner=!$columnEast?($south?1:0):($south?3:2);
+		$corner=match(true){
+			$x<0.5 && !$south=>0,
+			$x<0.5 && $south=>1,
+			$x>=0.5 && !$south=>2,
+			default=>3
+		};
 		return match($this->voxelType){
 			"cubev"=>($y>=7/16?0:4)+$corner,
-			
 			"cuber"=>$this->getActiveBoneBit(),
-			
 			"layered"=>
 				$y<4/16?0:
 				($y<8/16?1:
-				($y<11/16?2:3)),
-				
-			"layered_half"=>
-				$y<7/16?0:1,
-				
-			"layeredv"=>
-				$y<4/16?0:
-				($y<8/16?1:
-				($y<11/16?2:3)),
-
-			"columnar"=>match($columnCorner){
+				($y<12/16?2:3)),
+			"layered_half"=>$y<7/16?0:1,
+			"columnar"=>match($corner){
 				0=>3,
 				1=>2,
 				2=>0,
 				3=>1
 			},
-
 			default=>null
 		};
 	}
@@ -212,27 +195,27 @@ final class ConfiguredBlock extends Block implements BlockComponents,BlockPermut
 	}
 	
     /* Для слоистых блоков разрешено снимать только крайние слои. */
-    public function canRemoveBone(int $bit): bool{
-        if($bit<0 || $bit>=$this->boneCount){
-            return false;
-        }
-        if(($this->mask&(1<<$bit))===0){
-            return false;
-        }
-        if($this->voxelType!=="layered" && $this->voxelType!=="layered_half" && $this->voxelType!=="layeredv"){
-            return true;
-        }
-        $lowest=null;
-        $highest=null;
-        for($i=0;$i<$this->boneCount;++$i){
-            if(($this->mask&(1<<$i))!==0){
-                $lowest??=$i;
-                $highest=$i;
-            }
-        }
+	public function canRemoveBone(int $bit): bool{
+		if($bit<0 || $bit>=$this->boneCount){
+			return false;
+		}
+		if(($this->mask&(1<<$bit))===0){
+			return false;
+		}
+		if($this->voxelType!=="layered" && $this->voxelType!=="layered_half"){
+			return true;
+		}
+		$lowest=null;
+		$highest=null;
+		for($i=0;$i<$this->boneCount;++$i){
+			if(($this->mask&(1<<$i))!==0){
+				$lowest??=$i;
+				$highest=$i;
+			}
+		}
+		return $bit===$lowest || $bit===$highest;
+	}
 
-        return $bit===$lowest || $bit===$highest;
-    }
 
     /* Координаты части блока в системе Bedrock: X/Z -8..8, Y 0..16.
      * @return array{float,float,float,float,float,float} */
@@ -248,14 +231,14 @@ final class ConfiguredBlock extends Block implements BlockComponents,BlockPermut
 				[0,4],
 				[4,8],
 				[8,12],
-				[10,14]
+				[12,16]
 			];
 			return [-8,$bounds[$bit][0],-8,8,$bounds[$bit][1],8];
 		}
 		if($this->voxelType==="layered_half"){
 			$bounds=[
 				[0,8],
-				[6,14]
+				[8,16]
 			];
 
 			return [-8,$bounds[$bit][0],-8,8,$bounds[$bit][1],8];
@@ -265,9 +248,17 @@ final class ConfiguredBlock extends Block implements BlockComponents,BlockPermut
 				[0,4],
 				[4,8],
 				[8,12],
-				[10,14]
+				[12,16]
 			];
 			return [-8,$bounds[$bit][0],-8,8,$bounds[$bit][1],8];
+		}
+		if($this->voxelType==="layeredvn"){
+			$minZ=-8+$bit*4;
+			return [-8,0,$minZ,8,16,$minZ+4];
+		}
+		if($this->voxelType==="layeredvw"){
+			$minX=-8+$bit*4;
+			return [$minX,0,-8,$minX+4,16,8];
 		}
 		if($this->voxelType==="columnar"){
 			$corner=match($bit){

@@ -27,9 +27,13 @@ final class VoxelCatalog{
             "geometry"=>"geometry.voxel.layered_half",
             "bones"=>["ba","bb"]
         ],
-        "layeredv"=>[
-            "geometry"=>"geometry.voxel.layeredv",
-            "bones"=>["ba","bb","bc","bd","be","bf","bg","bh"]
+        "layeredvn"=>[
+            "geometry"=>"geometry.voxel.layeredvn",
+            "bones"=>["ba","bb","bc","bd"]
+        ],
+        "layeredvw"=>[
+            "geometry"=>"geometry.voxel.layeredvw",
+            "bones"=>["ba","bb","bc","bd"]
         ],
         "columnar"=>[
             "geometry"=>"geometry.voxel.columnar",
@@ -44,7 +48,7 @@ final class VoxelCatalog{
         return self::PROFILES[$type];
     }
 
-    public static function getTypes(): array{
-        return array_keys(self::PROFILES);
-    }
+	public static function getTypes(): array{
+		return [...array_keys(self::PROFILES),"layeredvs"];
+	}
 }
