@@ -100,7 +100,8 @@ final class ResourceBlockRegistrar{
                         );
                     },
                     $blockIdentifier,
-                    new CreativeInventoryInfo(CreativeInventoryInfo::CATEGORY_ALL)
+                    new CreativeInventoryInfo(
+					$placement===null?CreativeInventoryInfo::CATEGORY_CONSTRUCTION:CreativeInventoryInfo::CATEGORY_ALL)
                 );
 				
 				BlockCatalog::register($blockIdentifier,[

@@ -82,47 +82,22 @@ final class ConfiguredBlock extends Block implements BlockComponents,BlockPermut
 		$this->initPermutations();
 	}
 
-    protected function describeBlockOnlyState(RuntimeDataDescriber $w): void{
-        $w->int(max(1,$this->boneCount),$this->mask);
-    }
-
-    public function hasGravity(): bool{
-        return $this->gravity;
-    }
-
-    public function getMaterialKey(): string{
-        return $this->materialKey;
-    }
-
-    public function getVoxelType(): string{
-        return $this->voxelType;
-    }
-
-    public function getBoneCount(): int{
-        return $this->boneCount;
-    }
-
-    public function hasBones(): bool{
-        return $this->boneCount>0;
-    }
-
-    public function getMaxMask(): int{
-        return $this->maxMask;
-    }
-
-    private function initStates(): void{
-        $this->addState(new BlockState(self::STATE_MASK,range(0,$this->maxMask)));
-    }
+    protected function describeBlockOnlyState(RuntimeDataDescriber $w): void{$w->int(max(1,$this->boneCount),$this->mask);}
+    public function hasGravity(): bool{return $this->gravity;}
+    public function getMaterialKey(): string{return $this->materialKey;}
+    public function getVoxelType(): string{return $this->voxelType;}
+    public function getBoneCount(): int{return $this->boneCount;}
+    public function hasBones(): bool{return $this->boneCount>0;}
+    public function getMaxMask(): int{return $this->maxMask;}
+    private function initStates(): void{$this->addState(new BlockState(self::STATE_MASK,range(0,$this->maxMask)));}
 
     /* @param Material[] $materials */
     private function initComponents(string $geometry,array $materials): void{
         $boneVisibility=[];
-
         foreach($this->bones as $bit=>$bone){
             $divisor=1<<$bit;
             $boneVisibility[$bone]="math.mod(math.floor(q.block_state('".self::STATE_MASK."') / ".$divisor."), 2) == 1";
         }
-
         $this->addComponent(new GeometryComponent($geometry,$boneVisibility));
         $this->addComponent(new MaterialInstancesComponent($materials));
         $this->addComponent(new CollisionBoxComponent(false));
@@ -156,56 +131,42 @@ final class ConfiguredBlock extends Block implements BlockComponents,BlockPermut
         if($mask<0 || $mask>$this->maxMask){
             throw new \InvalidArgumentException("Voxel mask must be between 0 and ".$this->maxMask);
         }
-
         // Для обычного куба маска всегда означает цельный блок.
         if($this->boneCount===0 && $mask!==1){
             throw new \InvalidArgumentException("Cube voxel mask must be 1");
         }
-
         $this->mask=$mask;
         $this->collisionBoxes=null;
         return $this;
     }
 
-    /**
-     * Возвращает бит кости по локальным координатам внутри блока.
-     */
+    /* Возвращает бит кости по локальным координатам внутри блока. */
 	public function getBoneBitAt(float $x,float $y,float $z): ?int{
 		if($this->boneCount===0){
 			return null;
 		}
-
-		if($this->voxelType==="layered" || $this->voxelType==="layered_half"){
+		if($this->voxelType==="layered" || $this->voxelType==="layered_half" || $this->voxelType==="layeredv"){
 			if($y>=1.0){
 				return $this->getOuterLayerBit(true);
 			}
-
 			if($y<=0.0){
 				return $this->getOuterLayerBit(false);
 			}
 		}
-
 		$x=max(0.0,min(0.999999,$x));
 		$y=max(0.0,min(0.999999,$y));
 		$z=max(0.0,min(0.999999,$z));
-
+		
 		$east=$x<0.5;
 		$south=$z>=0.5;
-
+		
 		// Порядок: NW, SW, NE, SE.
-		$corner=!$east
-			?($south?1:0)
-			:($south?3:2);
-			
+		$corner=!$east?($south?1:0):($south?3:2);
 		$columnEast=$x>=0.5;
-
-		$columnCorner=!$columnEast
-			?($south?1:0)
-			:($south?3:2);
-			
+		$columnCorner=!$columnEast?($south?1:0):($south?3:2);
 		return match($this->voxelType){
 			"cubev"=>($y>=7/16?0:4)+$corner,
-				
+			
 			"cuber"=>$this->getActiveBoneBit(),
 			
 			"layered"=>
@@ -250,25 +211,19 @@ final class ConfiguredBlock extends Block implements BlockComponents,BlockPermut
 		return null;
 	}
 	
-    /**
-     * Для слоистых блоков разрешено снимать только крайние слои.
-     */
+    /* Для слоистых блоков разрешено снимать только крайние слои. */
     public function canRemoveBone(int $bit): bool{
         if($bit<0 || $bit>=$this->boneCount){
             return false;
         }
-
         if(($this->mask&(1<<$bit))===0){
             return false;
         }
-
         if($this->voxelType!=="layered" && $this->voxelType!=="layered_half" && $this->voxelType!=="layeredv"){
             return true;
         }
-
         $lowest=null;
         $highest=null;
-
         for($i=0;$i<$this->boneCount;++$i){
             if(($this->mask&(1<<$i))!==0){
                 $lowest??=$i;
@@ -297,6 +252,14 @@ final class ConfiguredBlock extends Block implements BlockComponents,BlockPermut
 			];
 			return [-8,$bounds[$bit][0],-8,8,$bounds[$bit][1],8];
 		}
+		if($this->voxelType==="layered_half"){
+			$bounds=[
+				[0,8],
+				[6,14]
+			];
+
+			return [-8,$bounds[$bit][0],-8,8,$bounds[$bit][1],8];
+		}
 		if($this->voxelType==="layeredv"){
 			$bounds=[
 				[0,4],
@@ -306,16 +269,6 @@ final class ConfiguredBlock extends Block implements BlockComponents,BlockPermut
 			];
 			return [-8,$bounds[$bit][0],-8,8,$bounds[$bit][1],8];
 		}
-
-		if($this->voxelType==="layered_half"){
-			$bounds=[
-				[0,8],
-				[6,14]
-			];
-
-			return [-8,$bounds[$bit][0],-8,8,$bounds[$bit][1],8];
-		}
-
 		if($this->voxelType==="columnar"){
 			$corner=match($bit){
 				0=>2,
@@ -323,10 +276,8 @@ final class ConfiguredBlock extends Block implements BlockComponents,BlockPermut
 				2=>1,
 				3=>0
 			};
-
 			$east=$corner>=2;
 			$south=$corner===1 || $corner===3;
-
 			return [
 				$east?0:-8,
 				0,
@@ -365,14 +316,11 @@ final class ConfiguredBlock extends Block implements BlockComponents,BlockPermut
 
     protected function recalculateCollisionBoxes(): array{
         $boxes=[];
-
         for($bit=0;$bit<$this->boneCount;++$bit){
             if(($this->mask&(1<<$bit))===0){
                 continue;
             }
-
             [$minX,$minY,$minZ,$maxX,$maxY,$maxZ]=$this->getBoneBounds($bit);
-
             $boxes[]=new AxisAlignedBB(
                 ($minX+8)/16,
                 $minY/16,
@@ -382,11 +330,9 @@ final class ConfiguredBlock extends Block implements BlockComponents,BlockPermut
                 ($maxZ+8)/16
             );
         }
-
         if($this->boneCount===0 && $this->mask!==0){
             $boxes[]=new AxisAlignedBB(0,0,0,1,1,1);
         }
-
         return $boxes;
     }
 
@@ -394,14 +340,11 @@ final class ConfiguredBlock extends Block implements BlockComponents,BlockPermut
         for($mask=0;$mask<=$this->maxMask;++$mask){
             $collision=new CollisionBoxComponent($mask!==0);
             $boxes=[];
-
             for($bit=0;$bit<$this->boneCount;++$bit){
                 if(($mask&(1<<$bit))===0){
                     continue;
                 }
-
                 [$minX,$minY,$minZ,$maxX,$maxY,$maxZ]=$this->getBoneBounds($bit);
-
                 $boxes[]=new Box(
                     new Vector3($minX,$minY,$minZ),
                     new Vector3(
@@ -411,28 +354,21 @@ final class ConfiguredBlock extends Block implements BlockComponents,BlockPermut
                     )
                 );
             }
-
             if($this->boneCount===0 && $mask!==0){
                 $boxes[]=new Box(
                     new Vector3(-8,0,-8),
                     new Vector3(16,16,16)
                 );
             }
-
             if($boxes!==[]){
                 $collision->addBoxes($boxes);
             }
-
             $condition="q.block_state('".self::STATE_MASK."') == ".$mask;
-
             $liquid=new LiquidDetectionComponent(
                 true,
                 LiquidDetectionComponent::LIQUID_WATER,
-                $mask===$this->maxMask
-                    ?LiquidDetectionComponent::BLOCKING
-                    :LiquidDetectionComponent::NO_REACTION
+                $mask===$this->maxMask?LiquidDetectionComponent::BLOCKING:LiquidDetectionComponent::NO_REACTION
             );
-
             $this->addPermutation(new BlockPermutation($condition,[$collision,$liquid]));
         }
     }
@@ -443,7 +379,6 @@ final class ConfiguredBlock extends Block implements BlockComponents,BlockPermut
 				return $bit;
 			}
 		}
-
 		return null;
 	}
 }

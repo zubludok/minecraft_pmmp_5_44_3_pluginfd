@@ -134,6 +134,7 @@ final class ConfiguredResourceBlock extends Block implements BlockComponents, Bl
 		}
 		// Отдельная центральная кость залежи.
 		$boneVisibility[self::RESOURCE_BONE] = "q.block_state('" . self::STATE_RESOURCE . "') == true";
+		$this->addComponent(new LiquidDetectionComponent(true,LiquidDetectionComponent::LIQUID_WATER,LiquidDetectionComponent::NO_REACTION));
 		$this->addComponent(new GeometryComponent($geometry, $boneVisibility));
 		$this->addComponent(new MaterialInstancesComponent($materials));
 		$this->addComponent(new CollisionBoxComponent(false));
@@ -196,39 +197,56 @@ final class ConfiguredResourceBlock extends Block implements BlockComponents, Bl
     }
 
 	private function initPermutations(): void{
-		for($mask = 0; $mask <= 255; ++$mask){
-			$collision = new CollisionBoxComponent($mask !== 0);
-			if($mask !== 0){
-				$boxes = [];
-				for($bit = 0; $bit < 8; ++$bit){
-					if(($mask & (1 << $bit)) === 0){
+		for($mask=0;$mask<=255;++$mask){
+			$collision=new CollisionBoxComponent($mask!==0);
+
+			if($mask!==0){
+				$boxes=[];
+
+				for($bit=0;$bit<8;++$bit){
+					if(($mask&(1<<$bit))===0){
 						continue;
 					}
-					$upper = $bit < 4;
-					$corner = $bit % 4;
-					$east = $corner === 2 || $corner === 3;
-					$south = $corner === 1 || $corner === 3;
-					$minX = $east ? 0 : -8;
-					$maxX = $east ? 8 : 0;
-					$minY = $upper ? 8 : 0;
-					$maxY = $upper ? 16 : 8;
-					$minZ = $south ? 0 : -8;
-					$maxZ = $south ? 8 : 0;
-					$boxes[] = new Box(
-						new Vector3($minX, $minY, $minZ),
-						new Vector3($maxX - $minX,$maxY - $minY,$maxZ - $minZ)
+
+					$upper=$bit<4;
+					$corner=$bit%4;
+					$east=$corner===2 || $corner===3;
+					$south=$corner===1 || $corner===3;
+
+					$minX=$east?0:-8;
+					$maxX=$east?8:0;
+					$minY=$upper?8:0;
+					$maxY=$upper?16:8;
+					$minZ=$south?0:-8;
+					$maxZ=$south?8:0;
+
+					$boxes[]=new Box(
+						new Vector3($minX,$minY,$minZ),
+						new Vector3(
+							$maxX-$minX,
+							$maxY-$minY,
+							$maxZ-$minZ
+						)
 					);
 				}
+
 				$collision->addBoxes($boxes);
 			}
-			$condition = "q.block_state('" . self::STATE_MASK . "') == " . $mask;
-			$liquid = new LiquidDetectionComponent(
-				true,
-				LiquidDetectionComponent::LIQUID_WATER,
-				$mask === 255 ? LiquidDetectionComponent::BLOCKING : LiquidDetectionComponent::NO_REACTION
-			);
 
-			$this->addPermutation(new BlockPermutation($condition,[$collision, $liquid]));
+			$condition="q.block_state('".self::STATE_MASK."') == ".$mask;
+			$components=[$collision];
+
+			if($mask===255){
+				$components[]=new LiquidDetectionComponent(
+					true,
+					LiquidDetectionComponent::LIQUID_WATER,
+					LiquidDetectionComponent::BLOCKING
+				);
+			}
+
+			$this->addPermutation(
+				new BlockPermutation($condition,$components)
+			);
 		}
 	}
 	
