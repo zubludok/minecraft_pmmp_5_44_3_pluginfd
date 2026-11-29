@@ -138,11 +138,16 @@ final class ConfiguredBlockInteraction{
 				return null;
 			}
 		}
-		$bit=$block->getBoneBitAt(
-			$hit->x-$position->x,
-			$hit->y-$position->y,
-			$hit->z-$position->z
-		);
+		$localX=$hit->x-$position->x;
+		$localY=$hit->y-$position->y;
+		$localZ=$hit->z-$position->z;
+		if(
+			$block->getVoxelType()==="columnar" &&
+			$event->getAction()===PlayerInteractEvent::LEFT_CLICK_BLOCK
+		){
+			return $this->getColumnarBoneBit($block,$localX,$localZ,$face);
+		}
+		$bit=$block->getBoneBitAt($localX,$localY,$localZ);
 		if(
 			$bit===null ||
 			$event->getAction()!==PlayerInteractEvent::LEFT_CLICK_BLOCK
@@ -352,5 +357,28 @@ final class ConfiguredBlockInteraction{
 		}
 
 		return $fallback;
+	}
+	
+	private function getColumnarBoneBit(
+		ConfiguredBlock $block,
+		float $x,
+		float $z,
+		int $face
+	): ?int{
+		$north=$z<0.5;
+		$east=$x>=0.5;
+		$candidates=match($face){
+			Facing::EAST=>$north?[0,3]:[1,2],
+			Facing::WEST=>$north?[3,0]:[2,1],
+			Facing::NORTH=>$east?[0,1]:[3,2],
+			Facing::SOUTH=>$east?[1,0]:[2,3],
+			default=>[]
+		};
+		foreach($candidates as $bit){
+			if($block->isBoneVisible($bit)){
+				return $bit;
+			}
+		}
+		return null;
 	}
 }

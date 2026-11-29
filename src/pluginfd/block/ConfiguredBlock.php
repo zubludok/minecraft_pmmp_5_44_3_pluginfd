@@ -153,9 +153,9 @@ final class ConfiguredBlock extends Block implements BlockComponents,BlockPermut
 		if($this->voxelType==="layeredvw"){return min(3,(int)floor($x*4));}
 		$south=$z>=0.5;
 		$corner=match(true){
-			$x<0.5 && !$south=>0,
-			$x<0.5 && $south=>1,
-			$x>=0.5 && !$south=>2,
+			$x>=0.5 && !$south=>0,
+			$x>=0.5 && $south=>1,
+			$x<0.5 && !$south=>2,
 			default=>3
 		};
 		return match($this->voxelType){
@@ -244,12 +244,12 @@ final class ConfiguredBlock extends Block implements BlockComponents,BlockPermut
 			return [-8,$bounds[$bit][0],-8,8,$bounds[$bit][1],8];
 		}
 		if($this->voxelType==="layeredvn"){
-			$minZ=-8+$bit*4;
-			return [-8,0,$minZ,8,16,$minZ+4];
-		}
-		if($this->voxelType==="layeredvw"){
 			$minX=-8+$bit*4;
 			return [$minX,0,-8,$minX+4,16,8];
+		}
+		if($this->voxelType==="layeredvw"){
+			$minZ=-8+$bit*4;
+			return [-8,0,$minZ,8,16,$minZ+4];
 		}
 		if($this->voxelType==="columnar"){
 			$corner=match($bit){
