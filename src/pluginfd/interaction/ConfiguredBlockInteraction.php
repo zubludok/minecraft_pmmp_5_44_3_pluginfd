@@ -18,10 +18,20 @@ final class ConfiguredBlockInteraction{
 		$block=$event->getBlock();
 		$player=$event->getPlayer();
 		$item=$event->getItem();
-		if(!$block instanceof ConfiguredBlock || !$block->hasBones()){
+		if(!$block instanceof ConfiguredBlock){
 			return;
 		}
 		$action=$event->getAction();
+		if($block->getVoxelType()==="cube"){
+			if($action===PlayerInteractEvent::LEFT_CLICK_BLOCK){
+				$event->cancel();
+				$player->getWorld()->setBlock($block->getPosition(),VanillaBlocks::AIR());
+			}
+			return;
+		}
+		if(!$block->hasBones()){
+			return;
+		}
 		if($action===PlayerInteractEvent::LEFT_CLICK_BLOCK){
 			$event->cancel();
 			$type=$block->getVoxelType();
@@ -274,16 +284,16 @@ final class ConfiguredBlockInteraction{
 		$mask=$block->getMask();
 		if($forward){
 			$bit=match($mask){
-				15=>0,
-				14=>1,
-				12=>2,
+				15=>($type==="layeredvw"?3:0),
+				14=>($type==="layeredvw"?2:1),
+				12=>($type==="layeredvw"?1:2),
 				default=>null
 			};
 		}else{
 			$bit=match($mask){
-				15=>3,
-				7=>2,
-				3=>1,
+				15=>($type==="layeredvw"?0:3),
+				7=>($type==="layeredvw"?1:2),
+				3=>($type==="layeredvw"?2:1),
 				default=>null
 			};
 		}

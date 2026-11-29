@@ -9,6 +9,8 @@ use pluginfd\block\ConfiguredResourceBlock;
 use pocketmine\event\player\PlayerInteractEvent;
 use pocketmine\math\Vector3;
 use pocketmine\player\Player;
+use pocketmine\block\VanillaBlocks;
+use pocketmine\math\Facing;
 
 final class ConfiguredResourceBlockInteraction{
 
@@ -24,13 +26,18 @@ final class ConfiguredResourceBlockInteraction{
         }
 
         // Повреждённый блок дальше ломается обычным способом.
-        if($block->isDamaged()){
-            return;
-        }
+		if($block->isDamaged()){
+			$event->cancel();
+			$event->getPlayer()->getWorld()->setBlock(
+				$block->getPosition(),
+				VanillaBlocks::AIR()
+			);
+			return;
+		}
 
         $event->cancel();
 
-        $bit=$this->getNearestBoneHit($block,$event->getPlayer());
+        $bit=$this->getNearestBoneHit($block,$event->getPlayer(),$event->getFace());
 
         if($bit===null){
             return;
@@ -45,10 +52,11 @@ final class ConfiguredResourceBlockInteraction{
         );
     }
 
-    private function getNearestBoneHit(
-        ConfiguredResourceBlock $block,
-        Player $player
-    ): ?int{
+	private function getNearestBoneHit(
+		ConfiguredResourceBlock $block,
+		Player $player,
+		int $face
+	): ?int{
         $position=$block->getPosition();
         $origin=$player->getEyePos();
         $direction=$player->getDirectionVector();
@@ -81,8 +89,13 @@ final class ConfiguredResourceBlockInteraction{
                 $nearestBit=$bit;
             }
         }
-
-        return $nearestBit;
+		if($nearestBit===null){
+			return null;
+		}
+		if($face===Facing::EAST || $face===Facing::WEST){
+			$nearestBit^=2;
+		}
+		return $nearestBit;
     }
 
     private function rayBoxIntersection(
