@@ -243,15 +243,6 @@ final class ConfiguredBlock extends Block implements BlockComponents,BlockPermut
 
 			return [-8,$bounds[$bit][0],-8,8,$bounds[$bit][1],8];
 		}
-		if($this->voxelType==="layeredv"){
-			$bounds=[
-				[0,4],
-				[4,8],
-				[8,12],
-				[12,16]
-			];
-			return [-8,$bounds[$bit][0],-8,8,$bounds[$bit][1],8];
-		}
 		if($this->voxelType==="layeredvn"){
 			$minZ=-8+$bit*4;
 			return [-8,0,$minZ,8,16,$minZ+4];

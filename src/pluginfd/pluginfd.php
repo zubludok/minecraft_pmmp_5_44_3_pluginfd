@@ -37,23 +37,23 @@ class pluginfd extends PluginBase{
  			"sand_beige" 	=> ["name" => "Sand Beige", 	"hardness" => 0.2, "gravity" => true,	"voxel"=>"cubev"],
 			"sand_orange" 	=> ["name" => "Sand Orange", 	"hardness" => 0.2, "gravity" => true,	"voxel"=>"cubev"],
 			
-			"gravel" 		=> ["name" => "Gravel", 		"hardness" => 0.3, "gravity" => true,	"voxel"=>"cubev"],
+			"gravel" 		=> ["name" => "Gravel", 		"hardness" => 0.3, "gravity" => true,	"voxel"=>"cubev"],*/
 			
 			"sandstone_a" 	=> ["name" => "Sandstone_a", 	"hardness" => 1.5, "gravity" => false,	"voxel"=>"layered"],
-			"sandstone_b" 	=> ["name" => "Sandstone_b", 	"hardness" => 1.5, "gravity" => false,	"voxel"=>"layered"],
+			"sandstone_b" 	=> ["name" => "Sandstone_b", 	"hardness" => 1.5, "gravity" => false,	"voxel"=>"layered"],/* 
 			"sandstone_c" 	=> ["name" => "Sandstone_c", 	"hardness" => 1.5, "gravity" => false,	"voxel"=>"layered"],
 			"sandstone_d" 	=> ["name" => "Sandstone_d", 	"hardness" => 1.5, "gravity" => false,	"voxel"=>"layered"],
 			
 			"andesite_a" 	=> ["name" => "Andesite_a", 	"hardness" => 0.3, "gravity" => true,	"voxel"=>"cubev"],
 			"andesite_b" 	=> ["name" => "Andesite_b", 	"hardness" => 0.3, "gravity" => true,	"voxel"=>"cubev"],
 			"andesite_c" 	=> ["name" => "Andesite_c", 	"hardness" => 0.3, "gravity" => true,	"voxel"=>"cubev"],
-			"andesite_d" 	=> ["name" => "Andesite_d", 	"hardness" => 0.3, "gravity" => true,	"voxel"=>"cubev"],
+			"andesite_d" 	=> ["name" => "Andesite_d", 	"hardness" => 0.3, "gravity" => true,	"voxel"=>"cubev"],*/
 			
 			"basalt_a" 		=> ["name" => "Basalt_a", 		"hardness" => 1.5, "gravity" => false,	"voxel"=>"columnar"],
 			"basalt_b" 		=> ["name" => "Basalt_b", 		"hardness" => 1.5, "gravity" => false,	"voxel"=>"columnar"],
 			"basalt_c" 		=> ["name" => "Basalt_c", 		"hardness" => 1.5, "gravity" => false,	"voxel"=>"cubev"],
 			"basalt_d" 		=> ["name" => "Basalt_d", 		"hardness" => 1.5, "gravity" => false,	"voxel"=>"cubev"],
-			"basalt_e" 		=> ["name" => "Basalt_e", 		"hardness" => 1.5, "gravity" => false,	"voxel"=>"columnar"],
+			"basalt_e" 		=> ["name" => "Basalt_e", 		"hardness" => 1.5, "gravity" => false,	"voxel"=>"columnar"],/*
 			
 			"calcite_a" 	=> ["name" => "Calcite_a", 		"hardness" => 0.3, "gravity" => false,	"voxel"=>"cube"],
 			"calcite_b" 	=> ["name" => "Calcite_b", 		"hardness" => 0.3, "gravity" => false,	"voxel"=>"cube"],
@@ -96,9 +96,9 @@ class pluginfd extends PluginBase{
 			"quartzites_c" 	=> ["name" => "Quartzites_c", 	"hardness" => 1.5, "gravity" => false,	"voxel"=>"cuber"],
 			"quartzites_d" 	=> ["name" => "Quartzites_d", 	"hardness" => 1.5, "gravity" => false,	"voxel"=>"cuber"],
 			"quartzites_e" 	=> ["name" => "Quartzites_e", 	"hardness" => 1.5, "gravity" => false,	"voxel"=>"cuber"],
-			"quartzites_f" 	=> ["name" => "Quartzites_f", 	"hardness" => 1.5, "gravity" => false,	"voxel"=>"cuber"],
+			"quartzites_f" 	=> ["name" => "Quartzites_f", 	"hardness" => 1.5, "gravity" => false,	"voxel"=>"cuber"],*/
 			
-			"shales_a" 		=> ["name" => "Shales_a", 		"hardness" => 1.5, "gravity" => false,	"voxel"=>"layered"],
+			"shales_a" 		=> ["name" => "Shales_a", 		"hardness" => 1.5, "gravity" => false,	"voxel"=>"layered"],/*
 			"shales_b" 		=> ["name" => "Shales_b", 		"hardness" => 1.5, "gravity" => false,	"voxel"=>"layered"],
 			"shales_c" 		=> ["name" => "Shales_c", 		"hardness" => 1.5, "gravity" => false,	"voxel"=>"layered"],
 			"shales_d" 		=> ["name" => "Shales_d", 		"hardness" => 1.5, "gravity" => false,	"voxel"=>"layered"],
@@ -110,7 +110,7 @@ class pluginfd extends PluginBase{
 			"tuff_d" 		=> ["name" => "Tuff_d", 		"hardness" => 0.3, "gravity" => false,	"voxel"=>"cubev"],
 			"tuff_e" 		=> ["name" => "Tuff_e", 		"hardness" => 0.3, "gravity" => false,	"voxel"=>"cubev"],*/
 			
-			"ferrum" 		=> ["name" => "Ferrum", 		"hardness" => 1.5, "gravity" => false,	"voxel"=>"cube"] 
+			"res_ferrum_n" 		=> ["name" => "Ferrum_n", 	"hardness" => 1.5, "gravity" => false,	"voxel"=>"cube"] 
 		];
 		
 		$resourceMaterials=[
@@ -152,13 +152,13 @@ class pluginfd extends PluginBase{
 		);
 		
 		// Регистрация ресурсных воксельных блоков.
-/* 		ResourceBlockRegistrar::registerFamily(
+		ResourceBlockRegistrar::registerFamily(
 			"res",
 			$resourceMaterials,
 			ResourceVoxelCatalog::getVariants(),
 			$progress,
 			10
-		); */
+		);
 		
 		// Регистрция блоков дерева
 /* 		TreeBlockRegistrar::registerFamily(
