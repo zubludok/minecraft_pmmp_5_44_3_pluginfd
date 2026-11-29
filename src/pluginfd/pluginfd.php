@@ -33,8 +33,6 @@ class pluginfd extends PluginBase{
     protected function onEnable(): void{
 		$simpleMaterials = [
 			"grass"			=>["name"=>"Grass",			"hardness"=>0.5,	"gravity"=>false],
-			"granite_a"		=>["name"=>"Granite_a",		"hardness"=>1.5,	"gravity"=>false],
-			"granite_b"		=>["name"=>"Granite_b",		"hardness"=>2.0,	"gravity"=>false],
 			"sand_white"	=>["name"=>"Sand_white",	"hardness"=>0.2,	"gravity"=>true],
 			"sand_beige"	=>["name"=>"Sand_beige",	"hardness"=>0.2,	"gravity"=>true],
 			"sand_orange"	=>["name"=>"Sand_orange",	"hardness"=>0.2,	"gravity"=>true],
@@ -73,7 +71,6 @@ class pluginfd extends PluginBase{
 			"tuff_c"	=>["name"=>"Tuff_c",	"hardness"=>0.2,	"gravity"=>false],
 			"tuff_d"	=>["name"=>"Tuff_d",	"hardness"=>0.2,	"gravity"=>false],
 			"tuff_e"	=>["name"=>"Tuff_e",	"hardness"=>0.2,	"gravity"=>false],
-			"tuff_f"	=>["name"=>"Tuff_f",	"hardness"=>0.2,	"gravity"=>false],
 			
 			"res_ferrum_n"	=>["name"=>"Ferrum_n",	"hardness"=>0.2,	"gravity"=>false]
 		];
@@ -99,7 +96,6 @@ class pluginfd extends PluginBase{
 			"limestone_c" 	=>["name"=>"Limestone_c", 	"hardness"=>0.3, "gravity"=>false,	"voxel"=>"layered"],
 			"limestone_d" 	=>["name"=>"Limestone_d", 	"hardness"=>0.3, "gravity"=>false,	"voxel"=>"layered"],*/
 			
-			
 			"marble_a"	=>["name"=>"Marble_a",	"hardness"=>0.2,	"gravity"=>false,	"voxel"=>"cuber"],
 			"marble_b"	=>["name"=>"Marble_b",	"hardness"=>0.2,	"gravity"=>false,	"voxel"=>"cuber"],
 			"marble_c"	=>["name"=>"Marble_c",	"hardness"=>0.2,	"gravity"=>false,	"voxel"=>"cuber"],
@@ -107,8 +103,8 @@ class pluginfd extends PluginBase{
 			"marble_e"	=>["name"=>"Marble_e",	"hardness"=>0.2,	"gravity"=>false,	"voxel"=>"cuber"],
 			"marble_f"	=>["name"=>"Marble_f",	"hardness"=>0.2,	"gravity"=>false,	"voxel"=>"cuber"],
 			
-			"quartzites_a" 	=>["name"=>"Quartzites_a", 	"hardness"=>1.5, "gravity"=>false,	"voxel"=>"layeredvn, layeredvw"],/*
-			"quartzites_b" 	=>["name"=>"Quartzites_b", 	"hardness"=>1.5, "gravity"=>false,	"voxel"=>"layeredvn, layeredvw"],
+			"quartzites_a" 	=>["name"=>"Quartzites_a", 	"hardness"=>1.5, "gravity"=>false,	"voxel"=>"layeredvn, layeredvw"],
+			"quartzites_b" 	=>["name"=>"Quartzites_b", 	"hardness"=>1.5, "gravity"=>false,	"voxel"=>"layeredvn, layeredvw"],/*
 			"quartzites_c" 	=>["name"=>"Quartzites_c", 	"hardness"=>1.5, "gravity"=>false,	"voxel"=>"layeredvn, layeredvw"],
 			"quartzites_d" 	=>["name"=>"Quartzites_d", 	"hardness"=>1.5, "gravity"=>false,	"voxel"=>"layeredvn, layeredvw"],
 			"quartzites_e" 	=>["name"=>"Quartzites_e", 	"hardness"=>1.5, "gravity"=>false,	"voxel"=>"layeredvn, layeredvw"],

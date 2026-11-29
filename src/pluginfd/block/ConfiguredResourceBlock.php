@@ -246,7 +246,7 @@ final class ConfiguredResourceBlock extends Block implements BlockComponents,Blo
             }
 
             $this->addPermutation(new BlockPermutation(
-                "q.block_state('".self::STATE_MASK."') == ".$state,
+                "q.block_state('".self::STATE_MASK."') == ".$mask,
                 $components
             ));
         }
