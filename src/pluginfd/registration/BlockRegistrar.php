@@ -135,11 +135,6 @@ final class BlockRegistrar{
 					$progress?->__invoke("[{$family}] {$registered}/{$total} | {$materialKey} ({$voxelType}, {$placement}) | {$elapsed} сек.");
 				}
 			}
-            ++$registered;
-            if($logEvery>0 && $registered%$logEvery===0){
-                $elapsed=round(microtime(true)-$startTime,2);
-                $progress?->__invoke("[{$family}] {$registered}/{$total} | {$materialKey} ({$voxelType}, {$placement}) | {$elapsed} сек.");
-            }
         }
         $elapsed=round(microtime(true)-$startTime,2);
         $progress?->__invoke("Регистрация {$family} завершена: {$registered}/{$total}. Время: {$elapsed} сек.");
