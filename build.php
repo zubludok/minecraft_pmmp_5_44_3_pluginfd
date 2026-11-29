@@ -32,6 +32,7 @@ $filesToAdd = [
     'src/pluginfd/material/TreeMaterialCatalog.php',
     'src/pluginfd/registration/BlockRegistrar.php',
     'src/pluginfd/registration/ResourceBlockRegistrar.php',
+    'src/pluginfd/registration/SimpleBlockRegistrar.php',
     'src/pluginfd/registration/TreeBlockRegistrar.php',
     'src/pluginfd/variant/BlockVariantDefinition.php',
     'src/pluginfd/variant/ResourceVoxelCatalog.php',

@@ -45,6 +45,7 @@ final class ConfiguredBlock extends Block implements BlockComponents,BlockPermut
     private array $bones;
     private int $boneCount;
     private int $maxMask;
+	private array $allowedMasks;
 
     /* @param Material[] $materials */
 
@@ -66,9 +67,10 @@ final class ConfiguredBlock extends Block implements BlockComponents,BlockPermut
 		$profile=VoxelCatalog::getProfile($voxelType);
 		$this->bones=$profile["bones"];
 		$this->boneCount=count($this->bones);
+		$this->allowedMasks=$profile["masks"];
 
 		$this->maxMask=$this->boneCount===0?1:(1<<$this->boneCount)-1;
-		$this->mask=$voxelType==="cuber"?1:$this->maxMask;
+		$this->mask=match($voxelType){"cuber","layered_half"=>1,default=>$this->maxMask};
 
 		// Родительский конструктор вызывает describeBlockOnlyState().
 		parent::__construct(
@@ -89,7 +91,7 @@ final class ConfiguredBlock extends Block implements BlockComponents,BlockPermut
     public function getBoneCount(): int{return $this->boneCount;}
     public function hasBones(): bool{return $this->boneCount>0;}
     public function getMaxMask(): int{return $this->maxMask;}
-    private function initStates(): void{$this->addState(new BlockState(self::STATE_MASK,range(0,$this->maxMask)));}
+    private function initStates(): void{$this->addState(new BlockState(self::STATE_MASK,$this->allowedMasks));}
 
     /* @param Material[] $materials */
     private function initComponents(string $geometry,array $materials): void{
@@ -107,7 +109,11 @@ final class ConfiguredBlock extends Block implements BlockComponents,BlockPermut
     public function serializeState(BlockStateWriter $out): void{$out->writeInt(self::STATE_MASK,$this->mask);}
 
     public function deserializeState(BlockStateReader $in): void{
-        $this->mask=$in->readBoundedInt(self::STATE_MASK,0,$this->maxMask);
+        $mask=$in->readBoundedInt(self::STATE_MASK,0,$this->maxMask);
+		if(!in_array($mask,$this->allowedMasks,true)){
+			throw new \UnexpectedValueException("Invalid voxel mask ".$mask." for ".$this->voxelType);
+		}
+		$this->mask=$mask;
         $this->collisionBoxes=null;
     }
 
@@ -121,9 +127,9 @@ final class ConfiguredBlock extends Block implements BlockComponents,BlockPermut
     }
 
     public function setMask(int $mask): self{
-        if($mask<0 || $mask>$this->maxMask){
-            throw new \InvalidArgumentException("Voxel mask must be between 0 and ".$this->maxMask);
-        }
+		if(!in_array($mask,$this->allowedMasks,true)){
+			throw new \InvalidArgumentException("Invalid voxel mask ".$mask." for ".$this->voxelType);
+		}
         // Для обычного куба маска всегда означает цельный блок.
         if($this->boneCount===0 && $mask!==1){
             throw new \InvalidArgumentException("Cube voxel mask must be 1");
@@ -319,7 +325,7 @@ final class ConfiguredBlock extends Block implements BlockComponents,BlockPermut
     }
 
     private function initPermutations(): void{
-        for($mask=0;$mask<=$this->maxMask;++$mask){
+        foreach($this->allowedMasks as $mask){
             $collision=new CollisionBoxComponent($mask!==0);
             $boxes=[];
             for($bit=0;$bit<$this->boneCount;++$bit){

@@ -34,9 +34,11 @@ final class ConfiguredResourceBlock extends Block implements BlockComponents,Blo
     use BlockComponentsTrait;
     use BlockPermutationsTrait;
 
-    public const STATE_MISSING_BONE="pluginfd:missing_bone";
+	public const STATE_MASK="pluginfd:mask";
 
-    private int $missingBone=8;
+	private const ALLOWED_MASKS=[255,254,253,251,247,239,223,191,127];
+
+	private int $mask=255;
     private bool $gravity=false;
     private float $resourceSize;
     private string $baseMaterialKey;
@@ -83,9 +85,9 @@ final class ConfiguredResourceBlock extends Block implements BlockComponents,Blo
         $this->initPermutations();
     }
 
-    protected function describeBlockOnlyState(RuntimeDataDescriber $w): void{
-        $w->int(4,$this->missingBone);
-    }
+	protected function describeBlockOnlyState(RuntimeDataDescriber $w): void{
+		$w->int(4,$this->mask);
+	}
 
     public function hasGravity(): bool{
         return $this->gravity;
@@ -99,43 +101,39 @@ final class ConfiguredResourceBlock extends Block implements BlockComponents,Blo
         return $this->baseMaterialKey;
     }
 
-    public function isDamaged(): bool{
-        return $this->missingBone!==8;
-    }
+	public function isDamaged(): bool{
+		return $this->mask!==255;
+	}
 
     public function getMissingBone(): int{
         return $this->missingBone;
     }
 
-    public function getMask(): int{
-        return $this->missingBone===8
-            ?255
-            :(255&~(1<<$this->missingBone));
-    }
+	public function getMask(): int{
+		return $this->mask;
+	}
 
-    public function setMissingBone(int $bit): self{
-        if($bit<0 || $bit>7){
-            throw new \InvalidArgumentException("Missing bone must be between 0 and 7");
-        }
+	public function setMask(int $mask): self{
+		if(!in_array($mask,self::ALLOWED_MASKS,true)){
+			throw new \InvalidArgumentException("Invalid resource mask: ".$mask);
+		}
 
-        $this->missingBone=$bit;
-        $this->collisionBoxes=null;
-        return $this;
-    }
+		$this->mask=$mask;
+		$this->collisionBoxes=null;
+		return $this;
+	}
 
-    private function initStates(): void{
-        $this->addState(new BlockState(self::STATE_MISSING_BONE,range(0,8)));
-    }
+	private function initStates(): void{
+		$this->addState(new BlockState(self::STATE_MASK,self::ALLOWED_MASKS));
+	}
 
     private function initComponents(string $geometry,array $materials): void{
-        $boneVisibility=[];
-
-        foreach(self::BONES as $bit=>$bone){
-            $boneVisibility[$bone]="q.block_state('".self::STATE_MISSING_BONE."') != ".$bit;
-        }
-
-        $boneVisibility[self::RESOURCE_BONE]="true";
-
+		$boneVisibility=[];
+		foreach(self::BONES as $bit=>$bone){
+			$missingMask=255&~(1<<$bit);
+			$boneVisibility[$bone]="q.block_state('".self::STATE_MASK."') != ".$missingMask;
+		}
+		$boneVisibility[self::RESOURCE_BONE]="true";
         $this->addComponent(new LiquidDetectionComponent(
             true,
             LiquidDetectionComponent::LIQUID_WATER,
@@ -146,25 +144,29 @@ final class ConfiguredResourceBlock extends Block implements BlockComponents,Blo
         $this->addComponent(new CollisionBoxComponent(false));
     }
 
-    public function getCurrentStates(): array{
-        return [$this->missingBone];
-    }
+	public function getCurrentStates(): array{
+		return [$this->mask];
+	}
 
-    public function serializeState(BlockStateWriter $out): void{
-        $out->writeInt(self::STATE_MISSING_BONE,$this->missingBone);
-    }
+	public function serializeState(BlockStateWriter $out): void{
+		$out->writeInt(self::STATE_MASK,$this->mask);
+	}
 
-    public function deserializeState(BlockStateReader $in): void{
-        $this->missingBone=$in->readBoundedInt(self::STATE_MISSING_BONE,0,8);
-        $this->collisionBoxes=null;
-    }
+	public function deserializeState(BlockStateReader $in): void{
+		$mask=$in->readBoundedInt(self::STATE_MASK,0,255);
+		if(!in_array($mask,self::ALLOWED_MASKS,true)){
+			throw new \UnexpectedValueException("Invalid resource mask: ".$mask);
+		}
+		$this->mask=$mask;
+		$this->collisionBoxes=null;
+	}
 
     public function isBoneVisible(int $bit): bool{
         if($bit<0 || $bit>7){
             throw new \InvalidArgumentException("Voxel bit must be between 0 and 7");
         }
 
-        return $this->missingBone!==$bit;
+        return ($this->mask&(1<<$bit))!==0;
     }
 
     protected function recalculateCollisionBoxes(): array{
@@ -198,8 +200,7 @@ final class ConfiguredResourceBlock extends Block implements BlockComponents,Blo
     }
 
     private function initPermutations(): void{
-        for($state=0;$state<=8;++$state){
-            $mask=$state===8?255:(255&~(1<<$state));
+        foreach(self::ALLOWED_MASKS as $mask){
             $collision=new CollisionBoxComponent($mask!==0);
             $boxes=[];
 
@@ -245,7 +246,7 @@ final class ConfiguredResourceBlock extends Block implements BlockComponents,Blo
             }
 
             $this->addPermutation(new BlockPermutation(
-                "q.block_state('".self::STATE_MISSING_BONE."') == ".$state,
+                "q.block_state('".self::STATE_MASK."') == ".$state,
                 $components
             ));
         }

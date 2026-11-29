@@ -282,20 +282,38 @@ final class ConfiguredBlockInteraction{
 			$forward=true;
 		}
 		$mask=$block->getMask();
-		if($forward){
-			$bit=match($mask){
-				15=>($type==="layeredvw"?3:0),
-				14=>($type==="layeredvw"?2:1),
-				12=>($type==="layeredvw"?1:2),
-				default=>null
-			};
+		if($type==="layeredvw"){
+			if($forward){
+				$bit=match($mask){
+					15=>3,
+					7=>2,
+					3=>1,
+					default=>null
+				};
+			}else{
+				$bit=match($mask){
+					15=>0,
+					14=>1,
+					12=>2,
+					default=>null
+				};
+			}
 		}else{
-			$bit=match($mask){
-				15=>($type==="layeredvw"?0:3),
-				7=>($type==="layeredvw"?1:2),
-				3=>($type==="layeredvw"?2:1),
-				default=>null
-			};
+			if($forward){
+				$bit=match($mask){
+					15=>0,
+					14=>1,
+					12=>2,
+					default=>null
+				};
+			}else{
+				$bit=match($mask){
+					15=>3,
+					7=>2,
+					3=>1,
+					default=>null
+				};
+			}
 		}
 		// Неверная сторона или закончилась последовательность.
 		if($bit===null){

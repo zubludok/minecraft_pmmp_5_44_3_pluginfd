@@ -43,8 +43,8 @@ final class ConfiguredResourceBlockInteraction{
             return;
         }
 
-        $newBlock=clone $block;
-        $newBlock->setMissingBone($bit);
+		$newBlock=clone $block;
+		$newBlock->setMask(255&~(1<<$bit));
 
         $event->getPlayer()->getWorld()->setBlock(
             $block->getPosition(),
