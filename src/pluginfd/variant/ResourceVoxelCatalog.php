@@ -9,16 +9,18 @@ final class ResourceVoxelCatalog{
     public static function getVariants(): array{
         return [
             [
-                "suffix" => "mn",
-                "size" => 0.4,
-                "style" => "nugget",
-                "geometry" => "geometry.voxel_res.medium"
+                "suffix"=>"mn",
+                "type"=>"stateful",
+                "size"=>0.4,
+                "style"=>"nugget",
+                "geometry"=>"geometry.voxel_res.medium"
             ],
             [
-                "suffix" => "mi",
-                "size" => 1.0,
-                "style" => "inclusions",
-                "geometry" => "geometry.voxel_res.large"
+                "suffix"=>"mi",
+                "type"=>"cube",
+                "size"=>1.0,
+                "style"=>"inclusions",
+                "geometry"=>"geometry.voxel_res.large"
             ]
         ];
     }

@@ -15,22 +15,15 @@ final class ResourceMaterialCatalog{
         string $resourceMaterial,
         string $style
     ): array{
-        $baseTexture = "pluginfd:" . $baseMaterial;
-        $resourceSuffix = match($style){
-            "inclusions" => "i",
-            "nugget" => "n",
-            default => throw new \InvalidArgumentException("Unknown resource style: " . $style)
+        [$suffix,$resourceRender]=match($style){
+            "nugget"=>["n",RenderMethod::OPAQUE],
+            "inclusions"=>["i",RenderMethod::ALPHA_TEST_SINGLE_SIDED_TO_OPAQUE],
+            default=>throw new \InvalidArgumentException("Unknown resource style: ".$style)
         };
-        $resourceTexture = "pluginfd:res_" . $resourceMaterial . "_" . $resourceSuffix;
-        if($style === "inclusions"){
-            return [
-                new Material(Material::TARGET_ALL,$baseTexture,RenderMethod::ALPHA_TEST_SINGLE_SIDED_TO_OPAQUE),
-                new Material("res",$resourceTexture,RenderMethod::ALPHA_TEST_SINGLE_SIDED_TO_OPAQUE)
-            ];
-        }
+
         return [
-            new Material(Material::TARGET_ALL,$baseTexture,RenderMethod::OPAQUE),
-            new Material("res",$resourceTexture,RenderMethod::OPAQUE)
+            new Material(Material::TARGET_ALL,"pluginfd:".$baseMaterial,RenderMethod::OPAQUE),
+            new Material("res","pluginfd:res_".$resourceMaterial,$resourceRender)
         ];
     }
 }

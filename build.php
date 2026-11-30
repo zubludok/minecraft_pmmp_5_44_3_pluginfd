@@ -16,6 +16,7 @@ $filesToAdd = [
     'src/pluginfd/pluginfd.php',
     'src/pluginfd/block/ConfiguredBlock.php',
     'src/pluginfd/block/ConfiguredResourceBlock.php',
+    'src/pluginfd/block/ConfiguredResourceCubeBlock.php',
     'src/pluginfd/block/ConfiguredTreeBlock.php',
     'src/pluginfd/block/TrashBlock.php',
     'src/pluginfd/block/VoxelPlaceholderBlock.php',
