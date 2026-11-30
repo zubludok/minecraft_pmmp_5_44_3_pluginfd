@@ -65,8 +65,8 @@ final class ConfiguredResourceBlock extends Block implements BlockComponents,Blo
         float $resourceSize,
         string $baseMaterialKey
     ){
-        if(!in_array($resourceSize,[0.2,0.4,0.6],true)){
-            throw new \InvalidArgumentException("Resource size must be 0.2, 0.4 or 0.6");
+        if(!in_array($resourceSize,[0.2,0.4,0.6,1.0],true)){
+            throw new \InvalidArgumentException("Resource size must be 0.2, 0.4 or 0.6 or 1.0");
         }
 
         parent::__construct(
