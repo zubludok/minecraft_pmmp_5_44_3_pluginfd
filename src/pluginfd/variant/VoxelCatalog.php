@@ -34,6 +34,11 @@ final class VoxelCatalog{
             "bones"=>["ba","bb","bc","bd","be","bf","bg","bh"],
             "masks"=>[1,2,4,8,16,32,64,128]
         ],
+        "cubeh"=>[
+            "geometry"=>"geometry.voxel.cubeh",
+            "bones"=>["main","res","ba","bb","bc","bd","be","bf"],
+            "masks"=>[1,2]
+        ],
         "layered"=>[
             "geometry"=>"geometry.voxel.layered",
             "bones"=>["ba","bb","bc","bd"],

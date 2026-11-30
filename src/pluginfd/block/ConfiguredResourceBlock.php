@@ -86,7 +86,7 @@ final class ConfiguredResourceBlock extends Block implements BlockComponents,Blo
     }
 
 	protected function describeBlockOnlyState(RuntimeDataDescriber $w): void{
-		$w->int(4,$this->mask);
+		$w->int(8,$this->mask);
 	}
 
     public function hasGravity(): bool{

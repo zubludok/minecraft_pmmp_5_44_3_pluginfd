@@ -82,6 +82,11 @@ final class BlockRegistrar{
 					$blockIdentifier,
 					new CreativeInventoryInfo($placement===null?CreativeInventoryInfo::CATEGORY_CONSTRUCTION:CreativeInventoryInfo::CATEGORY_ALL)
 				);
+				// Связываем обычный предмет блока с его идентификатором.
+				VoxelPlaceholderBlock::bind(
+					CustomiesItemFactory::getInstance()->get($blockIdentifier)->getTypeId(),
+					$blockIdentifier
+				);
 				BlockCatalog::register($blockIdentifier,[
 					"family"=>$family,
 					"material"=>$materialKey,

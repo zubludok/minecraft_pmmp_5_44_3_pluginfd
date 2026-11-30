@@ -34,8 +34,8 @@ class pluginfd extends PluginBase{
 		$simpleMaterials = [
 			"grass"			=>["name"=>"Grass",			"hardness"=>0.5,	"gravity"=>false],
 			"sand_white"	=>["name"=>"Sand_white",	"hardness"=>0.2,	"gravity"=>true],
-			"sand_beige"	=>["name"=>"Sand_beige",	"hardness"=>0.2,	"gravity"=>true],
-			"sand_orange"	=>["name"=>"Sand_orange",	"hardness"=>0.2,	"gravity"=>true],
+			// "sand_beige"	=>["name"=>"Sand_beige",	"hardness"=>0.2,	"gravity"=>true],
+			// "sand_orange"	=>["name"=>"Sand_orange",	"hardness"=>0.2,	"gravity"=>true],
 			
 			"basalt_c"	=>["name"=>"Basalt_c",	"hardness"=>0.2,	"gravity"=>false],
 			"basalt_d"	=>["name"=>"Basalt_d",	"hardness"=>0.2,	"gravity"=>false],
@@ -53,6 +53,11 @@ class pluginfd extends PluginBase{
 			"diorite_b"	=>["name"=>"Diorite_b",	"hardness"=>0.2,	"gravity"=>false],
 			"diorite_c"	=>["name"=>"Diorite_c",	"hardness"=>0.2,	"gravity"=>false],
 			"diorite_d"	=>["name"=>"Diorite_d",	"hardness"=>0.2,	"gravity"=>false],
+			
+			"limestone_a"	=>["name"=>"Limestone_a",	"hardness"=>0.2,	"gravity"=>false],
+			"limestone_b"	=>["name"=>"Limestone_b",	"hardness"=>0.2,	"gravity"=>false],
+			"limestone_c"	=>["name"=>"Limestone_c",	"hardness"=>0.2,	"gravity"=>false],
+			"limestone_d"	=>["name"=>"Limestone_d",	"hardness"=>0.2,	"gravity"=>false],
 			
 			"granit_a"	=>["name"=>"Granit_a",	"hardness"=>0.2,	"gravity"=>false],
 			"granit_b"	=>["name"=>"Granit_b",	"hardness"=>0.2,	"gravity"=>false],
@@ -72,7 +77,8 @@ class pluginfd extends PluginBase{
 			"tuff_d"	=>["name"=>"Tuff_d",	"hardness"=>0.2,	"gravity"=>false],
 			"tuff_e"	=>["name"=>"Tuff_e",	"hardness"=>0.2,	"gravity"=>false],
 			
-			"res_ferrum_n"	=>["name"=>"Ferrum_n",	"hardness"=>0.2,	"gravity"=>false]
+			"res_ferrum_n"	=>["name"=>"Ferrum_n",	"hardness"=>0.2,	"gravity"=>false],
+			"res_cuprum_n"	=>["name"=>"Cuprum_n",	"hardness"=>0.2,	"gravity"=>false]
 		];
 		
 		$materials = [
@@ -89,12 +95,7 @@ class pluginfd extends PluginBase{
 			
 			"calcite_d" 	=>["name"=>"Calcite_d", 	"hardness"=>0.3, "gravity"=>false,	"voxel"=>"columnar"],
 			"calcite_e" 	=>["name"=>"Calcite_e", 	"hardness"=>0.3, "gravity"=>false,	"voxel"=>"columnar"],
-			"calcite_f" 	=>["name"=>"Calcite_f", 	"hardness"=>0.3, "gravity"=>false,	"voxel"=>"columnar"],/*
-			
-			"limestone_a" 	=>["name"=>"Limestone_a", 	"hardness"=>0.3, "gravity"=>false,	"voxel"=>"layered"],
-			"limestone_b" 	=>["name"=>"Limestone_b", 	"hardness"=>0.3, "gravity"=>false,	"voxel"=>"layered"],
-			"limestone_c" 	=>["name"=>"Limestone_c", 	"hardness"=>0.3, "gravity"=>false,	"voxel"=>"layered"],
-			"limestone_d" 	=>["name"=>"Limestone_d", 	"hardness"=>0.3, "gravity"=>false,	"voxel"=>"layered"],*/
+			"calcite_f" 	=>["name"=>"Calcite_f", 	"hardness"=>0.3, "gravity"=>false,	"voxel"=>"columnar"],
 			
 			"marble_a"	=>["name"=>"Marble_a",	"hardness"=>0.2,	"gravity"=>false,	"voxel"=>"cuber"],
 			"marble_b"	=>["name"=>"Marble_b",	"hardness"=>0.2,	"gravity"=>false,	"voxel"=>"cuber"],
@@ -104,28 +105,30 @@ class pluginfd extends PluginBase{
 			"marble_f"	=>["name"=>"Marble_f",	"hardness"=>0.2,	"gravity"=>false,	"voxel"=>"cuber"],
 			
 			"quartzites_a" 	=>["name"=>"Quartzites_a", 	"hardness"=>1.5, "gravity"=>false,	"voxel"=>"layeredvn, layeredvw"],
-			"quartzites_b" 	=>["name"=>"Quartzites_b", 	"hardness"=>1.5, "gravity"=>false,	"voxel"=>"layeredvn, layeredvw"],/*
+			"quartzites_b" 	=>["name"=>"Quartzites_b", 	"hardness"=>1.5, "gravity"=>false,	"voxel"=>"layeredvn, layeredvw"],
 			"quartzites_c" 	=>["name"=>"Quartzites_c", 	"hardness"=>1.5, "gravity"=>false,	"voxel"=>"layeredvn, layeredvw"],
 			"quartzites_d" 	=>["name"=>"Quartzites_d", 	"hardness"=>1.5, "gravity"=>false,	"voxel"=>"layeredvn, layeredvw"],
 			"quartzites_e" 	=>["name"=>"Quartzites_e", 	"hardness"=>1.5, "gravity"=>false,	"voxel"=>"layeredvn, layeredvw"],
-			"quartzites_f" 	=>["name"=>"Quartzites_f", 	"hardness"=>1.5, "gravity"=>false,	"voxel"=>"layeredvn, layeredvw"],*/
+			"quartzites_f" 	=>["name"=>"Quartzites_f", 	"hardness"=>1.5, "gravity"=>false,	"voxel"=>"layeredvn, layeredvw"],
 			
 			"shales_a" 		=>["name"=>"Shales_a", 		"hardness"=>1.5, "gravity"=>false,	"voxel"=>"layered"],
 			"shales_b" 		=>["name"=>"Shales_b", 		"hardness"=>1.5, "gravity"=>false,	"voxel"=>"layered"],
 			"shales_c" 		=>["name"=>"Shales_c", 		"hardness"=>1.5, "gravity"=>false,	"voxel"=>"layered"],
 			"shales_d" 		=>["name"=>"Shales_d", 		"hardness"=>1.5, "gravity"=>false,	"voxel"=>"layered"],
-			"shales_e" 		=>["name"=>"Shales_e", 		"hardness"=>1.5, "gravity"=>false,	"voxel"=>"layered"]
+			"shales_e" 		=>["name"=>"Shales_e", 		"hardness"=>1.5, "gravity"=>false,	"voxel"=>"layered"],
+			
+			"coal_l" 		=>["name"=>"Coal_l", 		"hardness"=>1.5, "gravity"=>false,	"voxel"=>"layered"]
 		];
 		
 		$resourceMaterials = [
 			"stone_ferrum"=>[
 				"base"	=>["key"	=>"stone",	"name"	=>"Stone",		"hardness"	=>1.5,	"gravity"	=>false],
-				"res"	=>["key"	=>"ferrum",	"name"	=>"Ferrum"],	"placement"	=>"block"
-			]/* ,
+				"res"	=>["key"	=>"ferrum",	"name"	=>"Ferrum"]
+			],
 			"stone_cuprum"=>[
 				"base"	=>["key"	=>"stone",	"name"	=>"Stone",		"hardness"	=>1.5,	"gravity"	=>false],
-				"res"	=>["key"	=>"cuprum",	"name"	=>"Cuprum"],	"placement"	=>"block"
-			] */
+				"res"	=>["key"	=>"cuprum",	"name"	=>"Cuprum"]
+			]
 		];
 		
 		$treeMaterials = [
