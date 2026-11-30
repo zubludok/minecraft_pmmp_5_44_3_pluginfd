@@ -34,27 +34,26 @@ final class ConfiguredResourceBlock extends Block implements BlockComponents,Blo
     use BlockComponentsTrait;
     use BlockPermutationsTrait;
 
-	public const STATE_MASK="pluginfd:mask";
+    public const STATE="pluginfd:state";
 
-	private const ALLOWED_MASKS=[255,254,253,251,247,239,223,191,127];
+    private const ALLOWED_STATES=[0,1,2,3,4,5,6];
 
-	private int $mask=255;
+    private int $state=0;
     private bool $gravity=false;
     private float $resourceSize;
     private string $baseMaterialKey;
 
     private const BONES=[
-        0=>"vfta",
-        1=>"vftb",
-        2=>"vftc",
-        3=>"vftd",
-        4=>"vfba",
-        5=>"vfbb",
-        6=>"vfbc",
-        7=>"vfbd"
+        1=>"ba",
+        2=>"bb",
+        3=>"bc",
+        4=>"bd",
+        5=>"be",
+        6=>"bf"
     ];
 
     private const RESOURCE_BONE="res";
+    private const MAIN_BONE="main";
 
     public function __construct(
         BlockIdentifier $identifier,
@@ -85,9 +84,9 @@ final class ConfiguredResourceBlock extends Block implements BlockComponents,Blo
         $this->initPermutations();
     }
 
-	protected function describeBlockOnlyState(RuntimeDataDescriber $w): void{
-		$w->int(8,$this->mask);
-	}
+    protected function describeBlockOnlyState(RuntimeDataDescriber $w): void{
+        $w->int(3,$this->state);
+    }
 
     public function hasGravity(): bool{
         return $this->gravity;
@@ -101,143 +100,112 @@ final class ConfiguredResourceBlock extends Block implements BlockComponents,Blo
         return $this->baseMaterialKey;
     }
 
-	public function isDamaged(): bool{
-		return $this->mask!==255;
-	}
-
-    public function getMissingBone(): int{
-        return $this->missingBone;
+    public function getResourceState(): int{
+        return $this->state;
     }
 
-	public function getMask(): int{
-		return $this->mask;
-	}
+    public function isDamaged(): bool{
+        return $this->state!==0;
+    }
 
-	public function setMask(int $mask): self{
-		if(!in_array($mask,self::ALLOWED_MASKS,true)){
-			throw new \InvalidArgumentException("Invalid resource mask: ".$mask);
-		}
+    public function setState(int $state): self{
+        if(!in_array($state,self::ALLOWED_STATES,true)){
+            throw new \InvalidArgumentException("Invalid resource state: ".$state);
+        }
 
-		$this->mask=$mask;
-		$this->collisionBoxes=null;
-		return $this;
-	}
+        $this->state=$state;
+        $this->collisionBoxes=null;
+        return $this;
+    }
 
-	private function initStates(): void{
-		$this->addState(new BlockState(self::STATE_MASK,self::ALLOWED_MASKS));
-	}
+    private function initStates(): void{
+        $this->addState(new BlockState(self::STATE,self::ALLOWED_STATES));
+    }
 
     private function initComponents(string $geometry,array $materials): void{
-		$boneVisibility=[];
-		foreach(self::BONES as $bit=>$bone){
-			$missingMask=255&~(1<<$bit);
-			$boneVisibility[$bone]="q.block_state('".self::STATE_MASK."') != ".$missingMask;
-		}
-		$boneVisibility[self::RESOURCE_BONE]="true";
+        $boneVisibility=[
+            self::MAIN_BONE=>"q.block_state('".self::STATE."') == 0",
+            self::RESOURCE_BONE=>"q.block_state('".self::STATE."') != 0"
+        ];
+
+        foreach(self::BONES as $state=>$bone){
+            $boneVisibility[$bone]="q.block_state('".self::STATE."') == ".$state;
+        }
+
         $this->addComponent(new LiquidDetectionComponent(
             true,
             LiquidDetectionComponent::LIQUID_WATER,
             LiquidDetectionComponent::NO_REACTION
         ));
+
         $this->addComponent(new GeometryComponent($geometry,$boneVisibility));
         $this->addComponent(new MaterialInstancesComponent($materials));
         $this->addComponent(new CollisionBoxComponent(false));
     }
 
-	public function getCurrentStates(): array{
-		return [$this->mask];
-	}
+    public function getCurrentStates(): array{
+        return [$this->state];
+    }
 
-	public function serializeState(BlockStateWriter $out): void{
-		$out->writeInt(self::STATE_MASK,$this->mask);
-	}
+    public function serializeState(BlockStateWriter $out): void{
+        $out->writeInt(self::STATE,$this->state);
+    }
 
-	public function deserializeState(BlockStateReader $in): void{
-		$mask=$in->readBoundedInt(self::STATE_MASK,0,255);
-		if(!in_array($mask,self::ALLOWED_MASKS,true)){
-			throw new \UnexpectedValueException("Invalid resource mask: ".$mask);
-		}
-		$this->mask=$mask;
-		$this->collisionBoxes=null;
-	}
+    public function deserializeState(BlockStateReader $in): void{
+        $state=$in->readBoundedInt(self::STATE,0,6);
 
-    public function isBoneVisible(int $bit): bool{
-        if($bit<0 || $bit>7){
-            throw new \InvalidArgumentException("Voxel bit must be between 0 and 7");
+        if(!in_array($state,self::ALLOWED_STATES,true)){
+            throw new \UnexpectedValueException("Invalid resource state: ".$state);
         }
 
-        return ($this->mask&(1<<$bit))!==0;
+        $this->state=$state;
+        $this->collisionBoxes=null;
+    }
+
+    private static function getShape(int $state): array{
+        return match($state){
+            0=>[0,0,0,1,1,1],
+            1=>[0,0,0,1,0.5,1],
+            2=>[0,0.5,0,1,1,1],
+            3=>[0,0,0.5,1,1,1],
+            4=>[0,0,0,1,1,0.5],
+            5=>[0.5,0,0,1,1,1],
+            6=>[0,0,0,0.5,1,1],
+            default=>throw new \InvalidArgumentException("Unknown resource state: ".$state)
+        };
     }
 
     protected function recalculateCollisionBoxes(): array{
-        $boxes=[];
-        $mask=$this->getMask();
+        [$minX,$minY,$minZ,$maxX,$maxY,$maxZ]=self::getShape($this->state);
 
-        for($bit=0;$bit<8;++$bit){
-            if(($mask&(1<<$bit))===0){
-                continue;
-            }
-
-            $upper=$bit<4;
-            $corner=$bit%4;
-            $east=$corner>=2;
-            $south=$corner===1 || $corner===3;
-
-            $minX=$east?0.5:0.0;
-            $maxX=$east?1.0:0.5;
-            $minY=$upper?0.5:0.0;
-            $maxY=$upper?1.0:0.5;
-            $minZ=$south?0.5:0.0;
-            $maxZ=$south?1.0:0.5;
-
-            $boxes[]=new AxisAlignedBB(
-                $minX,$minY,$minZ,
-                $maxX,$maxY,$maxZ
-            );
-        }
-
-        return $boxes;
+        return [
+            new AxisAlignedBB($minX,$minY,$minZ,$maxX,$maxY,$maxZ)
+        ];
     }
 
     private function initPermutations(): void{
-        foreach(self::ALLOWED_MASKS as $mask){
-            $collision=new CollisionBoxComponent($mask!==0);
-            $boxes=[];
+        foreach(self::ALLOWED_STATES as $state){
+            [$minX,$minY,$minZ,$maxX,$maxY,$maxZ]=self::getShape($state);
 
-            for($bit=0;$bit<8;++$bit){
-                if(($mask&(1<<$bit))===0){
-                    continue;
-                }
-
-                $upper=$bit<4;
-                $corner=$bit%4;
-                $east=$corner>=2;
-                $south=$corner===1 || $corner===3;
-
-                $minX=$east?0:-8;
-                $maxX=$east?8:0;
-                $minY=$upper?8:0;
-                $maxY=$upper?16:8;
-                $minZ=$south?0:-8;
-                $maxZ=$south?8:0;
-
-                $boxes[]=new Box(
-                    new Vector3($minX,$minY,$minZ),
+            $collision=new CollisionBoxComponent(true);
+            $collision->addBoxes([
+                new Box(
                     new Vector3(
-                        $maxX-$minX,
-                        $maxY-$minY,
-                        $maxZ-$minZ
+                        $minX*16-8,
+                        $minY*16,
+                        $minZ*16-8
+                    ),
+                    new Vector3(
+                        ($maxX-$minX)*16,
+                        ($maxY-$minY)*16,
+                        ($maxZ-$minZ)*16
                     )
-                );
-            }
-
-            if($boxes!==[]){
-                $collision->addBoxes($boxes);
-            }
+                )
+            ]);
 
             $components=[$collision];
 
-            if($mask===255){
+            if($state===0){
                 $components[]=new LiquidDetectionComponent(
                     true,
                     LiquidDetectionComponent::LIQUID_WATER,
@@ -246,7 +214,7 @@ final class ConfiguredResourceBlock extends Block implements BlockComponents,Blo
             }
 
             $this->addPermutation(new BlockPermutation(
-                "q.block_state('".self::STATE_MASK."') == ".$mask,
+                "q.block_state('".self::STATE."') == ".$state,
                 $components
             ));
         }
