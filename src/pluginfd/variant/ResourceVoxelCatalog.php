@@ -13,13 +13,13 @@ final class ResourceVoxelCatalog{
                 "size" => 0.2,
                 "style" => "inclusions",
                 "geometry" => "geometry.voxel_res.small"
-            ],
+            ],*/
             [
                 "suffix" => "mi",
                 "size" => 0.4,
                 "style" => "inclusions",
                 "geometry" => "geometry.voxel_res.medium"
-            ],
+            ],/*
             [
                 "suffix" => "li",
                 "size" => 0.6,

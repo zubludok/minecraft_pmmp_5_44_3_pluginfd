@@ -40,8 +40,8 @@ final class ConfiguredResourceBlockInteraction{
             Facing::UP=>2,
             Facing::SOUTH=>3,
             Facing::NORTH=>4,
-            Facing::EAST=>5,
-            Facing::WEST=>6,
+            Facing::WEST=>5,
+            Facing::EAST=>6,
             default=>null
         };
 

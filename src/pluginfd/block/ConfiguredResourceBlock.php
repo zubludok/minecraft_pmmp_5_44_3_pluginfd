@@ -44,12 +44,12 @@ final class ConfiguredResourceBlock extends Block implements BlockComponents,Blo
     private string $baseMaterialKey;
 
     private const BONES=[
-        1=>"ba",
-        2=>"bb",
-        3=>"bc",
-        4=>"bd",
-        5=>"be",
-        6=>"bf"
+		1=>"bb",
+		2=>"ba",
+		3=>"bd",
+		4=>"bc",
+		5=>"bf",
+		6=>"be"
     ];
 
     private const RESOURCE_BONE="res";
@@ -84,9 +84,9 @@ final class ConfiguredResourceBlock extends Block implements BlockComponents,Blo
         $this->initPermutations();
     }
 
-    protected function describeBlockOnlyState(RuntimeDataDescriber $w): void{
-        $w->int(3,$this->state);
-    }
+	protected function describeBlockOnlyState(RuntimeDataDescriber $w): void{
+		$w->boundedIntAuto(0,6,$this->state);
+	}
 
     public function hasGravity(): bool{
         return $this->gravity;
@@ -162,18 +162,18 @@ final class ConfiguredResourceBlock extends Block implements BlockComponents,Blo
         $this->collisionBoxes=null;
     }
 
-    private static function getShape(int $state): array{
-        return match($state){
-            0=>[0,0,0,1,1,1],
-            1=>[0,0,0,1,0.5,1],
-            2=>[0,0.5,0,1,1,1],
-            3=>[0,0,0.5,1,1,1],
-            4=>[0,0,0,1,1,0.5],
-            5=>[0.5,0,0,1,1,1],
-            6=>[0,0,0,0.5,1,1],
-            default=>throw new \InvalidArgumentException("Unknown resource state: ".$state)
-        };
-    }
+	private static function getShape(int $state): array{
+		return match($state){
+			0=>[0,0,0,1,1,1],
+			1=>[0,0.5,0,1,1,1],
+			2=>[0,0,0,1,0.5,1],
+			3=>[0,0,0,1,1,0.5],
+			4=>[0,0,0.5,1,1,1],
+			5=>[0,0,0,0.5,1,1],
+			6=>[0.5,0,0,1,1,1],
+			default=>throw new \InvalidArgumentException("Unknown resource state: ".$state)
+		};
+	}
 
     protected function recalculateCollisionBoxes(): array{
         [$minX,$minY,$minZ,$maxX,$maxY,$maxZ]=self::getShape($this->state);
