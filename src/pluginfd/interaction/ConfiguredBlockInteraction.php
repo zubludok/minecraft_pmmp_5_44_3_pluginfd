@@ -255,12 +255,17 @@ final class ConfiguredBlockInteraction{
 				break;
 			}
 		}
-		if($bit===null || $bit===0){
+		if($bit===null){
+			$player->getWorld()->setBlock($block->getPosition(),VanillaBlocks::AIR());
+			return;
+		}
+		$newMask=$mask&~(1<<$bit);
+		if($newMask===0){
 			$player->getWorld()->setBlock($block->getPosition(),VanillaBlocks::AIR());
 			return;
 		}
 		$newBlock=clone $block;
-		$newBlock->setMask($mask&~(1<<$bit));
+		$newBlock->setMask($newMask);
 		$player->getWorld()->setBlock($block->getPosition(),$newBlock);
 	}
 

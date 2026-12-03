@@ -34,8 +34,8 @@ class pluginfd extends PluginBase{
 		$simpleMaterials = [
 			"grass"			=>["name"=>"Grass",			"hardness"=>0.5,	"gravity"=>false],
 			"sand_white"	=>["name"=>"Sand_white",	"hardness"=>0.2,	"gravity"=>true],
-			// "sand_beige"	=>["name"=>"Sand_beige",	"hardness"=>0.2,	"gravity"=>true],
-			// "sand_orange"	=>["name"=>"Sand_orange",	"hardness"=>0.2,	"gravity"=>true],
+			"sand_beige"	=>["name"=>"Sand_beige",	"hardness"=>0.2,	"gravity"=>true],
+			"sand_orange"	=>["name"=>"Sand_orange",	"hardness"=>0.2,	"gravity"=>true],
 			
 			"basalt_c"	=>["name"=>"Basalt_c",	"hardness"=>0.2,	"gravity"=>false],
 			"basalt_d"	=>["name"=>"Basalt_d",	"hardness"=>0.2,	"gravity"=>false],
@@ -77,8 +77,10 @@ class pluginfd extends PluginBase{
 			"tuff_d"	=>["name"=>"Tuff_d",	"hardness"=>0.2,	"gravity"=>false],
 			"tuff_e"	=>["name"=>"Tuff_e",	"hardness"=>0.2,	"gravity"=>false],
 			
-			"res_ferrum_n"	=>["name"=>"Ferrum_n",	"hardness"=>0.2,	"gravity"=>false],
-			"res_cuprum_n"	=>["name"=>"Cuprum_n",	"hardness"=>0.2,	"gravity"=>false]
+			"res_ferrum"	=>["name"=>"Ferrum_n",	"hardness"=>0.2,	"gravity"=>false],
+			"res_cuprum"	=>["name"=>"Cuprum_n",	"hardness"=>0.2,	"gravity"=>false],
+			"res_gold"		=>["name"=>"Gold_n",	"hardness"=>0.2,	"gravity"=>false],
+			"res_pyrite"	=>["name"=>"Pyrite_n",	"hardness"=>0.2,	"gravity"=>false]
 		];
 		
 		$materials = [
@@ -121,13 +123,71 @@ class pluginfd extends PluginBase{
 		];
 		
 		$resourceMaterials = [
+			"stone_cuprum"=>[
+				"base"	=>["key"	=>"stone",	"name"	=>"Stone",		"hardness"	=>1.5,	"gravity"	=>false],
+				"res"	=>["key"	=>"cuprum",	"name"	=>"Cuprum"]
+			],
+			"stone_gold"=>[
+				"base"	=>["key"	=>"stone",	"name"	=>"Stone",		"hardness"	=>1.5,	"gravity"	=>false],
+				"res"	=>["key"	=>"gold",	"name"	=>"Gold"]
+			],
+			"stone_silver"=>[
+				"base"	=>["key"	=>"stone",	"name"	=>"Stone",		"hardness"	=>1.5,	"gravity"	=>false],
+				"res"	=>["key"	=>"silver",	"name"	=>"Silver"]
+			],
+			"stone_tin"=>[
+				"base"	=>["key"	=>"stone",	"name"	=>"Stone",		"hardness"	=>1.5,	"gravity"	=>false],
+				"res"	=>["key"	=>"tin",	"name"	=>"Tin"]
+			],
+			"stone_lead"=>[
+				"base"	=>["key"	=>"stone",	"name"	=>"Stone",		"hardness"	=>1.5,	"gravity"	=>false],
+				"res"	=>["key"	=>"lead",	"name"	=>"Lead"]
+			],
 			"stone_ferrum"=>[
 				"base"	=>["key"	=>"stone",	"name"	=>"Stone",		"hardness"	=>1.5,	"gravity"	=>false],
 				"res"	=>["key"	=>"ferrum",	"name"	=>"Ferrum"]
 			],
-			"stone_cuprum"=>[
+			"stone_zinc"=>[
 				"base"	=>["key"	=>"stone",	"name"	=>"Stone",		"hardness"	=>1.5,	"gravity"	=>false],
-				"res"	=>["key"	=>"cuprum",	"name"	=>"Cuprum"]
+				"res"	=>["key"	=>"zinc",	"name"	=>"Zinc"]
+			],
+			"stone_pyrite"=>[
+				"base"	=>["key"	=>"stone",	"name"	=>"Stone",		"hardness"	=>1.5,	"gravity"	=>false],
+				"res"	=>["key"	=>"pyrite",	"name"	=>"Pyrite"]
+			],
+			"stone_nickel"=>[
+				"base"	=>["key"	=>"stone",	"name"	=>"Stone",		"hardness"	=>1.5,	"gravity"	=>false],
+				"res"	=>["key"	=>"nickel",	"name"	=>"Nickel"]
+			],
+			"stone_chrome"=>[
+				"base"	=>["key"	=>"stone",	"name"	=>"Stone",		"hardness"	=>1.5,	"gravity"	=>false],
+				"res"	=>["key"	=>"chrome",	"name"	=>"Chrome"]
+			],
+			"stone_manganese"=>[
+				"base"	=>["key"	=>"stone",	"name"	=>"Stone",		"hardness"	=>1.5,	"gravity"	=>false],
+				"res"	=>["key"	=>"manganese",	"name"	=>"Manganese"]
+			],
+			"stone_tungsten"=>[
+				"base"	=>["key"	=>"stone",	"name"	=>"Stone",		"hardness"	=>1.5,	"gravity"	=>false],
+				"res"	=>["key"	=>"tungsten",	"name"	=>"Tungsten"]
+			],
+			"stone_aluminum"=>[
+				"base"	=>["key"	=>"stone",	"name"	=>"Stone",		"hardness"	=>1.5,	"gravity"	=>false],
+				"res"	=>["key"	=>"aluminum",	"name"	=>"Aluminum"]
+			],
+			"stone_cobalt"=>[
+				"base"	=>["key"	=>"stone",	"name"	=>"Stone",		"hardness"	=>1.5,	"gravity"	=>false],
+				"res"	=>["key"	=>"cobalt",	"name"	=>"Cobalt"]
+			],
+			"stone_mercury"=>[
+				"base"	=>["key"	=>"stone",	"name"	=>"Stone",		"hardness"	=>1.5,	"gravity"	=>false],
+				"res"	=>["key"	=>"mercury",	"name"	=>"Mercury"]
+			],
+			
+			
+			"ferrum_gold"=>[
+				"base"	=>["key"	=>"ferrum",	"name"	=>"Ferrum",		"hardness"	=>1.5,	"gravity"	=>false],
+				"res"	=>["key"	=>"gold",	"name"	=>"Gold"]
 			]
 		];
 		
