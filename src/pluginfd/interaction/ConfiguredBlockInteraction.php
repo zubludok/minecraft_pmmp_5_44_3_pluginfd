@@ -40,7 +40,7 @@ final class ConfiguredBlockInteraction{
 				return;
 			}
 			if($type==="layeredvn" || $type==="layeredvw"){
-				$this->handleVerticalLayered($block,$player,$event->getFace());
+				$this->handleVerticalLayered($block,$player,$event);
 				return;
 			}
 			$bit=$this->getBoneBit($event,$player);
@@ -272,9 +272,32 @@ final class ConfiguredBlockInteraction{
 	private function handleVerticalLayered(
 		ConfiguredBlock $block,
 		Player $player,
-		int $face
+		PlayerInteractEvent $event
 	): void{
 		$type=$block->getVoxelType();
+		$face=$event->getFace();
+		$position=$block->getPosition();
+
+		// layeredvn: удар с NORTH/SOUTH определяем по близости к EAST/WEST.
+		if($type==="layeredvn" && in_array($face,[Facing::NORTH,Facing::SOUTH],true)){
+			$hit=$this->getRayHit($player,$position,$face);
+			if($hit===null){
+				return;
+			}
+			$localX=$hit->x-$position->x;
+			$face=$localX>=0.5?Facing::EAST:Facing::WEST;
+		}
+
+		// layeredvw: удар с EAST/WEST определяем по близости к NORTH/SOUTH.
+		if($type==="layeredvw" && in_array($face,[Facing::EAST,Facing::WEST],true)){
+			$hit=$this->getRayHit($player,$position,$face);
+			if($hit===null){
+				return;
+			}
+			$localZ=$hit->z-$position->z;
+			$face=$localZ<0.5?Facing::NORTH:Facing::SOUTH;
+		}
+
 		if($type==="layeredvn"){
 			$reverse=$face===Facing::EAST;
 			$forward=$face===Facing::WEST;
@@ -282,12 +305,25 @@ final class ConfiguredBlockInteraction{
 			$reverse=$face===Facing::SOUTH;
 			$forward=$face===Facing::NORTH;
 		}
-		// Остальные стороны считаются ударом сверху.
+
+		// Верх и низ сохраняют прежнее поведение.
 		if(!$reverse && !$forward){
 			$forward=true;
 		}
+
 		$mask=$block->getMask();
-		if($type==="layeredvw"){
+		$bit=null;
+
+		// Если блок уже начал разрушаться, продолжаем его текущую последовательность.
+		if($mask!==15 && !in_array($mask,[0,1,2,3],true)){
+			$bit=match($mask){
+				14=>1,
+				12=>2,
+				8=>3,
+				7=>2,
+				default=>null
+			};
+		}elseif($type==="layeredvw"){
 			if($forward){
 				$bit=match($mask){
 					15=>3,
@@ -320,15 +356,22 @@ final class ConfiguredBlockInteraction{
 				};
 			}
 		}
-		// Неверная сторона или закончилась последовательность.
+
 		if($bit===null){
-			$player->getWorld()->setBlock($block->getPosition(),VanillaBlocks::AIR());
+			$player->getWorld()->setBlock($position,VanillaBlocks::AIR());
 			return;
 		}
+
 		$newMask=$mask&~(1<<$bit);
+
+		if($newMask===0){
+			$player->getWorld()->setBlock($position,VanillaBlocks::AIR());
+			return;
+		}
+
 		$newBlock=clone $block;
 		$newBlock->setMask($newMask);
-		$player->getWorld()->setBlock($block->getPosition(),$newBlock);
+		$player->getWorld()->setBlock($position,$newBlock);
 	}
 	
 	private function getFallbackBoneBit(

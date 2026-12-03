@@ -25,7 +25,26 @@ final class ResourceBlockRegistrar{
         ?callable $progress=null,
         int $logEvery=10
     ): void{
-        $total=count($materials)*count($resourceVariants);
+        $selectedVariants=[];
+        $total=0;
+
+        foreach($materials as $pairKey=>$pairData){
+            if(!isset($pairData["variants"]) || !is_array($pairData["variants"])){
+                throw new \InvalidArgumentException("Resource variants are not defined for: ".$pairKey);
+            }
+
+            $selectedVariants[$pairKey]=[];
+
+            foreach($pairData["variants"] as $variantName){
+                if(!isset($resourceVariants[$variantName])){
+                    throw new \InvalidArgumentException("Unknown resource variant ".$variantName." in ".$pairKey);
+                }
+
+                $selectedVariants[$pairKey][]=$resourceVariants[$variantName];
+                ++$total;
+            }
+        }
+
         $registered=0;
         $startTime=microtime(true);
 
@@ -49,7 +68,7 @@ final class ResourceBlockRegistrar{
 
             $progress?->__invoke("Обработка сочетания: {$pairKey}");
 
-            foreach($resourceVariants as $resourceVariant){
+            foreach($selectedVariants[$pairKey] as $resourceVariant){
                 $suffix=(string)$resourceVariant["suffix"];
                 $type=(string)$resourceVariant["type"];
                 $geometry=(string)$resourceVariant["geometry"];

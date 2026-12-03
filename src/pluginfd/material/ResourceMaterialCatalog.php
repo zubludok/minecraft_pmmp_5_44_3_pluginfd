@@ -17,13 +17,13 @@ final class ResourceMaterialCatalog{
     ): array{
         [$suffix,$resourceRender]=match($style){
             "nugget"=>["n",RenderMethod::OPAQUE],
-            "inclusions"=>["i",RenderMethod::ALPHA_TEST_SINGLE_SIDED_TO_OPAQUE],
+            "inclusions"=>["i",RenderMethod::ALPHA_TEST_SINGLE_SIDED],
             default=>throw new \InvalidArgumentException("Unknown resource style: ".$style)
         };
 
         return [
             new Material(Material::TARGET_ALL,"pluginfd:".$baseMaterial,RenderMethod::OPAQUE),
-            new Material("res","pluginfd:res_".$resourceMaterial,$resourceRender)
+            new Material("res","pluginfd:".$resourceMaterial,$resourceRender)
         ];
     }
 }
