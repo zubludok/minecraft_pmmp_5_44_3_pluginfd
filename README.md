@@ -1,3 +1,7 @@
+╦ ╦╔═╗╦═╗╦  ╔╦╗  ╔═╗╔═╗╔╗╔╔═╗╦═╗╔═╗╔╦╗╔═╗╦═╗
+║║║║ ║╠╦╝║   ║║  ║ ╦║╣ ║║║║╣ ╠╦╝╠═╣ ║ ║ ║╠╦╝
+╚╩╝╚═╝╩╚═╩═╝═╩╝  ╚═╝╚═╝╝╚╝╚═╝╩╚═╩ ╩ ╩ ╚═╝╩╚═
+
 Данный плагин отвечает за регистрацию блоков для WorldGenerator: https://github.com/zubludok/minecraft_pmmp_5_44_3_worldgenerator
 Реализованно:
 - Регистрация стандартных блоков
@@ -25,47 +29,61 @@
 Так же, данный плагин регестрирует предметы, которые в дальнейшем будут кнопками быстрого открытия разных меню.
 
 Перечень природных блоков:
+
 Простые:
 grass,stone,dirt,sand_w,sand_b,sand_o,gravel
+
 Глина:
 clay_a,clay_b,clay_c,clay_d,clay_e,clay_f,clay_g,clay_h,clay_i
+
 Песчаник:	
 sandstone_a,sandstone_b,sandstone_c,sandstone_d
+
 Андезит:
 andesite_a,andesite_b,andesite_c,andesite_d
+
 Базальт:
 basalt_a,basalt_b,basalt_c,basalt_d,basalt_e
+
 Кальцит:
 calcite_a,calcite_b,calcite_c,calcite_d,calcite_e,calcite_f
+
 Диорит:
 diorite_a,diorite_b,diorite_c,diorite_d
+
 Гранит:
 granit_a,granit_b,granit_c,granit_d,granit_e,granit_f,granit_g,granit_h,granit_i,granit_j,granit_k
+
 Известняк:
 limestone_a,limestone_b,limestone_c,limestone_d
+
 Мрамор:
 marble_a,marble_b,marble_c,marble_d,marble_e,marble_f
+
 Кварцит:
 quartzites_a,quartzites_b,quartzites_c,quartzites_d,quartzites_e,quartzites_f,quartzites_g,quartzites_h,quartzites_i,quartzites_j,quartzites_k
+
 Сланец:
 shales_a,shales_b,shales_c,shales_d,shales_e
+
 Туфф:
 tuff_a,tuff_b,tuff_c,tuff_d,tuff_e
+
 Габбро:
 gabbro_a,gabbro_b,gabbro_c
 
 Перечень ресурсов:
-Медь (Cuprum)
-Золото (Aurum)
-Серебро (Silver)
-Олово (Stannum)
-Свинец (Plumbum)
-Железо (Ferrum)
-Цинк (Zinc)
-Никель (Nickel)
-Хром (Chrome)
-Марганец (Manganese)
-Вольфрам (Wolframium)
-Алюминий (Aluminum)
-Кобальт (Cobalt)
+Медь (Cuprum),
+Золото (Aurum),
+Серебро (Silver),
+Олово (Stannum),
+Свинец (Plumbum),
+Железо (Ferrum),
+Цинк (Zinc),
+Никель (Nickel),
+Хром (Chrome),
+Марганец (Manganese),
+Вольфрам (Wolframium),
+Алюминий (Aluminum),
+Кобальт (Cobalt),
 Ртуть (Mercury)

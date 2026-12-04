@@ -80,6 +80,7 @@ final class ResourceBlockRegistrar{
                 }
 
                 $blockIdentifier="pluginfd:".$family."_".$materialKey."_".$resourceKey."_".$suffix;
+				$creativeGroup="itemGroup.name.pluginfd.resource.".$resourceKey;
                 $blockName=$baseName." ".$resourceName." ".$suffix;
                 $blockId=BlockTypeIds::newId();
 
@@ -125,7 +126,7 @@ final class ResourceBlockRegistrar{
                         );
                     },
                     $blockIdentifier,
-                    new CreativeInventoryInfo(CreativeInventoryInfo::CATEGORY_CONSTRUCTION)
+                    new CreativeInventoryInfo(CreativeInventoryInfo::CATEGORY_CONSTRUCTION,$creativeGroup)
                 );
 
                 BlockCatalog::register($blockIdentifier,[
@@ -146,7 +147,7 @@ final class ResourceBlockRegistrar{
                 $elapsed=round(microtime(true)-$startTime,2);
 
                 $progress?->__invoke(sprintf(
-                    "[{$family}] %d/%d | %s | %.2f мс | с начала: %.2f сек.",
+                    "[{$family}] %d/%d | %s | с начала: %.2f сек.",
                     $registered,
                     $total,
                     $blockIdentifier,

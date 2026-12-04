@@ -123,9 +123,9 @@ class pluginfd extends PluginBase{
 			"dirt" 			=>["name"=>"Dirt", 			"hardness"=>0.5, "gravity"=>false,	"voxel"=>"layh"],
 			"gravel" 		=>["name"=>"Gravel", 		"hardness"=>0.5, "gravity"=>true,	"voxel"=>"layh"],
 			
-			"sand_white" 	=>["name"=>"Sand_w", 		"hardness"=>0.5, "gravity"=>true,	"voxel"=>"layh"],
-			"sand_beige" 	=>["name"=>"Sand_b", 		"hardness"=>0.5, "gravity"=>true,	"voxel"=>"layh"],
-			"sand_orange" 	=>["name"=>"Sand_o", 		"hardness"=>0.5, "gravity"=>true,	"voxel"=>"layh"],
+			"sand_w" 		=>["name"=>"Sand_w", 		"hardness"=>0.5, "gravity"=>true,	"voxel"=>"layh"],
+			"sand_b" 		=>["name"=>"Sand_b", 		"hardness"=>0.5, "gravity"=>true,	"voxel"=>"layh"],
+			"sand_o" 		=>["name"=>"Sand_o", 		"hardness"=>0.5, "gravity"=>true,	"voxel"=>"layh"],
 			
 			"clay_a" 		=>["name"=>"Clay_a", 		"hardness"=>0.5, "gravity"=>false,	"voxel"=>"layh"],
 			"clay_b" 		=>["name"=>"Clay_b", 		"hardness"=>0.5, "gravity"=>false,	"voxel"=>"layh"],
@@ -402,12 +402,12 @@ class pluginfd extends PluginBase{
 				"variants"=>["medium","large"]
 			],
 			"quartzites_g_stannum"=>[
-				"base"	=>["key"	=>"granit_g",	"name"	=>"Qu",		"hardness"	=>1.5,	"gravity"	=>false],
+				"base"	=>["key"	=>"quartzites_g","name"	=>"Qu",		"hardness"	=>1.5,	"gravity"	=>false],
 				"res"	=>["key"	=>"stannum",	"name"	=>"Sn"],
 				"variants"=>["large"]
 			],
 			"quartzites_j_stannum"=>[
-				"base"	=>["key"	=>"granit_j",	"name"	=>"Qu",		"hardness"	=>1.5,	"gravity"	=>false],
+				"base"	=>["key"	=>"quartzites_j","name"	=>"Qu",		"hardness"	=>1.5,	"gravity"	=>false],
 				"res"	=>["key"	=>"stannum",	"name"	=>"Sn"],
 				"variants"=>["large"]
 			],

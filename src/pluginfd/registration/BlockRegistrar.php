@@ -54,6 +54,11 @@ final class BlockRegistrar{
 				$profile=VoxelCatalog::getProfile($voxelType);
 				$geometry=$profile["geometry"];
 				$blockIdentifier="pluginfd:".$family."_".$materialKey."_".$voxelType;
+				$groupMaterial=match($materialKey){
+					"sand_w","sand_b","sand_o"=>"sand",
+					default=>preg_replace('/_[a-z]$/i',"",$materialKey)??$materialKey
+				};
+				$creativeGroup="itemGroup.name.pluginfd.rock.".$groupMaterial;
 				$blockName=$materialData["name"]." ".$voxelType;
 				$hardness=(float)$materialData["hardness"];
 				$gravity=(bool)($materialData["gravity"]??false);
@@ -80,7 +85,7 @@ final class BlockRegistrar{
 						);
 					},
 					$blockIdentifier,
-					new CreativeInventoryInfo($placement===null?CreativeInventoryInfo::CATEGORY_CONSTRUCTION:CreativeInventoryInfo::CATEGORY_ALL)
+					new CreativeInventoryInfo($placement===null?CreativeInventoryInfo::CATEGORY_CONSTRUCTION:CreativeInventoryInfo::CATEGORY_ALL,$creativeGroup)
 				);
 				// Связываем обычный предмет блока с его идентификатором.
 				VoxelPlaceholderBlock::bind(
@@ -110,7 +115,7 @@ final class BlockRegistrar{
 							);
 						},
 						$itemIdentifier,
-						new CreativeInventoryInfo(CreativeInventoryInfo::CATEGORY_CONSTRUCTION)
+						new CreativeInventoryInfo(CreativeInventoryInfo::CATEGORY_CONSTRUCTION,$creativeGroup)
 					);
 				}elseif($placement==="block"){
 					$placeholderIdentifier="pluginfd:placeholder_".$family."_".$materialKey."_".$voxelType;
