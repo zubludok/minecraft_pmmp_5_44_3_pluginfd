@@ -9,7 +9,6 @@ final class BlockCatalog{
     private static array $blocks=[];
 
     private const GEOLOGY_ALIASES=[
-        "stone"=>"STONE",
         "granit"=>"GRANITE",
         "granite"=>"GRANITE",
         "diorite"=>"DIORITE",
@@ -33,7 +32,8 @@ final class BlockCatalog{
         "shales"=>"SHALE",
         "gneiss"=>"GNEISS",
         "quartzite"=>"QUARTZITE",
-        "quartzites"=>"QUARTZITE"
+        "quartzites"=>"QUARTZITE",
+        "gabbro"=>"GABBRO"
     ];
 
     public static function register(string $identifier,array $data): void{
@@ -44,11 +44,10 @@ final class BlockCatalog{
         if(isset(self::$blocks[$identifier])){
             throw new \InvalidArgumentException("Block already exists in catalog: ".$identifier);
         }
+
         $material=strtolower(trim((string)($data["material"]??"")));
-        $geology=self::resolveGeology(
-            $data["geology"]??null,
-            $material
-        );
+        $geology=self::resolveGeology($data["geology"]??null,$material);
+
         self::$blocks[$identifier]=[
             "identifier"=>$identifier,
             "family"=>(string)($data["family"]??""),
@@ -64,14 +63,11 @@ final class BlockCatalog{
         ];
     }
 
-    private static function resolveGeology(
-        mixed $geology,
-        string $material
-    ): ?string{
+    private static function resolveGeology(mixed $geology,string $material): ?string{
         if(is_string($geology) && trim($geology)!==""){
             return strtoupper(trim($geology));
         }
-        // Убираем буквенный суффикс варианта: granit_a -> granit.
+
         $base=preg_replace('/_[a-z]$/i',"",$material)??$material;
         return self::GEOLOGY_ALIASES[$base]??null;
     }

@@ -8,6 +8,7 @@ use customiesdevs\customies\block\CustomiesBlockFactory;
 use customiesdevs\customies\item\CreativeInventoryInfo;
 
 use pluginfd\block\TrashBlock;
+use pluginfd\catalog\BlockCatalog;
 
 use pocketmine\block\BlockIdentifier;
 use pocketmine\block\BlockTypeIds;
@@ -62,6 +63,11 @@ final class SimpleBlockRegistrar{
                     $creativeGroup
                 )
             );
+
+            BlockCatalog::register($identifier,[
+                "family"=>"simple",
+                "material"=>$materialKey
+            ]);
         }
     }
 }
