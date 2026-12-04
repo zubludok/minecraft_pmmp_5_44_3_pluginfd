@@ -155,7 +155,7 @@ final class ResourceBlockRegistrar{
                 ));
 
                 if($logEvery>0 && $registered%$logEvery===0){
-                    $progress?->__invoke("[{$family}] {$registered}/{$total} | {$pairKey} | {$elapsed} сек.");
+                    $progress?->__invoke("[{$family}] {$registered}/{$total}");
                 }
             }
         }

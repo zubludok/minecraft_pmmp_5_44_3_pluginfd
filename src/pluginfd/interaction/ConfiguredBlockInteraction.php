@@ -35,11 +35,11 @@ final class ConfiguredBlockInteraction{
 		if($action===PlayerInteractEvent::LEFT_CLICK_BLOCK){
 			$event->cancel();
 			$type=$block->getVoxelType();
-			if($type==="layered"){
+			if($type==="lay"){
 				$this->handleLayered($block,$player,$event->getFace());
 				return;
 			}
-			if($type==="layeredvn" || $type==="layeredvw"){
+			if($type==="layvn" || $type==="layvw"){
 				$this->handleVerticalLayered($block,$player,$event);
 				return;
 			}
@@ -61,7 +61,7 @@ final class ConfiguredBlockInteraction{
 			return;
 		}
 		$materialItem=match($block->getMaterialKey()){
-			"sand","sand_white","sand_beige","sand_orange"=>VanillaBlocks::SAND()->asItem(),
+			"sand","sand_w","sand_b","sand_o"=>VanillaBlocks::SAND()->asItem(),
 			"dirt"=>VanillaBlocks::DIRT()->asItem(),
 			"stone"=>VanillaBlocks::STONE()->asItem(),
 			default=>null
@@ -110,7 +110,7 @@ final class ConfiguredBlockInteraction{
 		// ближайший существующий крайний слой.
 		if(
 			$event->getAction()===PlayerInteractEvent::LEFT_CLICK_BLOCK &&
-			in_array($block->getVoxelType(),["layered","layered_half"],true)
+			in_array($block->getVoxelType(),["lay","layh"],true)
 		){
 			$mask=$block->getMask();
 			$count=$block->getBoneCount();
@@ -152,7 +152,7 @@ final class ConfiguredBlockInteraction{
 		$localY=$hit->y-$position->y;
 		$localZ=$hit->z-$position->z;
 		if(
-			$block->getVoxelType()==="columnar" &&
+			$block->getVoxelType()==="colum" &&
 			$event->getAction()===PlayerInteractEvent::LEFT_CLICK_BLOCK
 		){
 			return $this->getColumnarBoneBit($block,$localX,$localZ,$face);
@@ -279,7 +279,7 @@ final class ConfiguredBlockInteraction{
 		$position=$block->getPosition();
 
 		// layeredvn: удар с NORTH/SOUTH определяем по близости к EAST/WEST.
-		if($type==="layeredvn" && in_array($face,[Facing::NORTH,Facing::SOUTH],true)){
+		if($type==="layvn" && in_array($face,[Facing::NORTH,Facing::SOUTH],true)){
 			$hit=$this->getRayHit($player,$position,$face);
 			if($hit===null){
 				return;
@@ -289,7 +289,7 @@ final class ConfiguredBlockInteraction{
 		}
 
 		// layeredvw: удар с EAST/WEST определяем по близости к NORTH/SOUTH.
-		if($type==="layeredvw" && in_array($face,[Facing::EAST,Facing::WEST],true)){
+		if($type==="layvw" && in_array($face,[Facing::EAST,Facing::WEST],true)){
 			$hit=$this->getRayHit($player,$position,$face);
 			if($hit===null){
 				return;
@@ -298,7 +298,7 @@ final class ConfiguredBlockInteraction{
 			$face=$localZ<0.5?Facing::NORTH:Facing::SOUTH;
 		}
 
-		if($type==="layeredvn"){
+		if($type==="layvn"){
 			$reverse=$face===Facing::EAST;
 			$forward=$face===Facing::WEST;
 		}else{
@@ -323,7 +323,7 @@ final class ConfiguredBlockInteraction{
 				7=>2,
 				default=>null
 			};
-		}elseif($type==="layeredvw"){
+		}elseif($type==="layvw"){
 			if($forward){
 				$bit=match($mask){
 					15=>3,
@@ -407,7 +407,7 @@ final class ConfiguredBlockInteraction{
 			}
 		}
 
-		if($type==="columnar"){
+		if($type==="colum"){
 			if(in_array($face,[Facing::EAST,Facing::WEST],true)){
 				$fallback=match($bit){
 					0=>3,

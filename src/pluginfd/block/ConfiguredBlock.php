@@ -70,7 +70,7 @@ final class ConfiguredBlock extends Block implements BlockComponents,BlockPermut
 		$this->allowedMasks=$profile["masks"];
 
 		$this->maxMask=$this->boneCount===0?1:(1<<$this->boneCount)-1;
-		$this->mask=match($voxelType){"cuber","layered_half"=>1,default=>$this->maxMask};
+		$this->mask=match($voxelType){"cuber","layh"=>1,default=>$this->maxMask};
 
 		// Родительский конструктор вызывает describeBlockOnlyState().
 		parent::__construct(
@@ -144,7 +144,7 @@ final class ConfiguredBlock extends Block implements BlockComponents,BlockPermut
 		if($this->boneCount===0){
 			return null;
 		}
-		if($this->voxelType==="layered" || $this->voxelType==="layered_half"){
+		if($this->voxelType==="lay" || $this->voxelType==="layh"){
 			if($y>=1.0){
 				return $this->getOuterLayerBit(true);
 			}
@@ -155,8 +155,8 @@ final class ConfiguredBlock extends Block implements BlockComponents,BlockPermut
 		$x=max(0.0,min(0.999999,$x));
 		$y=max(0.0,min(0.999999,$y));
 		$z=max(0.0,min(0.999999,$z));
-		if($this->voxelType==="layeredvn"){return min(3,(int)floor($z*4));}
-		if($this->voxelType==="layeredvw"){return min(3,(int)floor($x*4));}
+		if($this->voxelType==="layvn"){return min(3,(int)floor($z*4));}
+		if($this->voxelType==="layvw"){return min(3,(int)floor($x*4));}
 		$south=$z>=0.5;
 		$corner=match(true){
 			$x>=0.5 && !$south=>0,
@@ -167,12 +167,12 @@ final class ConfiguredBlock extends Block implements BlockComponents,BlockPermut
 		return match($this->voxelType){
 			"cubev"=>($y>=7/16?0:4)+$corner,
 			"cuber"=>$this->getActiveBoneBit(),
-			"layered"=>
+			"lay"=>
 				$y<4/16?0:
 				($y<8/16?1:
 				($y<12/16?2:3)),
-			"layered_half"=>$y<7/16?0:1,
-			"columnar"=>match($corner){
+			"layh"=>$y<7/16?0:1,
+			"colum"=>match($corner){
 				0=>3,
 				1=>2,
 				2=>0,
@@ -208,7 +208,7 @@ final class ConfiguredBlock extends Block implements BlockComponents,BlockPermut
 		if(($this->mask&(1<<$bit))===0){
 			return false;
 		}
-		if($this->voxelType!=="layered" && $this->voxelType!=="layered_half"){
+		if($this->voxelType!=="lay" && $this->voxelType!=="layh"){
 			return true;
 		}
 		$lowest=null;
@@ -232,7 +232,7 @@ final class ConfiguredBlock extends Block implements BlockComponents,BlockPermut
 		if($this->voxelType==="cuber"){
 			return [-8,0,-8,8,16,8];
 		}
-		if($this->voxelType==="layered"){
+		if($this->voxelType==="lay"){
 			$bounds=[
 				[0,4],
 				[4,8],
@@ -241,7 +241,7 @@ final class ConfiguredBlock extends Block implements BlockComponents,BlockPermut
 			];
 			return [-8,$bounds[$bit][0],-8,8,$bounds[$bit][1],8];
 		}
-		if($this->voxelType==="layered_half"){
+		if($this->voxelType==="layh"){
 			$bounds=[
 				[0,8],
 				[8,16]
@@ -249,15 +249,15 @@ final class ConfiguredBlock extends Block implements BlockComponents,BlockPermut
 
 			return [-8,$bounds[$bit][0],-8,8,$bounds[$bit][1],8];
 		}
-		if($this->voxelType==="layeredvn"){
+		if($this->voxelType==="layvn"){
 			$minX=8-($bit+1)*4;
 			return [$minX,0,-8,$minX+4,16,8];
 		}
-		if($this->voxelType==="layeredvw"){
+		if($this->voxelType==="layvw"){
 			$minZ=-8+$bit*4;
 			return [-8,0,$minZ,8,16,$minZ+4];
 		}
-		if($this->voxelType==="columnar"){
+		if($this->voxelType==="colum"){
 			$corner=match($bit){
 				0=>2,
 				1=>3,

@@ -39,28 +39,28 @@ final class VoxelCatalog{
             "bones"=>["main","ba","bb","bc","bd","be","bf"],
             "masks"=>[1,2]
         ],
-        "layered"=>[
-            "geometry"=>"geometry.voxel.layered",
+        "lay"=>[
+            "geometry"=>"geometry.voxel.lay",
             "bones"=>["ba","bb","bc","bd"],
             "masks"=>[15,7,3,1,12,4]
         ],
-        "layered_half"=>[
-            "geometry"=>"geometry.voxel.layered_half",
+        "layh"=>[
+            "geometry"=>"geometry.voxel.layh",
             "bones"=>["ba","bb"],
             "masks"=>[1,2]
         ],
-        "layeredvn"=>[
-            "geometry"=>"geometry.voxel.layeredvn",
+        "layvn"=>[
+            "geometry"=>"geometry.voxel.layvn",
             "bones"=>["ba","bb","bc","bd"],
             "masks"=>[15,14,12,8,7,3,1]
         ],
-        "layeredvw"=>[
-            "geometry"=>"geometry.voxel.layeredvw",
+        "layvw"=>[
+            "geometry"=>"geometry.voxel.layvw",
             "bones"=>["ba","bb","bc","bd"],
             "masks"=>[15,14,12,8,7,3,1]
         ],
-        "columnar"=>[
-            "geometry"=>"geometry.voxel.columnar",
+        "colum"=>[
+            "geometry"=>"geometry.voxel.colum",
             "bones"=>["ba","bb","bc","bd"],
             "masks"=>[15,0,1,2,3,4,5,6,7,8,9,10,11,12,13,14]
         ]
