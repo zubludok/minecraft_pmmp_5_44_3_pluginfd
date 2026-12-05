@@ -9,31 +9,23 @@ final class BlockCatalog{
     private static array $blocks=[];
 
     private const GEOLOGY_ALIASES=[
-        "granit"=>"GRANITE",
-        "granite"=>"GRANITE",
+        "granit"=>"GRANIT",
         "diorite"=>"DIORITE",
         "andesite"=>"ANDESITE",
+        "gabbro"=>"GABBRO",
         "basalt"=>"BASALT",
         "tuff"=>"TUFF",
-        "deepslate"=>"DEEPSLATE",
         "calcite"=>"CALCITE",
         "sand"=>"SAND",
-        "sand_white"=>"SAND",
-        "sand_beige"=>"SAND",
-        "sand_orange"=>"SAND",
         "gravel"=>"GRAVEL",
         "clay"=>"CLAY",
         "limestone"=>"LIMESTONE",
-        "dripstone"=>"DRIPSTONE",
+        "dirt"=>"DIRT",
         "sandstone"=>"SANDSTONE",
-        "red_sandstone"=>"RED_SANDSTONE",
         "marble"=>"MARBLE",
-        "shale"=>"SHALE",
-        "shales"=>"SHALE",
+        "shales"=>"SHALES",
         "gneiss"=>"GNEISS",
-        "quartzite"=>"QUARTZITE",
-        "quartzites"=>"QUARTZITE",
-        "gabbro"=>"GABBRO"
+        "quartzites"=>"QUARTZITES"
     ];
 
     public static function register(string $identifier,array $data): void{
