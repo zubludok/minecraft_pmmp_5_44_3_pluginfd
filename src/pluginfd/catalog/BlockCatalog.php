@@ -30,29 +30,44 @@ final class BlockCatalog{
 
     public static function register(string $identifier,array $data): void{
         $identifier=strtolower(trim($identifier));
+
         if($identifier===""){
             throw new \InvalidArgumentException("Block identifier cannot be empty");
         }
+
         if(isset(self::$blocks[$identifier])){
             throw new \InvalidArgumentException("Block already exists in catalog: ".$identifier);
         }
 
         $material=strtolower(trim((string)($data["material"]??"")));
         $geology=self::resolveGeology($data["geology"]??null,$material);
+        $role=(string)($data["role"]??($geology!==null?"rock":"block"));
+        $voxel=(string)($data["voxel"]??"");
 
-        self::$blocks[$identifier]=[
+        $variant=$role==="rock" && $geology!==null
+            ?(string)($data["material_variant"]??self::resolveVariant($material))
+            :($data["variant"]??null);
+
+        $block=[
             "identifier"=>$identifier,
             "family"=>(string)($data["family"]??""),
             "material"=>$material,
-            "role"=>(string)($data["role"]??($geology!==null?"rock":"block")),
+            "role"=>$role,
             "geology"=>$geology,
-            "voxel"=>(string)($data["voxel"]??""),
+            "variant"=>$variant,
+            "voxel"=>$voxel,
             "geometry"=>(string)($data["geometry"]??""),
             "base_material"=>$data["base_material"]??null,
             "resource_material"=>$data["resource_material"]??null,
-            "variant"=>$data["variant"]??null,
             "stripped"=>(bool)($data["stripped"]??false)
         ];
+
+        if($voxel!=="" && isset($data["masks"]) && is_array($data["masks"])){
+            $masks=array_values(array_unique(array_map("intval",$data["masks"])));
+            $block["masks"]=$masks;
+        }
+
+        self::$blocks[$identifier]=$block;
     }
 
     private static function resolveGeology(mixed $geology,string $material): ?string{
@@ -61,7 +76,16 @@ final class BlockCatalog{
         }
 
         $base=preg_replace('/_[a-z]$/i',"",$material)??$material;
+
         return self::GEOLOGY_ALIASES[$base]??null;
+    }
+
+    private static function resolveVariant(string $material): string{
+        if(preg_match('/_([a-z])$/i',$material,$matches)===1){
+            return strtolower($matches[1]);
+        }
+
+        return "default";
     }
 
     public static function getAll(): array{
@@ -72,25 +96,58 @@ final class BlockCatalog{
         return self::$blocks[strtolower(trim($identifier))]??null;
     }
 
+    /**
+     * Структура:
+     * GEOLOGY
+     *   VARIANT
+     *     material
+     *     blocks
+     *       BLOCK_TYPE
+     *         identifier
+     *         masks (если имеются)
+     */
     public static function getGeologyCatalog(): array{
         $catalog=[];
+
         foreach(self::$blocks as $block){
             if($block["role"]!=="rock" || $block["geology"]===null){
                 continue;
             }
-            $catalog[$block["geology"]][]=$block;
+
+            $geology=$block["geology"];
+            $variant=(string)$block["variant"];
+
+            if(!isset($catalog[$geology][$variant])){
+                $catalog[$geology][$variant]=[
+                    "material"=>$block["material"],
+                    "blocks"=>[]
+                ];
+            }
+
+            $blockType=$block["voxel"]!==""?$block["voxel"]:$block["family"];
+
+            $catalog[$geology][$variant]["blocks"][$blockType]=$block;
         }
+
+        ksort($catalog);
+
+        foreach($catalog as &$variants){
+            ksort($variants);
+        }
+        unset($variants);
+
         return $catalog;
     }
 
     public static function getGeologyVariants(string $geology): array{
         $geology=strtoupper(trim($geology));
+
         return self::getGeologyCatalog()[$geology]??[];
     }
 
     public static function export(): array{
         return [
-            "version"=>1,
+            "version"=>2,
             "blocks"=>self::getAll(),
             "geology"=>self::getGeologyCatalog()
         ];
