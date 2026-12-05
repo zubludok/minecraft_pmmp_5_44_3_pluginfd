@@ -14,12 +14,14 @@ use pocketmine\block\Block;
 use pocketmine\block\BlockBreakInfo;
 use pocketmine\block\BlockIdentifier;
 use pocketmine\block\BlockTypeInfo;
+use pocketmine\block\utils\Fallable;
 
 use pluginfd\material\BlockMaterialCatalog;
 
-class TrashBlock extends Block implements BlockComponents{
+class TrashBlock extends Block implements BlockComponents,Fallable{
 
     use BlockComponentsTrait;
+    use GravityTrait;
 
     private bool $gravity;
 

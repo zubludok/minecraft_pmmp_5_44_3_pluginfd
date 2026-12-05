@@ -21,6 +21,7 @@ use pocketmine\block\Block;
 use pocketmine\block\BlockBreakInfo;
 use pocketmine\block\BlockIdentifier;
 use pocketmine\block\BlockTypeInfo;
+use pocketmine\block\utils\Fallable;
 
 use pocketmine\data\bedrock\block\convert\BlockStateReader;
 use pocketmine\data\bedrock\block\convert\BlockStateWriter;
@@ -31,10 +32,11 @@ use pocketmine\math\Vector3;
 
 use pluginfd\variant\VoxelCatalog;
 
-final class ConfiguredBlock extends Block implements BlockComponents,BlockPermutations{
+final class ConfiguredBlock extends Block implements BlockComponents,BlockPermutations,Fallable{
 
     use BlockComponentsTrait;
     use BlockPermutationsTrait;
+    use GravityTrait;
 
     public const STATE_MASK="pluginfd:voxel_mask";
 

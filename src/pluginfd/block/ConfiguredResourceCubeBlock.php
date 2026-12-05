@@ -17,13 +17,15 @@ use pocketmine\block\Block;
 use pocketmine\block\BlockBreakInfo;
 use pocketmine\block\BlockIdentifier;
 use pocketmine\block\BlockTypeInfo;
+use pocketmine\block\utils\Fallable;
 
 use pocketmine\math\AxisAlignedBB;
 use pocketmine\math\Vector3;
 
-final class ConfiguredResourceCubeBlock extends Block implements BlockComponents{
+final class ConfiguredResourceCubeBlock extends Block implements BlockComponents,Fallable{
 
     use BlockComponentsTrait;
+    use GravityTrait;
 
     private bool $gravity;
 
