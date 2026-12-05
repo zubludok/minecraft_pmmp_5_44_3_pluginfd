@@ -57,6 +57,9 @@ diorite_a,diorite_b,diorite_c,diorite_d
 Гранит:  
 granit_a,granit_b,granit_c,granit_d,granit_e,granit_f,granit_g,granit_h,granit_i,granit_j,granit_k  
   
+Гнейс:  
+gneiss_a,gneiss_b,gneiss_c,gneiss_d,gneiss_e,gneiss_f
+
 Известняк:  
 limestone_a,limestone_b,limestone_c,limestone_d  
   
@@ -90,3 +93,6 @@ gabbro_a,gabbro_b,gabbro_c
 Алюминий (Aluminum),  
 Кобальт (Cobalt),  
 Ртуть (Mercury)  
+  
+Уголь (Coal),  
+Сера (sulfurs)
