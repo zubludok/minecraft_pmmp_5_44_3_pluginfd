@@ -33,7 +33,6 @@ final class TreeBlockRegistrar{
             $total+=count($variants)*$multiplier;
         }
         $registered=0;
-        $startTime=microtime(true);
         $progress?->__invoke("Начало регистрации {$family}. Всего блоков: {$total}");
         foreach($materials as $materialKey=>$materialData){
             $progress?->__invoke("Обработка материала: {$materialKey}");
@@ -63,7 +62,6 @@ final class TreeBlockRegistrar{
                     $registered,
                     $total,
                     $logEvery,
-                    $startTime,
                     $family,
                     $materialKey,
                     $variantKey
@@ -87,7 +85,6 @@ final class TreeBlockRegistrar{
                         $registered,
                         $total,
                         $logEvery,
-                        $startTime,
                         $family,
                         $materialKey,
                         $variantKey."_stripped"
@@ -95,7 +92,6 @@ final class TreeBlockRegistrar{
                 }
             }
         }
-        $elapsed=round(microtime(true)-$startTime,2);
         $progress?->__invoke(
             "Регистрация {$family} завершена: {$registered}/{$total}. ".
             "Время: {$elapsed} сек."
@@ -183,7 +179,6 @@ final class TreeBlockRegistrar{
         int $registered,
         int $total,
         int $logEvery,
-        float $startTime,
         string $family,
         string $materialKey,
         string $variantKey
@@ -192,11 +187,9 @@ final class TreeBlockRegistrar{
             return;
         }
 
-        $elapsed=round(microtime(true)-$startTime,2);
-
-        $progress?->__invoke(
-            "[{$family}] {$registered}/{$total} | ".
-            "{$materialKey} + {$variantKey} | {$elapsed} сек."
-        );
+		$progress?->__invoke(
+			"[{$family}] {$registered}/{$total} | ".
+			"{$materialKey} + {$variantKey}"
+		);
     }
 }

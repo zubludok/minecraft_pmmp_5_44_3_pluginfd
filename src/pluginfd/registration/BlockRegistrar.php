@@ -28,10 +28,16 @@ final class BlockRegistrar{
         ?callable $progress=null,
         int $logEvery=50
     ): void{
-        $total=count($materials);
-        $registered=0;
-        $startTime=microtime(true);
-        $progress?->__invoke("Начало регистрации семейства {$family}. Всего блоков: {$total}");
+        $total=0;
+		foreach($materials as $materialData){
+			$voxelTypes=array_values(array_unique(array_filter(
+				array_map("trim",explode(",",strtolower((string)($materialData["voxel"]??"")))),
+				static fn(string $type):bool=>$type!==""
+			)));
+			$total+=count($voxelTypes);
+		}
+		$registered=0;
+		$progress?->__invoke("Начало регистрации семейства {$family}. Всего блоков: {$total}");
         foreach($materials as $materialKey=>$materialData){
             $progress?->__invoke("Обработка материала: {$materialKey}");
 			$voxelTypes=array_values(array_unique(array_filter(
@@ -141,12 +147,10 @@ final class BlockRegistrar{
 				}
 				++$registered;
 				if($logEvery>0 && $registered%$logEvery===0){
-					$elapsed=round(microtime(true)-$startTime,2);
-					$progress?->__invoke("[{$family}] {$registered}/{$total} | {$materialKey} ({$voxelType}, {$placement}) | {$elapsed} сек.");
+					$progress?->__invoke("[{$family}] {$registered}/{$total} | {$materialKey} ({$voxelType})");
 				}
 			}
         }
-        $elapsed=round(microtime(true)-$startTime,2);
-        $progress?->__invoke("Регистрация {$family} завершена: {$registered}/{$total}. Время: {$elapsed} сек.");
+        $progress?->__invoke("Регистрация {$family} завершена: {$registered}/{$total}.");
     }
 }

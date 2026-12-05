@@ -46,7 +46,6 @@ final class ResourceBlockRegistrar{
         }
 
         $registered=0;
-        $startTime=microtime(true);
 
         $progress?->__invoke("Начало регистрации {$family}. Всего блоков: {$total}");
 
@@ -65,8 +64,6 @@ final class ResourceBlockRegistrar{
             $resourceName=(string)($resourceData["name"]??$resourceKey);
             $hardness=(float)($baseData["hardness"]??1.0);
             $gravity=(bool)($baseData["gravity"]??false);
-
-            $progress?->__invoke("Обработка сочетания: {$pairKey}");
 
             foreach($selectedVariants[$pairKey] as $resourceVariant){
                 $suffix=(string)$resourceVariant["suffix"];
@@ -142,26 +139,13 @@ final class ResourceBlockRegistrar{
                 ]);
 
                 ++$registered;
-
-                $totalMs=(microtime(true)-$startTime)*1000;
-                $elapsed=round(microtime(true)-$startTime,2);
-
-                $progress?->__invoke(sprintf(
-                    "[{$family}] %d/%d | %s | с начала: %.2f сек.",
-                    $registered,
-                    $total,
-                    $blockIdentifier,
-                    $totalMs,
-                    $elapsed
-                ));
-
-                if($logEvery>0 && $registered%$logEvery===0){
-                    $progress?->__invoke("[{$family}] {$registered}/{$total}");
-                }
+				if($logEvery>0 && $registered%$logEvery===0){
+					$progress?->__invoke(
+						"[{$family}] {$registered}/{$total} | {$blockIdentifier}"
+					);
+				}
             }
         }
-
-        $elapsed=round(microtime(true)-$startTime,2);
-        $progress?->__invoke("Регистрация {$family} завершена: {$registered}/{$total}. Время: {$elapsed} сек.");
+        $progress?->__invoke("Регистрация {$family} завершена: {$registered}/{$total}.");
     }
 }

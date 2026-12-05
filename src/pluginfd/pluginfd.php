@@ -23,6 +23,7 @@ use pluginfd\variant\ResourceVoxelCatalog;
 use pluginfd\variant\TreeVariantCatalog;
 use pluginfd\variant\VoxelCatalog;
 use pluginfd\catalog\BlockCatalog;
+use customiesdevs\customies\block\BlockPalette;
 
 use customiesdevs\customies\block\CustomiesBlockFactory;
 use pocketmine\block\BlockIdentifier;
@@ -1144,7 +1145,7 @@ class pluginfd extends PluginBase{
 			],
 			
 			/* MINERALS */
-			"calcite_a_onyx"=>[
+ 			"calcite_a_onyx"=>[
 				"base"	=>["key"	=>"calcite_a",		"name"	=>"Cal",		"hardness"	=>1.5,	"gravity"	=>false],
 				"res"	=>["key"	=>"onyx",			"name"	=>"Ony"],
 				"variants"=>["large"]
@@ -1216,29 +1217,29 @@ class pluginfd extends PluginBase{
 				"res"	=>["key"	=>"jasper",			"name"	=>"Jas"],
 				"variants"=>["medium"]
 			],
-			"basalt_e_jasper"=>[
-				"base"	=>["key"	=>"basalt_e",		"name"	=>"Bas",		"hardness"	=>1.5,	"gravity"	=>false],
+			"basalt_d_jasper"=>[
+				"base"	=>["key"	=>"basalt_d",		"name"	=>"Bas",		"hardness"	=>1.5,	"gravity"	=>false],
 				"res"	=>["key"	=>"jasper",			"name"	=>"Jas"],
 				"variants"=>["medium"]
 			],
 			
-			"andesits_a_obsidian"=>[
-				"base"	=>["key"	=>"andesits_a",		"name"	=>"And",		"hardness"	=>1.5,	"gravity"	=>false],
+ 			"andesite_a_obsidian"=>[
+				"base"	=>["key"	=>"andesite_a",		"name"	=>"And",		"hardness"	=>1.5,	"gravity"	=>false],
 				"res"	=>["key"	=>"obsidian",		"name"	=>"Obs"],
 				"variants"=>["medium"]
 			],
-			"andesits_b_obsidian"=>[
-				"base"	=>["key"	=>"andesits_b",		"name"	=>"And",		"hardness"	=>1.5,	"gravity"	=>false],
+			"andesite_b_obsidian"=>[
+				"base"	=>["key"	=>"andesite_b",		"name"	=>"And",		"hardness"	=>1.5,	"gravity"	=>false],
 				"res"	=>["key"	=>"obsidian",		"name"	=>"Obs"],
 				"variants"=>["medium"]
 			],
-			"andesits_c_obsidian"=>[
-				"base"	=>["key"	=>"andesits_c",		"name"	=>"And",		"hardness"	=>1.5,	"gravity"	=>false],
+			"andesite_c_obsidian"=>[
+				"base"	=>["key"	=>"andesite_c",		"name"	=>"And",		"hardness"	=>1.5,	"gravity"	=>false],
 				"res"	=>["key"	=>"obsidian",		"name"	=>"Obs"],
 				"variants"=>["medium"]
 			],
-			"andesits_d_obsidian"=>[
-				"base"	=>["key"	=>"andesits_d",		"name"	=>"And",		"hardness"	=>1.5,	"gravity"	=>false],
+			"andesite_d_obsidian"=>[
+				"base"	=>["key"	=>"andesite_d",		"name"	=>"And",		"hardness"	=>1.5,	"gravity"	=>false],
 				"res"	=>["key"	=>"obsidian",		"name"	=>"Obs"],
 				"variants"=>["medium"]
 			],
@@ -1269,17 +1270,17 @@ class pluginfd extends PluginBase{
 				"variants"=>["medium"]
 			],
 			"limestone_b_malachit"=>[
-				"base"	=>["key"	=>"Limestone_b",	"name"	=>"Lim",		"hardness"	=>1.5,	"gravity"	=>false],
+				"base"	=>["key"	=>"limestone_b",	"name"	=>"Lim",		"hardness"	=>1.5,	"gravity"	=>false],
 				"res"	=>["key"	=>"malachit",		"name"	=>"Mal"],
 				"variants"=>["medium"]
 			],
 			"limestone_c_malachit"=>[
-				"base"	=>["key"	=>"Limestone_c",	"name"	=>"Lim",		"hardness"	=>1.5,	"gravity"	=>false],
+				"base"	=>["key"	=>"limestone_c",	"name"	=>"Lim",		"hardness"	=>1.5,	"gravity"	=>false],
 				"res"	=>["key"	=>"malachit",		"name"	=>"Mal"],
 				"variants"=>["medium"]
 			],
 			"limestone_d_malachit"=>[
-				"base"	=>["key"	=>"Limestone_d",	"name"	=>"Lim",		"hardness"	=>1.5,	"gravity"	=>false],
+				"base"	=>["key"	=>"limestone_d",	"name"	=>"Lim",		"hardness"	=>1.5,	"gravity"	=>false],
 				"res"	=>["key"	=>"malachit",		"name"	=>"Mal"],
 				"variants"=>["medium"]
 			],
@@ -1412,8 +1413,8 @@ class pluginfd extends PluginBase{
 				"res"	=>["key"	=>"jade",			"name"	=>"Jad"],
 				"variants"=>["medium"]
 			],
-			"gneiss_g_jade"=>[
-				"base"	=>["key"	=>"gneiss_g",		"name"	=>"Gne",		"hardness"	=>1.5,	"gravity"	=>false],
+			"gneiss_f_jade"=>[
+				"base"	=>["key"	=>"gneiss_f",		"name"	=>"Gne",		"hardness"	=>1.5,	"gravity"	=>false],
 				"res"	=>["key"	=>"jade",			"name"	=>"Jad"],
 				"variants"=>["medium"]
 			],
@@ -1474,6 +1475,11 @@ class pluginfd extends PluginBase{
 			$progress,
 			10
 		); */
+		
+		$paletteCount=count(BlockPalette::getInstance()->getCustomStates());
+		$this->getLogger()->info(
+			"Палитра блоков: {$paletteCount} состояний (включая маски)."
+		);
 		
 		// Установка воксельных блоков
 		$this->getServer()->getPluginManager()->registerEvents(
