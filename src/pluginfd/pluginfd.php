@@ -309,6 +309,36 @@ class pluginfd extends PluginBase{
 				"res"	=>["key"	=>"aurum",			"name"	=>"Au"],
 				"variants"=>["medium","large"]
 			],
+			"gneiss_a_aurum"=>[
+				"base"	=>["key"	=>"gneiss_a",		"name"	=>"Gne",		"hardness"	=>1.5,	"gravity"	=>false],
+				"res"	=>["key"	=>"aurum",			"name"	=>"Au"],
+				"variants"=>["medium"]
+			],
+			"gneiss_b_aurum"=>[
+				"base"	=>["key"	=>"gneiss_b",		"name"	=>"Gne",		"hardness"	=>1.5,	"gravity"	=>false],
+				"res"	=>["key"	=>"aurum",			"name"	=>"Au"],
+				"variants"=>["medium"]
+			],
+			"gneiss_c_aurum"=>[
+				"base"	=>["key"	=>"gneiss_c",		"name"	=>"Gne",		"hardness"	=>1.5,	"gravity"	=>false],
+				"res"	=>["key"	=>"aurum",			"name"	=>"Au"],
+				"variants"=>["medium"]
+			],
+			"gneiss_d_aurum"=>[
+				"base"	=>["key"	=>"gneiss_d",		"name"	=>"Gne",		"hardness"	=>1.5,	"gravity"	=>false],
+				"res"	=>["key"	=>"aurum",			"name"	=>"Au"],
+				"variants"=>["medium"]
+			],
+			"gneiss_e_aurum"=>[
+				"base"	=>["key"	=>"gneiss_e",		"name"	=>"Gne",		"hardness"	=>1.5,	"gravity"	=>false],
+				"res"	=>["key"	=>"aurum",			"name"	=>"Au"],
+				"variants"=>["medium"]
+			],
+			"gneiss_f_aurum"=>[
+				"base"	=>["key"	=>"gneiss_f",		"name"	=>"Gne",		"hardness"	=>1.5,	"gravity"	=>false],
+				"res"	=>["key"	=>"aurum",			"name"	=>"Au"],
+				"variants"=>["medium"]
+			],
 			
 			/* SILVER */
 			"limestone_a_silver"=>[
@@ -651,6 +681,36 @@ class pluginfd extends PluginBase{
 				"base"	=>["key"	=>"limestone_d","name"	=>"Lim",		"hardness"	=>1.5,	"gravity"	=>false],
 				"res"	=>["key"	=>"ferrum",		"name"	=>"Fe"],
 				"variants"=>["medium","large"]
+			],
+			"gneiss_a_ferrum"=>[
+				"base"	=>["key"	=>"gneiss_a",	"name"	=>"Gne",		"hardness"	=>1.5,	"gravity"	=>false],
+				"res"	=>["key"	=>"ferrum",		"name"	=>"Fe"],
+				"variants"=>["medium"]
+			],
+			"gneiss_b_ferrum"=>[
+				"base"	=>["key"	=>"gneiss_b",	"name"	=>"Gne",		"hardness"	=>1.5,	"gravity"	=>false],
+				"res"	=>["key"	=>"ferrum",		"name"	=>"Fe"],
+				"variants"=>["medium"]
+			],
+			"gneiss_c_ferrum"=>[
+				"base"	=>["key"	=>"gneiss_c",	"name"	=>"Gne",		"hardness"	=>1.5,	"gravity"	=>false],
+				"res"	=>["key"	=>"ferrum",		"name"	=>"FeFe"],
+				"variants"=>["medium"]
+			],
+			"gneiss_d_ferrum"=>[
+				"base"	=>["key"	=>"gneiss_d",	"name"	=>"Gne",		"hardness"	=>1.5,	"gravity"	=>false],
+				"res"	=>["key"	=>"ferrum",		"name"	=>"Fe"],
+				"variants"=>["medium"]
+			],
+			"gneiss_e_ferrum"=>[
+				"base"	=>["key"	=>"gneiss_e",	"name"	=>"Gne",		"hardness"	=>1.5,	"gravity"	=>false],
+				"res"	=>["key"	=>"ferrum",		"name"	=>"Fe"],
+				"variants"=>["medium"]
+			],
+			"gneiss_f_ferrum"=>[
+				"base"	=>["key"	=>"gneiss_f",	"name"	=>"Gne",		"hardness"	=>1.5,	"gravity"	=>false],
+				"res"	=>["key"	=>"ferrum",		"name"	=>"Fe"],
+				"variants"=>["medium"]
 			],
 			
 			/* ZINC */
