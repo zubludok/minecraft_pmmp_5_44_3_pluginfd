@@ -189,6 +189,7 @@ class pluginfd extends PluginBase{
 			"shales_d" 		=>["name"=>"Shales_d", 		"hardness"=>1.5, "gravity"=>false,	"voxel"=>"lay"],
 			"shales_e" 		=>["name"=>"Shales_e", 		"hardness"=>1.5, "gravity"=>false,	"voxel"=>"lay"],
 			
+			"coal_g" 		=>["name"=>"Coal_g", 		"hardness"=>1.5, "gravity"=>false,	"voxel"=>"lay"],
 			"coal_l" 		=>["name"=>"Coal_l", 		"hardness"=>1.5, "gravity"=>false,	"voxel"=>"lay"]
 		];
 		
