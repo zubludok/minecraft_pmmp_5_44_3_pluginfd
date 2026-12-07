@@ -465,6 +465,9 @@ final class ConfiguredBlockInteraction{
 		if($source!==null){
 			$player->getWorld()->addSound($block->getPosition(),new BlockBreakSound($source));
 		}
-		$this->removeBlock($block,$player);
+		$player->getWorld()->setBlock(
+			$block->getPosition(),
+			VanillaBlocks::AIR()
+		);
 	}
 }
