@@ -36,105 +36,149 @@ class pluginfd extends PluginBase{
 		- Песчаник с медью — позволит создавать отдельный тип осадочных медных месторождений.
 		- пегматит и фосфорит. 
 		- Добавить драгоценные камни: глмаз, опал, рубин, сапфир, аквамарин, гранат, турмалин
+		
+		Текузие материалы:
+		Базальт - 	это магматическая вулканическая горная порода основного состава, которая образуется при излиянии и застывании лавы на поверхности 
+					Земли (включая дно океана) силикатного магматического расплава. Это самая распространённая на поверхности Земли из эффузивных 
+					горных пород: по площади она занимает около 40% на континентах и свыше 90% на дне океанов.
+		Кальцит (CaCO₃) - один из самых распространённых минералов в земной коре. Он встречается в самых разных формах и условиях, играя важную роль 
+					в геологии и биологии.
+		Андезит - 	это магматическая вулканическая горная порода среднего состава, нормального ряда щёлочности. Название происходит от горной системы 
+					Анды в Южной Америке, где эта порода была впервые описана.
+		Диорит - 	магматическая интрузивная горная порода среднего состава, нормального ряда щёлочности. Название происходит от греческого слова 
+					diorizo —  «различаю», «разграничиваю».
+		Известняк - это осадочная горная порода, которая состоит преимущественно из карбоната кальция (CaCO₃). В природе он образуется в результате 
+					нескольких процессов, чаще всего — с участием живых организмов, но есть и другие пути.
+		Гранит - 	это магматическая (глубинная, или интрузивная) горная порода, которая образуется в результате медленной кристаллизации магмы 
+					на глубине 5–30 км в земной коре. Название происходит от латинского слова granum — «зерно», что отражает характерную 
+					полнокристаллическую зернистую структуру камня
+		Гнейс - 	это метаморфическая горная порода, которая характеризуется отчётливо выраженной параллельно-полосчатой текстурой 
+					(гнейсовой текстурой). Она образуется в условиях высоких температур и давления при метаморфизме различных исходных пород — 
+					магматических или осадочных.
+		Кварцит -	это метаморфическая горная порода, которая образуется в результате преобразования кварцевых песчаников под воздействием 
+					высоких температур, давления и других факторов. В её составе кварц составляет не менее 75% от общего объёма.
+		Туф -		это лёгкая, сцементированная, пористая горная порода. В природе он образуется в результате разных процессов, поэтому 
+					выделяют несколько его типов.
+		Габбро -	это магматическая интрузивная горная порода основного состава, которая формируется в недрах Земли при медленном остывании 
+					магмы. Название происходит от итальянского города Габбро в Тоскане, где порода была впервые описана.
+					
+		Интрузивная горная порода — это магматическая горная порода, которая образовалась в результате застывания магмы, внедрившейся в толщи 
+		земной коры и мантии, без выхода на поверхность Земли.
+					
+		Озвучка:
+		stone	Камень
+		grass	Трава
+		dirt	Земля
+		sand	Песок
+		gravel	Гравий
+		wood	Дубовые доски
+		glass	Стекло
+		metal	Железный блок
+		ice		Лёд
+		snow	Снег
+		clay	Глина
+		wool	Шерсть
+		leaves	Листва
 		*/
 		
     protected function onEnable(): void{
 		$simpleMaterials = [
-			"grass"			=>["name"=>"Grass",		"hardness"=>0.5],
-			"sand_w"		=>["name"=>"Sand_w",	"hardness"=>0.2,	"gravity"=>true],
-			"sand_b"		=>["name"=>"Sand_b",	"hardness"=>0.2,	"gravity"=>true],
-			"sand_o"		=>["name"=>"Sand_o",	"hardness"=>0.2,	"gravity"=>true],
+			"grass"			=>["name"=>"Grass",		"hardness"=>0.5, 						"sounds"=>["break"=>"grass","step"=>"grass"]],
+			"sand_w"		=>["name"=>"Sand_w",	"hardness"=>0.2,	"gravity"=>true, 	"sounds"=>["break"=>"stone","step"=>"stone"]],
+			"sand_b"		=>["name"=>"Sand_b",	"hardness"=>0.2,	"gravity"=>true, 	"sounds"=>["break"=>"stone","step"=>"stone"]],
+			"sand_o"		=>["name"=>"Sand_o",	"hardness"=>0.2,	"gravity"=>true, 	"sounds"=>["break"=>"stone","step"=>"stone"]],
 			
-			"clay_a"		=>["name"=>"Clay_a",	"hardness"=>0.2,	"gravity"=>true],
-			"clay_b"		=>["name"=>"Clay_b",	"hardness"=>0.2,	"gravity"=>true],
-			"clay_c"		=>["name"=>"Clay_c",	"hardness"=>0.2,	"gravity"=>true],
-			"clay_d"		=>["name"=>"Clay_d",	"hardness"=>0.2,	"gravity"=>true],
-			"clay_e"		=>["name"=>"Clay_e",	"hardness"=>0.2,	"gravity"=>true],
-			"clay_f"		=>["name"=>"Clay_f",	"hardness"=>0.2,	"gravity"=>true],
-			"clay_g"		=>["name"=>"Clay_g",	"hardness"=>0.2,	"gravity"=>true],
-			"clay_h"		=>["name"=>"Clay_g",	"hardness"=>0.2,	"gravity"=>true],
-			"clay_i"		=>["name"=>"Clay_g",	"hardness"=>0.2,	"gravity"=>true],
+			"clay_a"		=>["name"=>"Clay_a",	"hardness"=>0.2, 	"sounds"=>["break"=>"clay","step"=>"clay"]],
+			"clay_b"		=>["name"=>"Clay_b",	"hardness"=>0.2, 	"sounds"=>["break"=>"clay","step"=>"clay"]],
+			"clay_c"		=>["name"=>"Clay_c",	"hardness"=>0.2, 	"sounds"=>["break"=>"clay","step"=>"clay"]],
+			"clay_d"		=>["name"=>"Clay_d",	"hardness"=>0.2, 	"sounds"=>["break"=>"clay","step"=>"clay"]],
+			"clay_e"		=>["name"=>"Clay_e",	"hardness"=>0.2, 	"sounds"=>["break"=>"clay","step"=>"clay"]],
+			"clay_f"		=>["name"=>"Clay_f",	"hardness"=>0.2, 	"sounds"=>["break"=>"clay","step"=>"clay"]],
+			"clay_g"		=>["name"=>"Clay_g",	"hardness"=>0.2, 	"sounds"=>["break"=>"clay","step"=>"clay"]],
+			"clay_h"		=>["name"=>"Clay_h",	"hardness"=>0.2, 	"sounds"=>["break"=>"clay","step"=>"clay"]],
+			"clay_i"		=>["name"=>"Clay_g",	"hardness"=>0.2, 	"sounds"=>["break"=>"clay","step"=>"clay"]],
 			
-			"basalt_c"		=>["name"=>"Basalt_c",	"hardness"=>0.2],
-			"basalt_d"		=>["name"=>"Basalt_d",	"hardness"=>0.2],
+			"basalt_c"		=>["name"=>"Basalt_c",	"hardness"=>0.2, 	"sounds"=>["break"=>"stone","step"=>"stone"]],
+			"basalt_d"		=>["name"=>"Basalt_d",	"hardness"=>0.2, 	"sounds"=>["break"=>"stone","step"=>"stone"]],
 			
-			"calcite_a"		=>["name"=>"Calcite_a",	"hardness"=>0.2,	"gravity"=>true],
-			"calcite_b"		=>["name"=>"Calcite_b",	"hardness"=>0.2,	"gravity"=>true],
-			"calcite_c"		=>["name"=>"Calcite_c",	"hardness"=>0.2,	"gravity"=>true],
+			"calcite_a"		=>["name"=>"Calcite_a",	"hardness"=>0.2, 	"sounds"=>["break"=>"stone","step"=>"stone"]],
+			"calcite_b"		=>["name"=>"Calcite_b",	"hardness"=>0.2, 	"sounds"=>["break"=>"stone","step"=>"stone"]],
+			"calcite_c"		=>["name"=>"Calcite_c",	"hardness"=>0.2, 	"sounds"=>["break"=>"stone","step"=>"stone"]],
 			
-			"andesite_a"	=>["name"=>"Andesite_a","hardness"=>0.2],
-			"andesite_b"	=>["name"=>"Andesite_b","hardness"=>0.2],
-			"andesite_c"	=>["name"=>"Andesite_c","hardness"=>0.2],
-			"andesite_d"	=>["name"=>"Andesite_d","hardness"=>0.2],
+			"andesite_a"	=>["name"=>"Andesite_a","hardness"=>0.2, 	"sounds"=>["break"=>"stone","step"=>"stone"]],
+			"andesite_b"	=>["name"=>"Andesite_b","hardness"=>0.2, 	"sounds"=>["break"=>"stone","step"=>"stone"]],
+			"andesite_c"	=>["name"=>"Andesite_c","hardness"=>0.2, 	"sounds"=>["break"=>"stone","step"=>"stone"]],
+			"andesite_d"	=>["name"=>"Andesite_d","hardness"=>0.2, 	"sounds"=>["break"=>"stone","step"=>"stone"]],
 			
-			"diorite_a"		=>["name"=>"Diorite_a",	"hardness"=>0.2],
-			"diorite_b"		=>["name"=>"Diorite_b",	"hardness"=>0.2],
-			"diorite_c"		=>["name"=>"Diorite_c",	"hardness"=>0.2],
-			"diorite_d"		=>["name"=>"Diorite_d",	"hardness"=>0.2],
+			"diorite_a"		=>["name"=>"Diorite_a",	"hardness"=>0.2, 	"sounds"=>["break"=>"stone","step"=>"stone"]],
+			"diorite_b"		=>["name"=>"Diorite_b",	"hardness"=>0.2, 	"sounds"=>["break"=>"stone","step"=>"stone"]],
+			"diorite_c"		=>["name"=>"Diorite_c",	"hardness"=>0.2, 	"sounds"=>["break"=>"stone","step"=>"stone"]],
+			"diorite_d"		=>["name"=>"Diorite_d",	"hardness"=>0.2, 	"sounds"=>["break"=>"stone","step"=>"stone"]],
 			
-			"limestone_a"	=>["name"=>"Limestone_a","hardness"=>0.2],
-			"limestone_b"	=>["name"=>"Limestone_b","hardness"=>0.2],
-			"limestone_c"	=>["name"=>"Limestone_c","hardness"=>0.2],
-			"limestone_d"	=>["name"=>"Limestone_d","hardness"=>0.2],
+			"limestone_a"	=>["name"=>"Limestone_a","hardness"=>0.2, 	"sounds"=>["break"=>"clay","step"=>"clay"]],
+			"limestone_b"	=>["name"=>"Limestone_b","hardness"=>0.2, 	"sounds"=>["break"=>"clay","step"=>"clay"]],
+			"limestone_c"	=>["name"=>"Limestone_c","hardness"=>0.2, 	"sounds"=>["break"=>"clay","step"=>"clay"]],
+			"limestone_d"	=>["name"=>"Limestone_d","hardness"=>0.2, 	"sounds"=>["break"=>"clay","step"=>"clay"]],
 			
-			"granit_a"		=>["name"=>"Granit_a",	"hardness"=>0.2],
-			"granit_b"		=>["name"=>"Granit_b",	"hardness"=>0.2],
-			"granit_c"		=>["name"=>"Granit_c",	"hardness"=>0.2],
-			"granit_d"		=>["name"=>"Granit_d",	"hardness"=>0.2],
-			"granit_e"		=>["name"=>"Granit_e",	"hardness"=>0.2],
-			"granit_f"		=>["name"=>"Granit_f",	"hardness"=>0.2],
-			"granit_g"		=>["name"=>"Granit_g",	"hardness"=>0.2],
-			"granit_h"		=>["name"=>"Granit_h",	"hardness"=>0.2],
-			"granit_i"		=>["name"=>"Granit_i",	"hardness"=>0.2],
-			"granit_j"		=>["name"=>"Granit_j",	"hardness"=>0.2],
-			"granit_k"		=>["name"=>"Granit_k",	"hardness"=>0.2],
+			"granit_a"		=>["name"=>"Granit_a",	"hardness"=>0.2, 	"sounds"=>["break"=>"stone","step"=>"stone"]],
+			"granit_b"		=>["name"=>"Granit_b",	"hardness"=>0.2, 	"sounds"=>["break"=>"stone","step"=>"stone"]],
+			"granit_c"		=>["name"=>"Granit_c",	"hardness"=>0.2, 	"sounds"=>["break"=>"stone","step"=>"stone"]],
+			"granit_d"		=>["name"=>"Granit_d",	"hardness"=>0.2, 	"sounds"=>["break"=>"stone","step"=>"stone"]],
+			"granit_e"		=>["name"=>"Granit_e",	"hardness"=>0.2, 	"sounds"=>["break"=>"stone","step"=>"stone"]],
+			"granit_f"		=>["name"=>"Granit_f",	"hardness"=>0.2, 	"sounds"=>["break"=>"stone","step"=>"stone"]],
+			"granit_g"		=>["name"=>"Granit_g",	"hardness"=>0.2, 	"sounds"=>["break"=>"stone","step"=>"stone"]],
+			"granit_h"		=>["name"=>"Granit_h",	"hardness"=>0.2, 	"sounds"=>["break"=>"stone","step"=>"stone"]],
+			"granit_i"		=>["name"=>"Granit_i",	"hardness"=>0.2, 	"sounds"=>["break"=>"stone","step"=>"stone"]],
+			"granit_j"		=>["name"=>"Granit_j",	"hardness"=>0.2, 	"sounds"=>["break"=>"stone","step"=>"stone"]],
+			"granit_k"		=>["name"=>"Granit_k",	"hardness"=>0.2, 	"sounds"=>["break"=>"stone","step"=>"stone"]],
 			
-			"gneiss_a"		=>["name"=>"Gneiss_a",	"hardness"=>0.2],
-			"gneiss_b"		=>["name"=>"Gneiss_b",	"hardness"=>0.2],
-			"gneiss_c"		=>["name"=>"Gneiss_c",	"hardness"=>0.2],
-			"gneiss_d"		=>["name"=>"Gneiss_d",	"hardness"=>0.2],
-			"gneiss_e"		=>["name"=>"Gneiss_e",	"hardness"=>0.2],
-			"gneiss_f"		=>["name"=>"Gneiss_f",	"hardness"=>0.2],
+			"gneiss_a"		=>["name"=>"Gneiss_a",	"hardness"=>0.2, 	"sounds"=>["break"=>"stone","step"=>"stone"]],
+			"gneiss_b"		=>["name"=>"Gneiss_b",	"hardness"=>0.2, 	"sounds"=>["break"=>"stone","step"=>"stone"]],
+			"gneiss_c"		=>["name"=>"Gneiss_c",	"hardness"=>0.2, 	"sounds"=>["break"=>"stone","step"=>"stone"]],
+			"gneiss_d"		=>["name"=>"Gneiss_d",	"hardness"=>0.2, 	"sounds"=>["break"=>"stone","step"=>"stone"]],
+			"gneiss_e"		=>["name"=>"Gneiss_e",	"hardness"=>0.2, 	"sounds"=>["break"=>"stone","step"=>"stone"]],
+			"gneiss_f"		=>["name"=>"Gneiss_f",	"hardness"=>0.2, 	"sounds"=>["break"=>"stone","step"=>"stone"]],
 			
-			"quartzites_g"	=>["name"=>"Quartzites_g",	"hardness"=>0.2],
-			"quartzites_h"	=>["name"=>"Quartzites_h",	"hardness"=>0.2],
-			"quartzites_i"	=>["name"=>"Quartzites_i",	"hardness"=>0.2],
-			"quartzites_j"	=>["name"=>"Quartzites_j",	"hardness"=>0.2],
-			"quartzites_k"	=>["name"=>"Quartzites_k",	"hardness"=>0.2],
+			"quartzites_g"	=>["name"=>"Quartzites_g",	"hardness"=>0.2, 	"sounds"=>["break"=>"stone","step"=>"stone"]],
+			"quartzites_h"	=>["name"=>"Quartzites_h",	"hardness"=>0.2, 	"sounds"=>["break"=>"stone","step"=>"stone"]],
+			"quartzites_i"	=>["name"=>"Quartzites_i",	"hardness"=>0.2, 	"sounds"=>["break"=>"stone","step"=>"stone"]],
+			"quartzites_j"	=>["name"=>"Quartzites_j",	"hardness"=>0.2, 	"sounds"=>["break"=>"stone","step"=>"stone"]],
+			"quartzites_k"	=>["name"=>"Quartzites_k",	"hardness"=>0.2, 	"sounds"=>["break"=>"stone","step"=>"stone"]],
+			"quartzites_l"	=>["name"=>"Quartzites_l",	"hardness"=>0.2, 	"sounds"=>["break"=>"stone","step"=>"stone"]],
 			
-			"tuff_a"		=>["name"=>"Tuff_a",	"hardness"=>0.2],
-			"tuff_b"		=>["name"=>"Tuff_b",	"hardness"=>0.2],
-			"tuff_c"		=>["name"=>"Tuff_c",	"hardness"=>0.2],
-			"tuff_d"		=>["name"=>"Tuff_d",	"hardness"=>0.2],
-			"tuff_e"		=>["name"=>"Tuff_e",	"hardness"=>0.2],
+			"tuff_a"		=>["name"=>"Tuff_a",	"hardness"=>0.2, 	"sounds"=>["break"=>"stone","step"=>"stone"]],
+			"tuff_b"		=>["name"=>"Tuff_b",	"hardness"=>0.2, 	"sounds"=>["break"=>"stone","step"=>"stone"]],
+			"tuff_c"		=>["name"=>"Tuff_c",	"hardness"=>0.2, 	"sounds"=>["break"=>"stone","step"=>"stone"]],
+			"tuff_d"		=>["name"=>"Tuff_d",	"hardness"=>0.2, 	"sounds"=>["break"=>"stone","step"=>"stone"]],
+			"tuff_e"		=>["name"=>"Tuff_e",	"hardness"=>0.2, 	"sounds"=>["break"=>"stone","step"=>"stone"]],
 			
-			"gabbro_a"		=>["name"=>"Gabbro_a",	"hardness"=>0.2],
-			"gabbro_b"		=>["name"=>"Gabbro_b",	"hardness"=>0.2],
-			"gabbro_c"		=>["name"=>"Gabbro_c",	"hardness"=>0.2],
+			"gabbro_a"		=>["name"=>"Gabbro_a",	"hardness"=>0.2, 	"sounds"=>["break"=>"stone","step"=>"stone"]],
+			"gabbro_b"		=>["name"=>"Gabbro_b",	"hardness"=>0.2, 	"sounds"=>["break"=>"stone","step"=>"stone"]],
+			"gabbro_c"		=>["name"=>"Gabbro_c",	"hardness"=>0.2, 	"sounds"=>["break"=>"stone","step"=>"stone"]],
 			
-			"onyx"			=>["name"=>"Onyx",		"hardness"=>0.2],
-			"jasper"		=>["name"=>"Jasper",	"hardness"=>0.2],
-			"obsidian"		=>["name"=>"Obsidian",	"hardness"=>0.2],
-			"malachit"		=>["name"=>"Malachit",	"hardness"=>0.2],
-			"lazurite"		=>["name"=>"Lazurite",	"hardness"=>0.2],
-			"turquoise"		=>["name"=>"Turquoise",	"hardness"=>0.2],
-			"sulfur"		=>["name"=>"Sulfur",	"hardness"=>0.2],
-			"jade"			=>["name"=>"Jade",		"hardness"=>0.2],
+			"onyx"			=>["name"=>"Onyx",		"hardness"=>0.2, 	"sounds"=>["break"=>"stone","step"=>"stone"]],
+			"jasper"		=>["name"=>"Jasper",	"hardness"=>0.2, 	"sounds"=>["break"=>"stone","step"=>"stone"]],
+			"obsidian"		=>["name"=>"Obsidian",	"hardness"=>0.2, 	"sounds"=>["break"=>"stone","step"=>"stone"]],
+			"malachit"		=>["name"=>"Malachit",	"hardness"=>0.2, 	"sounds"=>["break"=>"stone","step"=>"stone"]],
+			"lazurite"		=>["name"=>"Lazurite",	"hardness"=>0.2, 	"sounds"=>["break"=>"stone","step"=>"stone"]],
+			"turquoise"		=>["name"=>"Turquoise",	"hardness"=>0.2, 	"sounds"=>["break"=>"stone","step"=>"stone"]],
+			"sulfur"		=>["name"=>"Sulfur",	"hardness"=>0.2, 	"sounds"=>["break"=>"stone","step"=>"stone"]],
+			"jade"			=>["name"=>"Jade",		"hardness"=>0.2, 	"sounds"=>["break"=>"stone","step"=>"stone"]],
 			
-			"cuprum"		=>["name"=>"Cuprum",	"hardness"=>0.2],	// Малахит, Халькопирит, Азурит, Хризоколла, Борнит
-			"aurum"			=>["name"=>"Aurum",		"hardness"=>0.2],
-			"silver"		=>["name"=>"Silver",	"hardness"=>0.2],
-			"stannum"		=>["name"=>"stannum",	"hardness"=>0.2],
-			"plumbum"		=>["name"=>"Plumbum",	"hardness"=>0.2],	// Галена
-			"ferrum"		=>["name"=>"Ferrum",	"hardness"=>0.2],	// Халькопирит, Борнит, Гематит, Лимонит, Магнетит
-			"zinc"			=>["name"=>"Zinc",		"hardness"=>0.2],	// Сфалерит
-			"nickel"		=>["name"=>"Nickel",	"hardness"=>0.2],	// Пентландит
-			"chrome"		=>["name"=>"Chrome",	"hardness"=>0.2],	// Хромит
-			"manganese"		=>["name"=>"Manganese",	"hardness"=>0.2],
-			"wolframium"	=>["name"=>"wolframium","hardness"=>0.2],	// Вольфрамит, Шеелит
-			"aluminum"		=>["name"=>"Aluminum",	"hardness"=>0.2],	// Боксит???
-			"cobalt"		=>["name"=>"Cobalt",	"hardness"=>0.2],	// Кобальтин
-			"mercury"		=>["name"=>"Mercury",	"hardness"=>0.2]	// Киноварь
+			"cuprum"		=>["name"=>"Cuprum",	"hardness"=>0.2, 	"sounds"=>["break"=>"stone","step"=>"stone"]],	// Малахит, Халькопирит, Азурит, Хризоколла, Борнит
+			"aurum"			=>["name"=>"Aurum",		"hardness"=>0.2, 	"sounds"=>["break"=>"stone","step"=>"stone"]],
+			"silver"		=>["name"=>"Silver",	"hardness"=>0.2, 	"sounds"=>["break"=>"stone","step"=>"stone"]],
+			"stannum"		=>["name"=>"Stannum",	"hardness"=>0.2, 	"sounds"=>["break"=>"stone","step"=>"stone"]],
+			"plumbum"		=>["name"=>"Plumbum",	"hardness"=>0.2, 	"sounds"=>["break"=>"stone","step"=>"stone"]],	// Галена
+			"ferrum"		=>["name"=>"Ferrum",	"hardness"=>0.2, 	"sounds"=>["break"=>"stone","step"=>"stone"]],	// Халькопирит, Борнит, Гематит, Лимонит, Магнетит
+			"zinc"			=>["name"=>"Zinc",		"hardness"=>0.2, 	"sounds"=>["break"=>"stone","step"=>"stone"]],	// Сфалерит
+			"nickel"		=>["name"=>"Nickel",	"hardness"=>0.2, 	"sounds"=>["break"=>"stone","step"=>"stone"]],	// Пентландит
+			"chrome"		=>["name"=>"Chrome",	"hardness"=>0.2, 	"sounds"=>["break"=>"stone","step"=>"stone"]],	// Хромит
+			"manganese"		=>["name"=>"Manganese",	"hardness"=>0.2, 	"sounds"=>["break"=>"stone","step"=>"stone"]],
+			"wolframium"	=>["name"=>"Wolframium","hardness"=>0.2, 	"sounds"=>["break"=>"stone","step"=>"stone"]],	// Вольфрамит, Шеелит
+			"aluminum"		=>["name"=>"Aluminum",	"hardness"=>0.2, 	"sounds"=>["break"=>"stone","step"=>"stone"]],	// Боксит???
+			"cobalt"		=>["name"=>"Cobalt",	"hardness"=>0.2, 	"sounds"=>["break"=>"stone","step"=>"stone"]],	// Кобальтин
+			"mercury"		=>["name"=>"Mercury",	"hardness"=>0.2, 	"sounds"=>["break"=>"stone","step"=>"stone"]]	// Киноварь
 		];
 		
 		$materials = [
@@ -161,13 +205,14 @@ class pluginfd extends PluginBase{
 			"sandstone_c" 	=>["name"=>"Sandstone_c", 	"hardness"=>1.5, "gravity"=>false,	"voxel"=>"lay"],
 			"sandstone_d" 	=>["name"=>"Sandstone_d", 	"hardness"=>1.5, "gravity"=>false,	"voxel"=>"lay"],
 			
+/* 			Заменить на класические блоки с двумя текстурами top и side.
 			"basalt_a" 		=>["name"=>"Basalt_a", 		"hardness"=>1.5, "gravity"=>false,	"voxel"=>"colum"],
 			"basalt_b" 		=>["name"=>"Basalt_b", 		"hardness"=>1.5, "gravity"=>false,	"voxel"=>"colum"],
 			"basalt_e" 		=>["name"=>"Basalt_e", 		"hardness"=>1.5, "gravity"=>false,	"voxel"=>"colum"],
 			
 			"calcite_d" 	=>["name"=>"Calcite_d", 	"hardness"=>0.3, "gravity"=>false,	"voxel"=>"colum"],
 			"calcite_e" 	=>["name"=>"Calcite_e", 	"hardness"=>0.3, "gravity"=>false,	"voxel"=>"colum"],
-			"calcite_f" 	=>["name"=>"Calcite_f", 	"hardness"=>0.3, "gravity"=>false,	"voxel"=>"colum"],
+			"calcite_f" 	=>["name"=>"Calcite_f", 	"hardness"=>0.3, "gravity"=>false,	"voxel"=>"colum"], */
 			
 			"marble_a"		=>["name"=>"Marble_a",	"hardness"=>0.2,	"voxel"=>"cuber"],
 			"marble_b"		=>["name"=>"Marble_b",	"hardness"=>0.2,	"voxel"=>"cuber"],
@@ -176,12 +221,13 @@ class pluginfd extends PluginBase{
 			"marble_e"		=>["name"=>"Marble_e",	"hardness"=>0.2,	"voxel"=>"cuber"],
 			"marble_f"		=>["name"=>"Marble_f",	"hardness"=>0.2,	"voxel"=>"cuber"],
 			
+/* 			Беспонтово как то вышло, думаю эта геометрия пригодится для распила блоков.
 			"quartzites_a" 	=>["name"=>"Quartzites_a", 	"hardness"=>1.5, "gravity"=>false,	"voxel"=>"layvn, layvw"],
 			"quartzites_b" 	=>["name"=>"Quartzites_b", 	"hardness"=>1.5, "gravity"=>false,	"voxel"=>"layvn, layvw"],
 			"quartzites_c" 	=>["name"=>"Quartzites_c", 	"hardness"=>1.5, "gravity"=>false,	"voxel"=>"layvn, layvw"],
 			"quartzites_d" 	=>["name"=>"Quartzites_d", 	"hardness"=>1.5, "gravity"=>false,	"voxel"=>"layvn, layvw"],
 			"quartzites_e" 	=>["name"=>"Quartzites_e", 	"hardness"=>1.5, "gravity"=>false,	"voxel"=>"layvn, layvw"],
-			"quartzites_f" 	=>["name"=>"Quartzites_f", 	"hardness"=>1.5, "gravity"=>false,	"voxel"=>"layvn, layvw"],
+			"quartzites_f" 	=>["name"=>"Quartzites_f", 	"hardness"=>1.5, "gravity"=>false,	"voxel"=>"layvn, layvw"], */
 			
 			"shales_a" 		=>["name"=>"Shales_a", 		"hardness"=>1.5, "gravity"=>false,	"voxel"=>"lay"],
 			"shales_b" 		=>["name"=>"Shales_b", 		"hardness"=>1.5, "gravity"=>false,	"voxel"=>"lay"],
@@ -254,6 +300,11 @@ class pluginfd extends PluginBase{
 			],
 			"quartzites_j_aurum"=>[
 				"base"	=>["key"	=>"quartzites_j",	"name"	=>"Qua",		"hardness"	=>1.5],
+				"res"	=>["key"	=>"aurum",			"name"	=>"Au"],
+				"variants"=>["large"]
+			],
+			"quartzites_l_aurum"=>[
+				"base"	=>["key"	=>"quartzites_l",	"name"	=>"Qua",		"hardness"	=>1.5],
 				"res"	=>["key"	=>"aurum",			"name"	=>"Au"],
 				"variants"=>["large"]
 			],
@@ -937,6 +988,11 @@ class pluginfd extends PluginBase{
 			],
 			"quartzites_j_wolframium"=>[
 				"base"	=>["key"	=>"quartzites_j",	"name"	=>"Qua",		"hardness"	=>1.5],
+				"res"	=>["key"	=>"wolframium",		"name"	=>"W"],
+				"variants"=>["large"]
+			],
+			"quartzites_l_wolframium"=>[
+				"base"	=>["key"	=>"quartzites_l",	"name"	=>"Qua",		"hardness"	=>1.5],
 				"res"	=>["key"	=>"wolframium",		"name"	=>"W"],
 				"variants"=>["large"]
 			],

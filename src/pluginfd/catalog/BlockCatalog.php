@@ -59,7 +59,8 @@ final class BlockCatalog{
             "geometry"=>(string)($data["geometry"]??""),
             "base_material"=>$data["base_material"]??null,
             "resource_material"=>$data["resource_material"]??null,
-            "stripped"=>(bool)($data["stripped"]??false)
+            "stripped"=>(bool)($data["stripped"]??false),
+			"sounds"=>$sounds
         ];
 
         if($voxel!=="" && isset($data["masks"]) && is_array($data["masks"])){

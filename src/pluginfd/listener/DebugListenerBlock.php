@@ -17,11 +17,18 @@ use pocketmine\event\block\BlockBreakEvent;
 use pocketmine\event\player\PlayerInteractEvent;
 use pocketmine\plugin\PluginBase;
 
+use pluginfd\sound\VanillaSoundSource;
+use pluginfd\sound\BlockStepSound;
+use pocketmine\event\player\PlayerMoveEvent;
+use pocketmine\event\player\PlayerQuitEvent;
+
 final class DebugListenerBlock implements Listener{
 
     private ConfiguredBlockInteraction $blockInteraction;
     private ConfiguredResourceBlockInteraction $resourceInteraction;
     private ConfiguredTreeBlockInteraction $treeInteraction;
+	
+	private array $lastStepPositions=[];
 
     public function __construct(PluginBase $plugin){
         $this->blockInteraction=new ConfiguredBlockInteraction();
@@ -59,4 +66,60 @@ final class DebugListenerBlock implements Listener{
             $event->cancel();
         }
     }
+	
+	#[EventHandler]
+	public function onPlayerMove(PlayerMoveEvent $event):void{
+		$player=$event->getPlayer();
+		$to=$event->getTo();
+		$from=$event->getFrom();
+		$id=$player->getUniqueId()->toString();
+		if(!$player->isOnGround()){
+			unset($this->lastStepPositions[$id]);
+			return;
+		}
+		if($from->getWorld()!==$to->getWorld()){
+			unset($this->lastStepPositions[$id]);
+			return;
+		}
+		$dx=$to->x-$from->x;
+		$dz=$to->z-$from->z;
+		if($dx*$dx+$dz*$dz<0.0004){
+			return;
+		}
+		$last=$this->lastStepPositions[$id]??null;
+		if($last!==null){
+			$dx=$to->x-$last[0];
+			$dz=$to->z-$last[1];
+			// Расстояние между звуками шагов.
+			if($dx*$dx+$dz*$dz<0.36){
+				return;
+			}
+		}
+		$this->lastStepPositions[$id]=[$to->x,$to->z];
+		$world=$to->getWorld();
+		$block=$world->getBlockAt(
+			(int)floor($to->x),
+			(int)floor($to->y-0.01),
+			(int)floor($to->z)
+		);
+		if(!$block instanceof ConfiguredBlock){
+			return;
+		}
+		$source=VanillaSoundSource::get(
+			$block->getSounds()["step"]??null
+		);
+		if($source!==null){
+			$world->addSound(
+				$block->getPosition(),
+				new BlockStepSound($source)
+			);
+		}
+	}
+
+	#[EventHandler]
+	public function onPlayerQuit(PlayerQuitEvent $event):void{
+		unset($this->lastStepPositions[
+			$event->getPlayer()->getUniqueId()->toString()
+		]);
+	}
 }

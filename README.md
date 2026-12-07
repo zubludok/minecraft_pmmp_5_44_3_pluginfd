@@ -94,5 +94,6 @@ gabbro_a,gabbro_b,gabbro_c
 Кобальт (Cobalt),  
 Ртуть (Mercury)  
   
-Уголь (Coal),  
+Каменный уголь (Coal_l),  
+Серый уголь (Coal_g),  
 Сера (sulfurs)
