@@ -28,6 +28,7 @@ use customiesdevs\customies\block\BlockPalette;
 use customiesdevs\customies\block\CustomiesBlockFactory;
 use pocketmine\block\BlockIdentifier;
 use pocketmine\block\BlockTypeIds;
+use pluginfd\registration\PuddleBlockRegistrar;
 
 class pluginfd extends PluginBase{
 
@@ -1566,6 +1567,7 @@ class pluginfd extends PluginBase{
 
         // Обычные квадратные блоки
         SimpleBlockRegistrar::register($simpleMaterials);
+		PuddleBlockRegistrar::register();
 		
 		$progress = fn(string $message) => $this->getLogger()->info($message);
 
