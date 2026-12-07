@@ -11,8 +11,6 @@ use pocketmine\event\player\PlayerInteractEvent;
 use pocketmine\player\Player;
 use pocketmine\math\Facing;
 use pocketmine\math\Vector3;
-use pluginfd\sound\VanillaSoundSource;
-use pocketmine\world\sound\BlockBreakSound;
 
 final class ConfiguredBlockInteraction{
 
@@ -27,7 +25,7 @@ final class ConfiguredBlockInteraction{
 		if($block->getVoxelType()==="cube"){
 			if($action===PlayerInteractEvent::LEFT_CLICK_BLOCK){
 				$event->cancel();
-				$this->removeBlock($block,$player);
+				$player->getWorld()->setBlock($block->getPosition(),VanillaBlocks::AIR());
 			}
 			return;
 		}
@@ -51,7 +49,7 @@ final class ConfiguredBlockInteraction{
 			}
 			$newMask=$block->getMask()&~(1<<$bit);
 			if($newMask===0){
-				$this->removeBlock($block,$player);
+				$player->getWorld()->setBlock($block->getPosition(),VanillaBlocks::AIR());
 				return;
 			}
 			$newBlock=clone $block;
@@ -232,16 +230,16 @@ final class ConfiguredBlockInteraction{
 			}elseif($mask===12){
 				$removeMask=12;
 			}else{
-				$this->removeBlock($block,$player);
+				$player->getWorld()->setBlock($block->getPosition(),VanillaBlocks::AIR());
 				return;
 			}
 			if(($mask&$removeMask)!==$removeMask){
-				$this->removeBlock($block,$player);
+				$player->getWorld()->setBlock($block->getPosition(),VanillaBlocks::AIR());
 				return;
 			}
 			$newMask=$mask&~$removeMask;
 			if($newMask===0){
-				$this->removeBlock($block,$player);
+				$player->getWorld()->setBlock($block->getPosition(),VanillaBlocks::AIR());
 				return;
 			}
 			$newBlock=clone $block;
@@ -258,12 +256,12 @@ final class ConfiguredBlockInteraction{
 			}
 		}
 		if($bit===null){
-			$this->removeBlock($block,$player);
+			$player->getWorld()->setBlock($block->getPosition(),VanillaBlocks::AIR());
 			return;
 		}
 		$newMask=$mask&~(1<<$bit);
 		if($newMask===0){
-			$this->removeBlock($block,$player);
+			$player->getWorld()->setBlock($block->getPosition(),VanillaBlocks::AIR());
 			return;
 		}
 		$newBlock=clone $block;
@@ -458,16 +456,5 @@ final class ConfiguredBlockInteraction{
 			}
 		}
 		return null;
-	}
-	
-	private function removeBlock(ConfiguredBlock $block,Player $player): void{
-		$source=VanillaSoundSource::get($block->getSounds()["break"]??null);
-		if($source!==null){
-			$player->getWorld()->addSound($block->getPosition(),new BlockBreakSound($source));
-		}
-		$player->getWorld()->setBlock(
-			$block->getPosition(),
-			VanillaBlocks::AIR()
-		);
 	}
 }

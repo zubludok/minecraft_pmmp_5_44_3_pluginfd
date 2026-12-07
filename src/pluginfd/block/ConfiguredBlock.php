@@ -48,7 +48,6 @@ final class ConfiguredBlock extends Block implements BlockComponents,BlockPermut
     private int $boneCount;
     private int $maxMask;
 	private array $allowedMasks;
-	private array $sounds=[];
 
     /* @param Material[] $materials */
 
@@ -60,26 +59,28 @@ final class ConfiguredBlock extends Block implements BlockComponents,BlockPermut
 		float $hardness,
 		bool $gravity,
 		string $materialKey,
-		string $voxelType,
-		array $sounds=[]
+		string $voxelType
 	){
 		// Сначала инициализируем поля, которые может запросить Block::__construct().
 		$this->gravity=$gravity;
 		$this->materialKey=$materialKey;
 		$this->voxelType=$voxelType;
+
 		$profile=VoxelCatalog::getProfile($voxelType);
 		$this->bones=$profile["bones"];
 		$this->boneCount=count($this->bones);
 		$this->allowedMasks=$profile["masks"];
+
 		$this->maxMask=$this->boneCount===0?1:(1<<$this->boneCount)-1;
 		$this->mask=match($voxelType){"cuber","layh"=>1,default=>$this->maxMask};
-		$this->sounds=$sounds;
+
 		// Родительский конструктор вызывает describeBlockOnlyState().
 		parent::__construct(
 			$identifier,
 			$name,
 			new BlockTypeInfo(new BlockBreakInfo($hardness))
 		);
+
 		$this->initStates();
 		$this->initComponents($geometry,$materials);
 		$this->initPermutations();
@@ -93,7 +94,6 @@ final class ConfiguredBlock extends Block implements BlockComponents,BlockPermut
     public function hasBones(): bool{return $this->boneCount>0;}
     public function getMaxMask(): int{return $this->maxMask;}
     private function initStates(): void{$this->addState(new BlockState(self::STATE_MASK,$this->allowedMasks));}
-	public function getSounds(): array{return $this->sounds;}
 
     /* @param Material[] $materials */
     private function initComponents(string $geometry,array $materials): void{

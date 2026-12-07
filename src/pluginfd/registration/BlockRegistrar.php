@@ -84,8 +84,7 @@ final class BlockRegistrar{
                 $hardness=(float)$materialData["hardness"];
                 $gravity=(bool)($materialData["gravity"]??false);
                 $blockId=BlockTypeIds::newId();
-				$sounds=$materialData["sounds"]??[];
-				
+
                 CustomiesBlockFactory::getInstance()->registerBlock(
                     static function() use(
                         $blockId,
@@ -94,8 +93,7 @@ final class BlockRegistrar{
                         $materialKey,
                         $hardness,
                         $gravity,
-                        $voxelType,
-						$sounds
+                        $voxelType
                     ): ConfiguredBlock{
                         return new ConfiguredBlock(
                             new BlockIdentifier($blockId),
@@ -105,8 +103,7 @@ final class BlockRegistrar{
                             $hardness,
                             $gravity,
                             $materialKey,
-                            $voxelType,
-							$sounds
+                            $voxelType
                         );
                     },
                     $blockIdentifier,

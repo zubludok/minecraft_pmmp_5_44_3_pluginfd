@@ -36,8 +36,6 @@ $filesToAdd = [
     'src/pluginfd/registration/ResourceBlockRegistrar.php',
     'src/pluginfd/registration/SimpleBlockRegistrar.php',
     'src/pluginfd/registration/TreeBlockRegistrar.php',
-    'src/pluginfd/sound/VanillaSoundSource.php',
-    'src/pluginfd/sound/BlockStepSound.php',
     'src/pluginfd/variant/BlockVariantDefinition.php',
     'src/pluginfd/variant/ResourceVoxelCatalog.php',
     'src/pluginfd/variant/TreeVariantCatalog.php',
