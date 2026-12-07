@@ -18,15 +18,12 @@ final class PuddleBlockRegistrar{
     public static function register(): void{
         $identifier="pluginfd:puddle";
         $blockId=BlockTypeIds::newId();
-
         CustomiesBlockFactory::getInstance()->registerBlock(
             static function() use($blockId): PuddleBlock{
                 return new PuddleBlock(new BlockIdentifier($blockId));
             },
             $identifier,
-            new CreativeInventoryInfo(
-                CreativeInventoryInfo::CATEGORY_NATURE
-            )
+            new CreativeInventoryInfo(CreativeInventoryInfo::CATEGORY_NATURE)
         );
 
         BlockCatalog::register($identifier,[

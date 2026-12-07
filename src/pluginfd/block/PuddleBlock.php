@@ -29,7 +29,7 @@ final class PuddleBlock extends Block implements BlockComponents{
             new BlockTypeInfo(new BlockBreakInfo(0.1))
         );
 
-        $this->addComponent(new GeometryComponent("pluginfd:puddle"));
+        $this->addComponent(new GeometryComponent("geometry.puddle"));
         $this->addComponent(new MaterialInstancesComponent(
             BlockMaterialCatalog::create("puddle")
         ));
