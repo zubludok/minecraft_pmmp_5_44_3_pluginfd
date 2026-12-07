@@ -84,9 +84,9 @@ class pluginfd extends PluginBase{
     protected function onEnable(): void{
 		$simpleMaterials = [
 			"grass"			=>["name"=>"Grass",		"hardness"=>0.5, 						"sounds"=>["break"=>"grass","step"=>"grass"]],
-			"sand_w"		=>["name"=>"Sand_w",	"hardness"=>0.2,	"gravity"=>true, 	"sounds"=>["break"=>"stone","step"=>"stone"]],
-			"sand_b"		=>["name"=>"Sand_b",	"hardness"=>0.2,	"gravity"=>true, 	"sounds"=>["break"=>"stone","step"=>"stone"]],
-			"sand_o"		=>["name"=>"Sand_o",	"hardness"=>0.2,	"gravity"=>true, 	"sounds"=>["break"=>"stone","step"=>"stone"]],
+			"sand_w"		=>["name"=>"Sand_w",	"hardness"=>0.2,	"gravity"=>true, 	"sounds"=>["break"=>"sand","step"=>"sand"]],
+			"sand_b"		=>["name"=>"Sand_b",	"hardness"=>0.2,	"gravity"=>true, 	"sounds"=>["break"=>"sand","step"=>"sand"]],
+			"sand_o"		=>["name"=>"Sand_o",	"hardness"=>0.2,	"gravity"=>true, 	"sounds"=>["break"=>"sand","step"=>"sand"]],
 			
 			"clay_a"		=>["name"=>"Clay_a",	"hardness"=>0.2, 	"sounds"=>["break"=>"clay","step"=>"clay"]],
 			"clay_b"		=>["name"=>"Clay_b",	"hardness"=>0.2, 	"sounds"=>["break"=>"clay","step"=>"clay"]],

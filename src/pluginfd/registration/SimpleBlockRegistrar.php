@@ -66,7 +66,8 @@ final class SimpleBlockRegistrar{
 
             BlockCatalog::register($identifier,[
                 "family"=>"simple",
-                "material"=>$materialKey
+                "material"=>$materialKey,
+				"sounds"=>$data["sounds"]??[]
             ]);
         }
     }

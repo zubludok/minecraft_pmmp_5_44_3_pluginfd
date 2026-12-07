@@ -43,7 +43,8 @@ final class BlockCatalog{
         $geology=self::resolveGeology($data["geology"]??null,$material);
         $role=(string)($data["role"]??($geology!==null?"rock":"block"));
         $voxel=(string)($data["voxel"]??"");
-
+		$sounds=is_array($data["sounds"]??null)?$data["sounds"]:[];
+		
         $variant=$role==="rock" && $geology!==null
             ?(string)($data["material_variant"]??self::resolveVariant($material))
             :($data["variant"]??null);
