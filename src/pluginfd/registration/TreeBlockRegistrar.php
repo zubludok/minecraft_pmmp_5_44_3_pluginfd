@@ -169,7 +169,7 @@ final class TreeBlockRegistrar{
             },
             $itemIdentifier,
             new CreativeInventoryInfo(
-                CreativeInventoryInfo::CATEGORY_CONSTRUCTION
+                CreativeInventoryInfo::CATEGORY_NATURE
             )
         );
     }

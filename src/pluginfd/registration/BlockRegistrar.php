@@ -109,7 +109,7 @@ final class BlockRegistrar{
                     $blockIdentifier,
                     new CreativeInventoryInfo(
                         $placement===null
-                            ?CreativeInventoryInfo::CATEGORY_CONSTRUCTION
+                            ?CreativeInventoryInfo::CATEGORY_NATURE
                             :CreativeInventoryInfo::CATEGORY_ALL,
                         $creativeGroup
                     )
@@ -147,7 +147,7 @@ final class BlockRegistrar{
                         },
                         $itemIdentifier,
                         new CreativeInventoryInfo(
-                            CreativeInventoryInfo::CATEGORY_CONSTRUCTION,
+                            CreativeInventoryInfo::CATEGORY_NATURE,
                             $creativeGroup
                         )
                     );
@@ -171,7 +171,7 @@ final class BlockRegistrar{
                         },
                         $placeholderIdentifier,
                         new CreativeInventoryInfo(
-                            CreativeInventoryInfo::CATEGORY_CONSTRUCTION
+                            CreativeInventoryInfo::CATEGORY_NATURE
                         )
                     );
 

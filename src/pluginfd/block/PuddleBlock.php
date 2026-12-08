@@ -9,7 +9,7 @@ use customiesdevs\customies\block\component\BlockComponentsTrait;
 use customiesdevs\customies\block\component\GeometryComponent;
 use customiesdevs\customies\block\component\MaterialInstancesComponent;
 use customiesdevs\customies\block\component\CollisionBoxComponent;
-use customiesdevs\customies\item\CreativeInventoryInfo;
+use customiesdevs\customies\block\component\LightDampeningComponent;
 
 use pocketmine\block\Block;
 use pocketmine\block\BlockBreakInfo;
@@ -34,5 +34,6 @@ final class PuddleBlock extends Block implements BlockComponents{
             BlockMaterialCatalog::create("puddle")
         ));
         $this->addComponent(new CollisionBoxComponent(false));
+        $this->addComponent(new LightDampeningComponent(0));
     }
 }

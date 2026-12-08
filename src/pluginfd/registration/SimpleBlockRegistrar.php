@@ -59,7 +59,7 @@ final class SimpleBlockRegistrar{
                 },
                 $identifier,
                 new CreativeInventoryInfo(
-                    CreativeInventoryInfo::CATEGORY_CONSTRUCTION,
+                    CreativeInventoryInfo::CATEGORY_NATURE,
                     $creativeGroup
                 )
             );

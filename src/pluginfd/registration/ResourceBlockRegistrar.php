@@ -123,7 +123,7 @@ final class ResourceBlockRegistrar{
                         );
                     },
                     $blockIdentifier,
-                    new CreativeInventoryInfo(CreativeInventoryInfo::CATEGORY_CONSTRUCTION,$creativeGroup)
+                    new CreativeInventoryInfo(CreativeInventoryInfo::CATEGORY_NATURE,$creativeGroup)
                 );
 
                 BlockCatalog::register($blockIdentifier,[

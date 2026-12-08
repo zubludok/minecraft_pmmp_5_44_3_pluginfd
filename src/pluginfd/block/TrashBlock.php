@@ -9,6 +9,7 @@ use customiesdevs\customies\block\component\BlockComponentsTrait;
 use customiesdevs\customies\block\component\GeometryComponent;
 use customiesdevs\customies\block\component\MaterialInstancesComponent;
 use customiesdevs\customies\block\component\CollisionBoxComponent;
+use customiesdevs\customies\block\component\BlockTagsComponent;
 
 use pocketmine\block\Block;
 use pocketmine\block\BlockBreakInfo;
@@ -43,6 +44,7 @@ class TrashBlock extends Block implements BlockComponents,Fallable{
         $this->addComponent(new GeometryComponent("minecraft:geometry.full_block"));
         $this->addComponent(new MaterialInstancesComponent(BlockMaterialCatalog::create($materialKey)));
         $this->addComponent(new CollisionBoxComponent(true));
+		if($materialKey==="grass"){$this->addComponent(new BlockTagsComponent(["dirt"]));}
     }
 
     public function hasGravity(): bool{
