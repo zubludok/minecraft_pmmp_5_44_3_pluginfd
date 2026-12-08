@@ -103,8 +103,11 @@ class pluginfd extends PluginBase{
 			"clay_h"		=>["name"=>"Clay_h",	"hardness"=>0.2],
 			"clay_i"		=>["name"=>"Clay_g",	"hardness"=>0.2],
 			
+			"basalt_a"		=>["name"=>"Basalt_a",	"hardness"=>0.2],
+			"basalt_b"		=>["name"=>"Basalt_b",	"hardness"=>0.2],
 			"basalt_c"		=>["name"=>"Basalt_c",	"hardness"=>0.2],
 			"basalt_d"		=>["name"=>"Basalt_d",	"hardness"=>0.2],
+			"basalt_e"		=>["name"=>"Basalt_e",	"hardness"=>0.2],
 			
 			"calcite_a"		=>["name"=>"Calcite_a",	"hardness"=>0.2],
 			"calcite_b"		=>["name"=>"Calcite_b",	"hardness"=>0.2],
@@ -211,9 +214,9 @@ class pluginfd extends PluginBase{
 			"sandstone_d" 	=>["name"=>"Sandstone_d", 	"hardness"=>1.5, "gravity"=>false,	"voxel"=>"lay"],
 			
 /* 			Заменить на класические блоки с двумя текстурами top и side.
-			"basalt_a" 		=>["name"=>"Basalt_a", 		"hardness"=>1.5, "gravity"=>false,	"voxel"=>"colum"],
-			"basalt_b" 		=>["name"=>"Basalt_b", 		"hardness"=>1.5, "gravity"=>false,	"voxel"=>"colum"],
-			"basalt_e" 		=>["name"=>"Basalt_e", 		"hardness"=>1.5, "gravity"=>false,	"voxel"=>"colum"],
+			"basalt_a_s" 		=>["name"=>"basalt_a_s", 		"hardness"=>1.5, "gravity"=>false,	"voxel"=>"colum"],
+			"basalt_b_s" 		=>["name"=>"basalt_b_s", 		"hardness"=>1.5, "gravity"=>false,	"voxel"=>"colum"],
+			"basalt_e_s" 		=>["name"=>"basalt_e_s", 		"hardness"=>1.5, "gravity"=>false,	"voxel"=>"colum"],
 			
 			"calcite_d" 	=>["name"=>"Calcite_d", 	"hardness"=>0.3, "gravity"=>false,	"voxel"=>"colum"],
 			"calcite_e" 	=>["name"=>"Calcite_e", 	"hardness"=>0.3, "gravity"=>false,	"voxel"=>"colum"],
@@ -617,12 +620,12 @@ class pluginfd extends PluginBase{
 			
 			/* FERRUM */
 			"basalt_c_ferrum"=>[
-				"base"	=>["key"	=>"basalt_c",	"name"	=>"Bas",		"hardness"	=>1.5],
+				"base"	=>["key"	=>"basalt_c_s",	"name"	=>"Bas",		"hardness"	=>1.5],
 				"res"	=>["key"	=>"ferrum",		"name"	=>"Fe"],
 				"variants"=>["medium","large"]
 			],
 			"basalt_d_ferrum"=>[
-				"base"	=>["key"	=>"basalt_d",	"name"	=>"Bas",		"hardness"	=>1.5],
+				"base"	=>["key"	=>"basalt_d_s",	"name"	=>"Bas",		"hardness"	=>1.5],
 				"res"	=>["key"	=>"ferrum",		"name"	=>"Fe"],
 				"variants"=>["medium","large"]
 			],
@@ -866,7 +869,7 @@ class pluginfd extends PluginBase{
 				"variants"=>["large"]
 			],
 			"basalt_d_nickel"=>[
-				"base"	=>["key"	=>"basalt_d",	"name"	=>"Bas",		"hardness"	=>1.5],
+				"base"	=>["key"	=>"basalt_d_s",	"name"	=>"Bas",		"hardness"	=>1.5],
 				"res"	=>["key"	=>"nickel",		"name"	=>"Ni"],
 				"variants"=>["large"]
 			],
@@ -1070,19 +1073,19 @@ class pluginfd extends PluginBase{
 				"variants"=>["large"]
 			],
 			"basalt_c_cobalt"=>[
-				"base"	=>["key"	=>"basalt_c",		"name"	=>"Bas",		"hardness"	=>1.5],
+				"base"	=>["key"	=>"basalt_c_s",		"name"	=>"Bas",		"hardness"	=>1.5],
 				"res"	=>["key"	=>"cobalt",			"name"	=>"Co"],
 				"variants"=>["large"]
 			],
 			
 			/* MERCURY */
 			"basalt_c_mercury"=>[
-				"base"	=>["key"	=>"basalt_c",	"name"	=>"Bas",		"hardness"	=>1.5],
+				"base"	=>["key"	=>"basalt_c_s",	"name"	=>"Bas",		"hardness"	=>1.5],
 				"res"	=>["key"	=>"mercury",	"name"	=>"Hg"],
 				"variants"=>["large"]
 			],
 			"basalt_d_mercury"=>[
-				"base"	=>["key"	=>"basalt_d",	"name"	=>"Bas",		"hardness"	=>1.5],
+				"base"	=>["key"	=>"basalt_d_s",	"name"	=>"Bas",		"hardness"	=>1.5],
 				"res"	=>["key"	=>"mercury",	"name"	=>"Hg"],
 				"variants"=>["large"]
 			],
@@ -1337,12 +1340,12 @@ class pluginfd extends PluginBase{
 				"variants"=>["large"]
 			],
 			"basalt_c_jasper"=>[
-				"base"	=>["key"	=>"basalt_c",		"name"	=>"Bas",		"hardness"	=>1.5],
+				"base"	=>["key"	=>"basalt_c_s",		"name"	=>"Bas",		"hardness"	=>1.5],
 				"res"	=>["key"	=>"jasper",			"name"	=>"Jas"],
 				"variants"=>["medium"]
 			],
 			"basalt_d_jasper"=>[
-				"base"	=>["key"	=>"basalt_d",		"name"	=>"Bas",		"hardness"	=>1.5],
+				"base"	=>["key"	=>"basalt_d_s",		"name"	=>"Bas",		"hardness"	=>1.5],
 				"res"	=>["key"	=>"jasper",			"name"	=>"Jas"],
 				"variants"=>["medium"]
 			],
@@ -1467,12 +1470,12 @@ class pluginfd extends PluginBase{
 			],
 			
 			"basalt_c_sulfur"=>[
-				"base"	=>["key"	=>"basalt_c",		"name"	=>"Bas",		"hardness"	=>1.5],
+				"base"	=>["key"	=>"basalt_c_s",		"name"	=>"Bas",		"hardness"	=>1.5],
 				"res"	=>["key"	=>"sulfur",			"name"	=>"Sul"],
 				"variants"=>["large"]
 			],
 			"basalt_d_sulfur"=>[
-				"base"	=>["key"	=>"basalt_d",		"name"	=>"Bas",		"hardness"	=>1.5],
+				"base"	=>["key"	=>"basalt_d_s",		"name"	=>"Bas",		"hardness"	=>1.5],
 				"res"	=>["key"	=>"sulfur",			"name"	=>"Sul"],
 				"variants"=>["large"]
 			],
