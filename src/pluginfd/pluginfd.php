@@ -1576,9 +1576,12 @@ class pluginfd extends PluginBase{
             $this
         );
 
-        // Обычные квадратные блоки
-        SimpleBlockRegistrar::register($simpleMaterials);
-		PuddleBlockRegistrar::register();	// Лужа
+		// Обычные квадратные блоки
+		$simpleBlockCount=SimpleBlockRegistrar::register($simpleMaterials);
+		// Лужа
+		PuddleBlockRegistrar::register();
+
+		$this->getLogger()->info("Зарегистрировано простых блоков: ".$simpleBlockCount);
 		
 		$progress = fn(string $message) => $this->getLogger()->info($message);
 

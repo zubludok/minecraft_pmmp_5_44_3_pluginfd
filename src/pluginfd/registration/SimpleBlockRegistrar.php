@@ -15,59 +15,57 @@ use pocketmine\block\BlockTypeIds;
 
 final class SimpleBlockRegistrar{
 
-    public static function register(array $variants): void{
-        $resourceKeys=[
-            "cuprum","aurum","silver","stannum","plumbum",
-            "ferrum","zinc","nickel","chrome","manganese",
-            "wolframium","aluminum","cobalt","mercury"
-        ];
-
-        foreach($variants as $materialKey=>$data){
-            $materialKey=strtolower(trim((string)$materialKey));
-            $name=(string)$data["name"];
-            $hardness=(float)$data["hardness"];
-            $gravity=(bool)($data["gravity"]??false);
-
-            if(in_array($materialKey,$resourceKeys,true)){
-                $creativeGroup="itemGroup.name.pluginfd.resource.".$materialKey;
-            }else{
-                $groupMaterial=match($materialKey){
-                    "sand_w","sand_b","sand_o"=>"sand",
-                    default=>preg_replace('/_[a-z]$/i',"",$materialKey)??$materialKey
-                };
-                $creativeGroup="itemGroup.name.pluginfd.rock.".$groupMaterial;
-            }
-
-            $blockId=BlockTypeIds::newId();
-            $identifier="pluginfd:".$materialKey;
-
-            CustomiesBlockFactory::getInstance()->registerBlock(
-                static function() use(
-                    $blockId,
-                    $materialKey,
-                    $name,
-                    $hardness,
-                    $gravity
-                ): TrashBlock{
-                    return new TrashBlock(
-                        new BlockIdentifier($blockId),
-                        $materialKey,
-                        $name,
-                        $hardness,
-                        $gravity
-                    );
-                },
-                $identifier,
-                new CreativeInventoryInfo(
-                    CreativeInventoryInfo::CATEGORY_NATURE,
-                    $creativeGroup
-                )
-            );
-
-            BlockCatalog::register($identifier,[
-                "family"=>"simple",
-                "material"=>$materialKey
-            ]);
-        }
-    }
+	public static function register(array $variants): int{
+		$resourceKeys=[
+			"cuprum","aurum","silver","stannum","plumbum",
+			"ferrum","zinc","nickel","chrome","manganese",
+			"wolframium","aluminum","cobalt","mercury"
+		];
+		$registered=0;
+		foreach($variants as $materialKey=>$data){
+			$materialKey=strtolower(trim((string)$materialKey));
+			$name=(string)$data["name"];
+			$hardness=(float)$data["hardness"];
+			$gravity=(bool)($data["gravity"]??false);
+			if(in_array($materialKey,$resourceKeys,true)){
+				$creativeGroup="itemGroup.name.pluginfd.resource.".$materialKey;
+			}else{
+				$groupMaterial=match($materialKey){
+					"sand_w","sand_b","sand_o"=>"sand",
+					default=>preg_replace('/_[a-z]$/i',"",$materialKey)??$materialKey
+				};
+				$creativeGroup="itemGroup.name.pluginfd.rock.".$groupMaterial;
+			}
+			$blockId=BlockTypeIds::newId();
+			$identifier="pluginfd:".$materialKey;
+			CustomiesBlockFactory::getInstance()->registerBlock(
+				static function() use(
+					$blockId,
+					$materialKey,
+					$name,
+					$hardness,
+					$gravity
+				): TrashBlock{
+					return new TrashBlock(
+						new BlockIdentifier($blockId),
+						$materialKey,
+						$name,
+						$hardness,
+						$gravity
+					);
+				},
+				$identifier,
+				new CreativeInventoryInfo(
+					CreativeInventoryInfo::CATEGORY_NATURE,
+					$creativeGroup
+				)
+			);
+			BlockCatalog::register($identifier,[
+				"family"=>"simple",
+				"material"=>$materialKey
+			]);
+			$registered++;
+		}
+		return $registered;
+	}
 }
