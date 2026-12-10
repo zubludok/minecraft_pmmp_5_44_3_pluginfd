@@ -84,6 +84,26 @@ final class BlockMaterialCatalog{
 	но может быть ярче в тени.
 	Особый случай: для блоков, излучающих свет (например, факелов, светящегося камня), значение по умолчанию 
 	обычно равно 0.0, чтобы избежать неестественного затенения на самой светящейся поверхности
+	
+	enum TintMethod:
+		case NONE = "none";
+		case DEFAULT_FOLIAGE = "default_foliage"; 		ЛИСТВА ПО УМОЛЧАНИЮ		#77AB2F
+			Texture tinting can be modified by using the minecraft: foliage_appearance client biome component 
+				and by overriding the foliage, mangrove_swamp_foliage and swamp_foliage colormaps.
+			Map color tinting can be modified by using the minecraft:map_tints biome component.
+		case BIRCH_FOLIAGE = "birch_foliage";			ЛИСТВА БЕРЁЗЫ			#80A755
+			Texture tinting can be modified by overriding the birch colormap.
+		case EVERGREEN_FOLIAGE = "evergreen_foliage";	ВЕЧНОЗЕЛЕНАЯ_ЛИСТВА		#619961
+			Texture tinting can be modified by overriding the evergreen colormap.
+		case DRY_FOLIAGE = "dry_foliage";				СУХАЯ_ЛИСТВА			#A37546
+			Texture tinting can be modified by using the minecraft:dry_foliage_color client biome component and 
+				by overriding the dry_foliage colormap.
+		case GRASS = "grass";	#92BC58?
+			Texture tinting can be modified by using the minecraft:grass_appearance client biome component and 
+				by overriding the grass and swamp_grass colormaps.
+			Map color tinting can be modified by using the minecraft:map_tints biome component.
+		case WATER = "water";	#44AFF5
+			Texture tinting can be modified by using the minecraft:water_appearance client biome component.
 	 */
 	 
     /* @return Material[] */
@@ -93,6 +113,9 @@ final class BlockMaterialCatalog{
 
         if($material==="grass"){
 			return [new Material(Material::TARGET_ALL,"pluginfd:".$material,RenderMethod::BLEND,TintMethod::GRASS,1.0,true,false,true)];
+        }
+        if(in_array($material,["oil","gas"],true)){
+			return [new Material(Material::TARGET_ALL,"pluginfd:".$material,RenderMethod::BLEND)];
         }
 		if($material==="puddle"){
 			return [

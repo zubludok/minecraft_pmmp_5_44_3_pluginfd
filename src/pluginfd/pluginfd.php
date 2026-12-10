@@ -186,32 +186,36 @@ class pluginfd extends PluginBase{
 			"wolframium"	=>["name"=>"Wolframium","hardness"=>0.2],	// Вольфрамит, Шеелит
 			"aluminum"		=>["name"=>"Aluminum",	"hardness"=>0.2],	// Боксит???
 			"cobalt"		=>["name"=>"Cobalt",	"hardness"=>0.2],	// Кобальтин
-			"mercury"		=>["name"=>"Mercury",	"hardness"=>0.2]	// Киноварь
+			"mercury"		=>["name"=>"Mercury",	"hardness"=>0.2],	// Киноварь
+			
+			"petroleum"		=>["name"=>"Petroleum",	"hardness"=>0.2, "gravity"=>true],		// Нефть
+			"oil"			=>["name"=>"Oil",		"hardness"=>0.2, "gravity"=>true],		// Масло
+			"gas"			=>["name"=>"Gas",		"hardness"=>0.2, "gravity"=>true]		// Бензин
 		];
 		
 		$materials = [
-			"grass" 		=>["name"=>"Grass", 		"hardness"=>0.5, "gravity"=>false,	"voxel"=>"layh"],
-			"dirt" 			=>["name"=>"Dirt", 			"hardness"=>0.5, "gravity"=>false,	"voxel"=>"layh"],
+			"grass" 		=>["name"=>"Grass", 		"hardness"=>0.5,	"voxel"=>"layh"],
+			"dirt" 			=>["name"=>"Dirt", 			"hardness"=>0.5,	"voxel"=>"layh"],
 			"gravel" 		=>["name"=>"Gravel", 		"hardness"=>0.5, "gravity"=>true,	"voxel"=>"layh"],
 			
 			"sand_w" 		=>["name"=>"Sand_w", 		"hardness"=>0.5, "gravity"=>true,	"voxel"=>"layh"],
 			"sand_b" 		=>["name"=>"Sand_b", 		"hardness"=>0.5, "gravity"=>true,	"voxel"=>"layh"],
 			"sand_o" 		=>["name"=>"Sand_o", 		"hardness"=>0.5, "gravity"=>true,	"voxel"=>"layh"],
 			
-			"clay_a" 		=>["name"=>"Clay_a", 		"hardness"=>0.5, "gravity"=>false,	"voxel"=>"layh"],
-			"clay_b" 		=>["name"=>"Clay_b", 		"hardness"=>0.5, "gravity"=>false,	"voxel"=>"layh"],
-			"clay_c" 		=>["name"=>"Clay_c", 		"hardness"=>0.5, "gravity"=>false,	"voxel"=>"layh"],
-			"clay_d" 		=>["name"=>"Clay_d", 		"hardness"=>0.5, "gravity"=>false,	"voxel"=>"layh"],
-			"clay_e" 		=>["name"=>"Clay_e", 		"hardness"=>0.5, "gravity"=>false,	"voxel"=>"layh"],
-			"clay_f" 		=>["name"=>"Clay_f", 		"hardness"=>0.5, "gravity"=>false,	"voxel"=>"layh"],
-			"clay_g" 		=>["name"=>"Clay_g", 		"hardness"=>0.5, "gravity"=>false,	"voxel"=>"layh"],
-			"clay_h" 		=>["name"=>"Clay_g", 		"hardness"=>0.5, "gravity"=>false,	"voxel"=>"layh"],
-			"clay_i" 		=>["name"=>"Clay_g", 		"hardness"=>0.5, "gravity"=>false,	"voxel"=>"layh"],
+			"clay_a" 		=>["name"=>"Clay_a", 		"hardness"=>0.5,	"voxel"=>"layh"],
+			"clay_b" 		=>["name"=>"Clay_b", 		"hardness"=>0.5,	"voxel"=>"layh"],
+			"clay_c" 		=>["name"=>"Clay_c", 		"hardness"=>0.5,	"voxel"=>"layh"],
+			"clay_d" 		=>["name"=>"Clay_d", 		"hardness"=>0.5,	"voxel"=>"layh"],
+			"clay_e" 		=>["name"=>"Clay_e", 		"hardness"=>0.5,	"voxel"=>"layh"],
+			"clay_f" 		=>["name"=>"Clay_f", 		"hardness"=>0.5,	"voxel"=>"layh"],
+			"clay_g" 		=>["name"=>"Clay_g", 		"hardness"=>0.5,	"voxel"=>"layh"],
+			"clay_h" 		=>["name"=>"Clay_g", 		"hardness"=>0.5,	"voxel"=>"layh"],
+			"clay_i" 		=>["name"=>"Clay_g", 		"hardness"=>0.5,	"voxel"=>"layh"],
 			
-			"sandstone_a" 	=>["name"=>"Sandstone_a", 	"hardness"=>1.5, "gravity"=>false,	"voxel"=>"lay"],
-			"sandstone_b" 	=>["name"=>"Sandstone_b", 	"hardness"=>1.5, "gravity"=>false,	"voxel"=>"lay"], 
-			"sandstone_c" 	=>["name"=>"Sandstone_c", 	"hardness"=>1.5, "gravity"=>false,	"voxel"=>"lay"],
-			"sandstone_d" 	=>["name"=>"Sandstone_d", 	"hardness"=>1.5, "gravity"=>false,	"voxel"=>"lay"],
+			"sandstone_a" 	=>["name"=>"Sandstone_a", 	"hardness"=>1.5,	"voxel"=>"lay"],
+			"sandstone_b" 	=>["name"=>"Sandstone_b", 	"hardness"=>1.5,	"voxel"=>"lay"], 
+			"sandstone_c" 	=>["name"=>"Sandstone_c", 	"hardness"=>1.5,	"voxel"=>"lay"],
+			"sandstone_d" 	=>["name"=>"Sandstone_d", 	"hardness"=>1.5,	"voxel"=>"lay"],
 			
 /* 			Заменить на класические блоки с двумя текстурами top и side.
 			"basalt_a_s" 		=>["name"=>"basalt_a_s", 		"hardness"=>1.5, "gravity"=>false,	"voxel"=>"colum"],
@@ -237,14 +241,14 @@ class pluginfd extends PluginBase{
 			"quartzites_e" 	=>["name"=>"Quartzites_e", 	"hardness"=>1.5, "gravity"=>false,	"voxel"=>"layvn, layvw"],
 			"quartzites_f" 	=>["name"=>"Quartzites_f", 	"hardness"=>1.5, "gravity"=>false,	"voxel"=>"layvn, layvw"], */
 			
-			"shales_a" 		=>["name"=>"Shales_a", 		"hardness"=>1.5, "gravity"=>false,	"voxel"=>"lay"],
-			"shales_b" 		=>["name"=>"Shales_b", 		"hardness"=>1.5, "gravity"=>false,	"voxel"=>"lay"],
-			"shales_c" 		=>["name"=>"Shales_c", 		"hardness"=>1.5, "gravity"=>false,	"voxel"=>"lay"],
-			"shales_d" 		=>["name"=>"Shales_d", 		"hardness"=>1.5, "gravity"=>false,	"voxel"=>"lay"],
-			"shales_e" 		=>["name"=>"Shales_e", 		"hardness"=>1.5, "gravity"=>false,	"voxel"=>"lay"],
+			"shales_a" 		=>["name"=>"Shales_a", 		"hardness"=>1.5,	"voxel"=>"lay"],
+			"shales_b" 		=>["name"=>"Shales_b", 		"hardness"=>1.5,	"voxel"=>"lay"],
+			"shales_c" 		=>["name"=>"Shales_c", 		"hardness"=>1.5,	"voxel"=>"lay"],
+			"shales_d" 		=>["name"=>"Shales_d", 		"hardness"=>1.5,	"voxel"=>"lay"],
+			"shales_e" 		=>["name"=>"Shales_e", 		"hardness"=>1.5,	"voxel"=>"lay"],
 			
-			"coal_g" 		=>["name"=>"Coal_g", 		"hardness"=>1.5, "gravity"=>false,	"voxel"=>"lay"],
-			"coal_l" 		=>["name"=>"Coal_l", 		"hardness"=>1.5, "gravity"=>false,	"voxel"=>"lay"]
+			"coal_g" 		=>["name"=>"Coal_g", 		"hardness"=>1.5,	"voxel"=>"lay"],
+			"coal_l" 		=>["name"=>"Coal_l", 		"hardness"=>1.5,	"voxel"=>"lay"]
 		];
 		
 		$resourceMaterials = [
