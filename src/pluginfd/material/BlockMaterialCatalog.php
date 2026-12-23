@@ -127,7 +127,7 @@ final class BlockMaterialCatalog{
 				new Material(Material::TARGET_WEST,"pluginfd:fvoid",RenderMethod::ALPHA_TEST)
 			];
 		}
-		if($column==="basalt"){
+		if(in_array($material,["basalt","tourbe"],true)){
 			return [
 				new Material(Material::TARGET_UP,"pluginfd:".$material."_t",RenderMethod::OPAQUE),
 				new Material(Material::TARGET_DOWN,"pluginfd:".$material."_t",RenderMethod::OPAQUE),

@@ -42,32 +42,57 @@ class pluginfd extends PluginBase{
 		- добавить луже второй вариант текстуры (спокойный)
 		- уточнить по поводу случайно разворота текстуры (UV)
 		
-		Текузие материалы:
+		Текущие материалы:
 		Базальт - 	это магматическая вулканическая горная порода основного состава, которая образуется при излиянии и застывании лавы на поверхности 
 					Земли (включая дно океана) силикатного магматического расплава. Это самая распространённая на поверхности Земли из эффузивных 
 					горных пород: по площади она занимает около 40% на континентах и свыше 90% на дне океанов.
-		Кальцит (CaCO₃) - один из самых распространённых минералов в земной коре. Он встречается в самых разных формах и условиях, играя важную роль 
-					в геологии и биологии.
-		Андезит - 	это магматическая вулканическая горная порода среднего состава, нормального ряда щёлочности. Название происходит от горной системы 
-					Анды в Южной Америке, где эта порода была впервые описана.
-		Диорит - 	магматическая интрузивная горная порода среднего состава, нормального ряда щёлочности. Название происходит от греческого слова 
-					diorizo —  «различаю», «разграничиваю».
-		Известняк - это осадочная горная порода, которая состоит преимущественно из карбоната кальция (CaCO₃). В природе он образуется в результате 
-					нескольких процессов, чаще всего — с участием живых организмов, но есть и другие пути.
+		Андезит - 	Андезит образуется при кристаллизации магмы среднего состава, которая возникает в результате частичного плавления мантийного клина 
+					над зоной субдукции. Также породы могут формироваться при фракционной кристаллизации базальтовой магмы или при смешении базальтовой 
+					и кислой магм.
+		Диорит - 	Диорит образуется при медленной кристаллизации магмы в глубинных условиях (плутонический генезис). Типичные условия формирования:
+					на границах континентальных и океанических плит (зоны субдукции);
+					в складчатых поясах при коллизионных процессах;
+					в интрузивных комплексах совместно с гранитами и габбро.
 		Гранит - 	это магматическая (глубинная, или интрузивная) горная порода, которая образуется в результате медленной кристаллизации магмы 
 					на глубине 5–30 км в земной коре. Название происходит от латинского слова granum — «зерно», что отражает характерную 
 					полнокристаллическую зернистую структуру камня
 		Гнейс - 	это метаморфическая горная порода, которая характеризуется отчётливо выраженной параллельно-полосчатой текстурой 
 					(гнейсовой текстурой). Она образуется в условиях высоких температур и давления при метаморфизме различных исходных пород — 
 					магматических или осадочных.
+		Туфф -		это лёгкая, сцементированная, пористая горная порода. В природе он образуется в результате разных процессов, поэтому 
+					выделяют несколько его типов:
+					Вулканический туф — образовался из вулканического пепла, песка, лапилли, вулканических бомб и обломков невулканических пород, 
+					выброшенных вулканом во время извержений.
+					Известковый туф (травертин) — образуется в отложениях при высоком насыщении вод источника углекислой известью. Обычно откладывается 
+					вблизи места выхода пресноводного источника у природных барьеров, что приводит к неравномерному отложению и наличию «каскадов».
+					Кремнистый туф (гейзерит) — формируется в результате выпадения соединений кремния из вод горячих источников (гейзеров) при их 
+					охлаждении и парообразовании. Кремнезём отлагается в виде аморфного опала или иногда халцедона. 
+		Габбро -	это магматическая интрузивная горная порода основного состава, которая образуется в результате кристаллизации магмы основного 
+					состава на глубине от нескольких километров до 10–15 км при медленном остывании магматического расплава. 
+		Мрамор -	это метаморфическая горная порода. Проще говоря, это камень, который получился в результате долгого и сильного преобразования 
+					другой породы — известняка или доломита — под воздействием высоких температур и давления в недрах Земли.
 		Кварцит -	это метаморфическая горная порода, которая образуется в результате преобразования кварцевых песчаников под воздействием 
 					высоких температур, давления и других факторов. В её составе кварц составляет не менее 75% от общего объёма.
-		Туф -		это лёгкая, сцементированная, пористая горная порода. В природе он образуется в результате разных процессов, поэтому 
-					выделяют несколько его типов.
-		Габбро -	это магматическая интрузивная горная порода основного состава, которая формируется в недрах Земли при медленном остывании 
-					магмы. Название происходит от итальянского города Габбро в Тоскане, где порода была впервые описана.
-					
-		Интрузивная горная порода — это магматическая горная порода, которая образовалась в результате застывания магмы, внедрившейся в толщи 
+		Кальцит -	породообразующий минерал. Он слагает известняки, мел, мергель, карбонатиты. Это самый распространённый биоминерал: входит в состав 
+					раковин и эндоскелета многих беспозвоночных животных, известковых водорослей и костей. 
+		Песок - 	Природные пески образуются в результате разрушения горных пород под действием воды, ветра, перепадов температур и времени. Обломки 
+					переносятся и накапливаются в разных местах: в речных долинах (аллювиальные), у подножий гор (делювиальные), на побережьях (морские), 
+					в озёрах, под воздействием ветра (эоловые).
+		Земля - 	она же почва — верхний плодородный слой, где есть не только минералы, но и органическое вещество (гумус), вода, воздух. 
+					Почва формируется на поверхности из разных материалов: частиц материнской породы, продуктов выветривания, остатков растений и животных.	
+		Глина - 	Глина образуется в результате длительного химического выветривания силикатсодержащих горных пород (например, гранита или гнейса). 
+					Этот процесс происходит, в частности, из-за кислотного гидролиза, вызванного небольшими концентрациями угольной кислоты в дождевой воде 
+					или выделяемой корнями растений.
+		Известняк - это осадочная горная порода, которая состоит преимущественно из карбоната кальция (CaCO₃). В природе он образуется в результате 
+					нескольких процессов, чаще всего — с участием живых организмов, но есть и другие пути.
+		Песчаник -	образуется в результате разрушения горных пород, переноса обломков водой, ветром или ледниками, их отложения и последующей цементации. 
+					Со временем новые слои оказывают давление на нижележащие отложения: песок уплотняется, а растворенные в подземных водах минералы заполняют 
+					пространство между зёрнами и постепенно связывают их в единую породу.
+		Сланец -	образуется из ила, который представляет собой смесь мельчайших хлопьев глинистых минералов (водных филлосиликатов алюминия, например, 
+					каолинита, монтмориллонита, иллита) и крошечных фрагментов других минералов, преимущественно кварца и кальцита. 
+					Её главная особенность — способность расщепляться на тонкие слои (пластинки) толщиной менее одного сантиметра. Это свойство называется 
+					сланцеватостью.
+		*Интрузивная горная порода — это магматическая горная порода, которая образовалась в результате застывания магмы, внедрившейся в толщи 
 		земной коры и мантии, без выхода на поверхность Земли.
 					
 		Озвучка:
@@ -86,6 +111,9 @@ class pluginfd extends PluginBase{
 		leaves	Листва
 		*/
 		
+/*	Добавить: газ 
+	Драгоценные камни: алмаз, рубин, сапфир, изумруд, шпинель, топаз, вметист, цитрин, аквамарин, гранат, опал, 
+	*/
     protected function onEnable(): void{
 		$simpleMaterials = [
 			"grass"			=>["name"=>"Grass",		"hardness"=>0.5],
@@ -112,6 +140,9 @@ class pluginfd extends PluginBase{
 			"calcite_a"		=>["name"=>"Calcite_a",	"hardness"=>0.2],
 			"calcite_b"		=>["name"=>"Calcite_b",	"hardness"=>0.2],
 			"calcite_c"		=>["name"=>"Calcite_c",	"hardness"=>0.2],
+			"calcite_d"		=>["name"=>"Calcite_c",	"hardness"=>0.2],
+			"calcite_e"		=>["name"=>"Calcite_c",	"hardness"=>0.2],
+			"calcite_f"		=>["name"=>"Calcite_c",	"hardness"=>0.2],
 			
 			"andesite_a"	=>["name"=>"Andesite_a","hardness"=>0.2],
 			"andesite_b"	=>["name"=>"Andesite_b","hardness"=>0.2],
@@ -146,13 +177,16 @@ class pluginfd extends PluginBase{
 			"gneiss_d"		=>["name"=>"Gneiss_d",	"hardness"=>0.2],
 			"gneiss_e"		=>["name"=>"Gneiss_e",	"hardness"=>0.2],
 			"gneiss_f"		=>["name"=>"Gneiss_f",	"hardness"=>0.2],
+			"gneiss_g"		=>["name"=>"Gneiss_f",	"hardness"=>0.2],
+			"gneiss_h"		=>["name"=>"Gneiss_f",	"hardness"=>0.2],
+			"gneiss_i"		=>["name"=>"Gneiss_f",	"hardness"=>0.2],
 			
-			"quartzites_g"	=>["name"=>"Quartzites_g",	"hardness"=>0.2],
-			"quartzites_h"	=>["name"=>"Quartzites_h",	"hardness"=>0.2],
-			"quartzites_i"	=>["name"=>"Quartzites_i",	"hardness"=>0.2],
-			"quartzites_j"	=>["name"=>"Quartzites_j",	"hardness"=>0.2],
-			"quartzites_k"	=>["name"=>"Quartzites_k",	"hardness"=>0.2],
-			"quartzites_l"	=>["name"=>"Quartzites_l",	"hardness"=>0.2],
+			"quartzites_a"	=>["name"=>"Quartzites_a",	"hardness"=>0.2],
+			"quartzites_b"	=>["name"=>"Quartzites_b",	"hardness"=>0.2],
+			"quartzites_c"	=>["name"=>"Quartzites_c",	"hardness"=>0.2],
+			"quartzites_d"	=>["name"=>"Quartzites_d",	"hardness"=>0.2],
+			"quartzites_e"	=>["name"=>"Quartzites_e",	"hardness"=>0.2],
+			"quartzites_f"	=>["name"=>"Quartzites_f",	"hardness"=>0.2],
 			
 			"tuff_a"		=>["name"=>"Tuff_a",	"hardness"=>0.2],
 			"tuff_b"		=>["name"=>"Tuff_b",	"hardness"=>0.2],
@@ -188,6 +222,7 @@ class pluginfd extends PluginBase{
 			"cobalt"		=>["name"=>"Cobalt",	"hardness"=>0.2],	// Кобальтин
 			"mercury"		=>["name"=>"Mercury",	"hardness"=>0.2],	// Киноварь
 			
+			"tourbe"		=>["name"=>"Tourbe",	"hardness"=>0.2, "gravity"=>true],		// Торф
 			"petroleum"		=>["name"=>"Petroleum",	"hardness"=>0.2, "gravity"=>true],		// Нефть
 			"oil"			=>["name"=>"Oil",		"hardness"=>0.2, "gravity"=>true],		// Масло
 			"gas"			=>["name"=>"Gas",		"hardness"=>0.2, "gravity"=>true]		// Бензин
@@ -196,11 +231,11 @@ class pluginfd extends PluginBase{
 		$materials = [
 			"grass" 		=>["name"=>"Grass", 		"hardness"=>0.5,	"voxel"=>"layh"],
 			"dirt" 			=>["name"=>"Dirt", 			"hardness"=>0.5,	"voxel"=>"layh"],
-			"gravel" 		=>["name"=>"Gravel", 		"hardness"=>0.5, "gravity"=>true,	"voxel"=>"layh"],
+			"gravel" 		=>["name"=>"Gravel", 		"hardness"=>0.5, 	"gravity"=>true,	"voxel"=>"layh"],
 			
-			"sand_w" 		=>["name"=>"Sand_w", 		"hardness"=>0.5, "gravity"=>true,	"voxel"=>"layh"],
-			"sand_b" 		=>["name"=>"Sand_b", 		"hardness"=>0.5, "gravity"=>true,	"voxel"=>"layh"],
-			"sand_o" 		=>["name"=>"Sand_o", 		"hardness"=>0.5, "gravity"=>true,	"voxel"=>"layh"],
+			"sand_w" 		=>["name"=>"Sand_w", 		"hardness"=>0.5, 	"gravity"=>true,	"voxel"=>"layh"],
+			"sand_b" 		=>["name"=>"Sand_b", 		"hardness"=>0.5, 	"gravity"=>true,	"voxel"=>"layh"],
+			"sand_o" 		=>["name"=>"Sand_o", 		"hardness"=>0.5, 	"gravity"=>true,	"voxel"=>"layh"],
 			
 			"clay_a" 		=>["name"=>"Clay_a", 		"hardness"=>0.5,	"voxel"=>"layh"],
 			"clay_b" 		=>["name"=>"Clay_b", 		"hardness"=>0.5,	"voxel"=>"layh"],
@@ -217,29 +252,12 @@ class pluginfd extends PluginBase{
 			"sandstone_c" 	=>["name"=>"Sandstone_c", 	"hardness"=>1.5,	"voxel"=>"lay"],
 			"sandstone_d" 	=>["name"=>"Sandstone_d", 	"hardness"=>1.5,	"voxel"=>"lay"],
 			
-/* 			Заменить на класические блоки с двумя текстурами top и side.
-			"basalt_a_s" 		=>["name"=>"basalt_a_s", 		"hardness"=>1.5, "gravity"=>false,	"voxel"=>"colum"],
-			"basalt_b_s" 		=>["name"=>"basalt_b_s", 		"hardness"=>1.5, "gravity"=>false,	"voxel"=>"colum"],
-			"basalt_e_s" 		=>["name"=>"basalt_e_s", 		"hardness"=>1.5, "gravity"=>false,	"voxel"=>"colum"],
-			
-			"calcite_d" 	=>["name"=>"Calcite_d", 	"hardness"=>0.3, "gravity"=>false,	"voxel"=>"colum"],
-			"calcite_e" 	=>["name"=>"Calcite_e", 	"hardness"=>0.3, "gravity"=>false,	"voxel"=>"colum"],
-			"calcite_f" 	=>["name"=>"Calcite_f", 	"hardness"=>0.3, "gravity"=>false,	"voxel"=>"colum"], */
-			
 			"marble_a"		=>["name"=>"Marble_a",	"hardness"=>0.2,	"voxel"=>"cuber"],
 			"marble_b"		=>["name"=>"Marble_b",	"hardness"=>0.2,	"voxel"=>"cuber"],
 			"marble_c"		=>["name"=>"Marble_c",	"hardness"=>0.2,	"voxel"=>"cuber"],
 			"marble_d"		=>["name"=>"Marble_d",	"hardness"=>0.2,	"voxel"=>"cuber"],
 			"marble_e"		=>["name"=>"Marble_e",	"hardness"=>0.2,	"voxel"=>"cuber"],
 			"marble_f"		=>["name"=>"Marble_f",	"hardness"=>0.2,	"voxel"=>"cuber"],
-			
-/* 			Беспонтово как то вышло, думаю эта геометрия пригодится для распила блоков.
-			"quartzites_a" 	=>["name"=>"Quartzites_a", 	"hardness"=>1.5, "gravity"=>false,	"voxel"=>"layvn, layvw"],
-			"quartzites_b" 	=>["name"=>"Quartzites_b", 	"hardness"=>1.5, "gravity"=>false,	"voxel"=>"layvn, layvw"],
-			"quartzites_c" 	=>["name"=>"Quartzites_c", 	"hardness"=>1.5, "gravity"=>false,	"voxel"=>"layvn, layvw"],
-			"quartzites_d" 	=>["name"=>"Quartzites_d", 	"hardness"=>1.5, "gravity"=>false,	"voxel"=>"layvn, layvw"],
-			"quartzites_e" 	=>["name"=>"Quartzites_e", 	"hardness"=>1.5, "gravity"=>false,	"voxel"=>"layvn, layvw"],
-			"quartzites_f" 	=>["name"=>"Quartzites_f", 	"hardness"=>1.5, "gravity"=>false,	"voxel"=>"layvn, layvw"], */
 			
 			"shales_a" 		=>["name"=>"Shales_a", 		"hardness"=>1.5,	"voxel"=>"lay"],
 			"shales_b" 		=>["name"=>"Shales_b", 		"hardness"=>1.5,	"voxel"=>"lay"],
@@ -305,18 +323,18 @@ class pluginfd extends PluginBase{
 			],
 			
 			/* AURUM */
-			"quartzites_g_aurum"=>[
-				"base"	=>["key"	=>"quartzites_g",	"name"	=>"Qua",		"hardness"	=>1.5],
+			"quartzites_a_aurum"=>[
+				"base"	=>["key"	=>"quartzites_a",	"name"	=>"Qua",		"hardness"	=>1.5],
 				"res"	=>["key"	=>"aurum",			"name"	=>"Au"],
 				"variants"=>["medium","large"]
 			],
-			"quartzites_j_aurum"=>[
-				"base"	=>["key"	=>"quartzites_j",	"name"	=>"Qua",		"hardness"	=>1.5],
+			"quartzites_d_aurum"=>[
+				"base"	=>["key"	=>"quartzites_d",	"name"	=>"Qua",		"hardness"	=>1.5],
 				"res"	=>["key"	=>"aurum",			"name"	=>"Au"],
 				"variants"=>["large"]
 			],
-			"quartzites_l_aurum"=>[
-				"base"	=>["key"	=>"quartzites_l",	"name"	=>"Qua",		"hardness"	=>1.5],
+			"quartzites_f_aurum"=>[
+				"base"	=>["key"	=>"quartzites_f",	"name"	=>"Qua",		"hardness"	=>1.5],
 				"res"	=>["key"	=>"aurum",			"name"	=>"Au"],
 				"variants"=>["large"]
 			],
@@ -405,6 +423,21 @@ class pluginfd extends PluginBase{
 				"res"	=>["key"	=>"aurum",			"name"	=>"Au"],
 				"variants"=>["large"]
 			],
+			"gneiss_g_aurum"=>[
+				"base"	=>["key"	=>"gneiss_g",		"name"	=>"Gne",		"hardness"	=>1.5],
+				"res"	=>["key"	=>"aurum",			"name"	=>"Au"],
+				"variants"=>["large"]
+			],
+			"gneiss_h_aurum"=>[
+				"base"	=>["key"	=>"gneiss_h",		"name"	=>"Gne",		"hardness"	=>1.5],
+				"res"	=>["key"	=>"aurum",			"name"	=>"Au"],
+				"variants"=>["large"]
+			],
+			"gneiss_i_aurum"=>[
+				"base"	=>["key"	=>"gneiss_i",		"name"	=>"Gne",		"hardness"	=>1.5],
+				"res"	=>["key"	=>"aurum",			"name"	=>"Au"],
+				"variants"=>["large"]
+			],
 			
 			/* SILVER */
 			"limestone_a_silver"=>[
@@ -472,13 +505,13 @@ class pluginfd extends PluginBase{
 				"res"	=>["key"	=>"silver",			"name"	=>"Si"],
 				"variants"=>["large"]
 			],
-			"quartzites_h_silver"=>[
-				"base"	=>["key"	=>"quartzites_h",	"name"	=>"Qua",		"hardness"	=>1.5],
+			"quartzites_b_silver"=>[
+				"base"	=>["key"	=>"quartzites_b",	"name"	=>"Qua",		"hardness"	=>1.5],
 				"res"	=>["key"	=>"silver",			"name"	=>"Si"],
 				"variants"=>["large"]
 			],
-			"quartzites_i_silver"=>[
-				"base"	=>["key"	=>"quartzites_i",	"name"	=>"Qua",		"hardness"	=>1.5],
+			"quartzites_c_silver"=>[
+				"base"	=>["key"	=>"quartzites_c",	"name"	=>"Qua",		"hardness"	=>1.5],
 				"res"	=>["key"	=>"silver",			"name"	=>"Si"],
 				"variants"=>["large"]
 			],
@@ -514,13 +547,13 @@ class pluginfd extends PluginBase{
 				"res"	=>["key"	=>"stannum",	"name"	=>"Sn"],
 				"variants"=>["large"]
 			],
-			"quartzites_g_stannum"=>[
-				"base"	=>["key"	=>"quartzites_g","name"	=>"Qua",		"hardness"	=>1.5],
+			"quartzites_a_stannum"=>[
+				"base"	=>["key"	=>"quartzites_a","name"	=>"Qua",		"hardness"	=>1.5],
 				"res"	=>["key"	=>"stannum",	"name"	=>"Sn"],
 				"variants"=>["large"]
 			],
-			"quartzites_j_stannum"=>[
-				"base"	=>["key"	=>"quartzites_j","name"	=>"Qua",		"hardness"	=>1.5],
+			"quartzites_d_stannum"=>[
+				"base"	=>["key"	=>"quartzites_d","name"	=>"Qua",		"hardness"	=>1.5],
 				"res"	=>["key"	=>"stannum",	"name"	=>"Sn"],
 				"variants"=>["large"]
 			],
@@ -778,6 +811,21 @@ class pluginfd extends PluginBase{
 				"res"	=>["key"	=>"ferrum",		"name"	=>"Fe"],
 				"variants"=>["large"]
 			],
+			"gneiss_g_ferrum"=>[
+				"base"	=>["key"	=>"gneiss_g",	"name"	=>"Gne",		"hardness"	=>1.5],
+				"res"	=>["key"	=>"ferrum",		"name"	=>"Fe"],
+				"variants"=>["large"]
+			],
+			"gneiss_h_ferrum"=>[
+				"base"	=>["key"	=>"gneiss_h",	"name"	=>"Gne",		"hardness"	=>1.5],
+				"res"	=>["key"	=>"ferrum",		"name"	=>"Fe"],
+				"variants"=>["large"]
+			],
+			"gneiss_i_ferrum"=>[
+				"base"	=>["key"	=>"gneiss_i",	"name"	=>"Gne",		"hardness"	=>1.5],
+				"res"	=>["key"	=>"ferrum",		"name"	=>"Fe"],
+				"variants"=>["large"]
+			],
 			
 			/* ZINC */
 			"limestone_a_zinc"=>[
@@ -988,23 +1036,23 @@ class pluginfd extends PluginBase{
 				"res"	=>["key"	=>"wolframium",		"name"	=>"W"],
 				"variants"=>["large"]
 			],
-			"quartzites_h_wolframium"=>[
-				"base"	=>["key"	=>"quartzites_h",	"name"	=>"Qua",		"hardness"	=>1.5],
+			"quartzites_b_wolframium"=>[
+				"base"	=>["key"	=>"quartzites_b",	"name"	=>"Qua",		"hardness"	=>1.5],
 				"res"	=>["key"	=>"wolframium",		"name"	=>"W"],
 				"variants"=>["large"]
 			],
-			"quartzites_i_wolframium"=>[
-				"base"	=>["key"	=>"quartzites_i",	"name"	=>"Qua",		"hardness"	=>1.5],
+			"quartzites_c_wolframium"=>[
+				"base"	=>["key"	=>"quartzites_c",	"name"	=>"Qua",		"hardness"	=>1.5],
 				"res"	=>["key"	=>"wolframium",		"name"	=>"W"],
 				"variants"=>["large"]
 			],
-			"quartzites_j_wolframium"=>[
-				"base"	=>["key"	=>"quartzites_j",	"name"	=>"Qua",		"hardness"	=>1.5],
+			"quartzites_d_wolframium"=>[
+				"base"	=>["key"	=>"quartzites_d",	"name"	=>"Qua",		"hardness"	=>1.5],
 				"res"	=>["key"	=>"wolframium",		"name"	=>"W"],
 				"variants"=>["large"]
 			],
-			"quartzites_l_wolframium"=>[
-				"base"	=>["key"	=>"quartzites_l",	"name"	=>"Qua",		"hardness"	=>1.5],
+			"quartzites_f_wolframium"=>[
+				"base"	=>["key"	=>"quartzites_f",	"name"	=>"Qua",		"hardness"	=>1.5],
 				"res"	=>["key"	=>"wolframium",		"name"	=>"W"],
 				"variants"=>["large"]
 			],
@@ -1421,18 +1469,18 @@ class pluginfd extends PluginBase{
 				"variants"=>["large"]
 			],
 			
-			"quartzites_i_lazurite"=>[
-				"base"	=>["key"	=>"quartzites_i",	"name"	=>"Qua",		"hardness"	=>1.5],
+			"quartzites_c_lazurite"=>[
+				"base"	=>["key"	=>"quartzites_c",	"name"	=>"Qua",		"hardness"	=>1.5],
 				"res"	=>["key"	=>"lazurite",		"name"	=>"Laz"],
 				"variants"=>["medium"]
 			],
-			"quartzites_j_lazurite"=>[
-				"base"	=>["key"	=>"quartzites_j",	"name"	=>"Qua",		"hardness"	=>1.5],
+			"quartzites_d_lazurite"=>[
+				"base"	=>["key"	=>"quartzites_d",	"name"	=>"Qua",		"hardness"	=>1.5],
 				"res"	=>["key"	=>"lazurite",		"name"	=>"Laz"],
 				"variants"=>["medium"]
 			],
-			"quartzites_k_lazurite"=>[
-				"base"	=>["key"	=>"quartzites_k",	"name"	=>"Qua",		"hardness"	=>1.5],
+			"quartzites_e_lazurite"=>[
+				"base"	=>["key"	=>"quartzites_e",	"name"	=>"Qua",		"hardness"	=>1.5],
 				"res"	=>["key"	=>"lazurite",		"name"	=>"Laz"],
 				"variants"=>["medium"]
 			],
@@ -1546,6 +1594,11 @@ class pluginfd extends PluginBase{
 			],
 			"gneiss_f_jade"=>[
 				"base"	=>["key"	=>"gneiss_f",		"name"	=>"Gne",		"hardness"	=>1.5],
+				"res"	=>["key"	=>"jade",			"name"	=>"Jad"],
+				"variants"=>["medium"]
+			],
+			"gneiss_h_jade"=>[
+				"base"	=>["key"	=>"gneiss_h",		"name"	=>"Gne",		"hardness"	=>1.5],
 				"res"	=>["key"	=>"jade",			"name"	=>"Jad"],
 				"variants"=>["medium"]
 			],
