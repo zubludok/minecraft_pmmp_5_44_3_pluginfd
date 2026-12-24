@@ -222,7 +222,7 @@ class pluginfd extends PluginBase{
 			"cobalt"		=>["name"=>"Cobalt",	"hardness"=>0.2],	// Кобальтин
 			"mercury"		=>["name"=>"Mercury",	"hardness"=>0.2],	// Киноварь
 			
-			"tourbe"		=>["name"=>"Tourbe",	"hardness"=>0.2, "gravity"=>true],		// Торф
+			"tourbe_a"		=>["name"=>"Tourbe_a",	"hardness"=>0.2, "gravity"=>true],		// Торф
 			"petroleum"		=>["name"=>"Petroleum",	"hardness"=>0.2, "gravity"=>true],		// Нефть
 			"oil"			=>["name"=>"Oil",		"hardness"=>0.2, "gravity"=>true],		// Масло
 			"gas"			=>["name"=>"Gas",		"hardness"=>0.2, "gravity"=>true]		// Бензин
