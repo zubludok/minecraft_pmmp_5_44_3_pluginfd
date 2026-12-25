@@ -129,8 +129,8 @@ final class BlockMaterialCatalog{
 		}
 		if(in_array($column,["basalt","tourbe"],true)){
 			return [
-				new Material(Material::TARGET_UP,"pluginfd:".$material."_t",RenderMethod::OPAQUE),
-				new Material(Material::TARGET_DOWN,"pluginfd:".$material."_t",RenderMethod::OPAQUE),
+				new Material(Material::TARGET_UP,"pluginfd:".$material."_t",RenderMethod::OPAQUE,TintMethod::NONE,1.0,true,true),
+				new Material(Material::TARGET_DOWN,"pluginfd:".$material."_t",RenderMethod::OPAQUE,TintMethod::NONE,1.0,true,true),
 				new Material(Material::TARGET_NORTH,"pluginfd:".$material."_s",RenderMethod::OPAQUE),
 				new Material(Material::TARGET_EAST,"pluginfd:".$material."_s",RenderMethod::OPAQUE),
 				new Material(Material::TARGET_SOUTH,"pluginfd:".$material."_s",RenderMethod::OPAQUE),
