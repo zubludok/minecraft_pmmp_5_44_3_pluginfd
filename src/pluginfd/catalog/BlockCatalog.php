@@ -134,38 +134,51 @@ final class BlockCatalog{
      *         identifier
      *         masks (если имеются)
      */
-    public static function getGeologyCatalog(): array{
-        $catalog=[];
 
-        foreach(self::$blocks as $block){
-            if($block["role"]!=="rock" || $block["geology"]===null){
-                continue;
-            }
+	public static function getGeologyCatalog(): array{
+		$catalog=[];
 
-            $geology=$block["geology"];
-            $variant=(string)$block["variant"];
+		foreach(self::$blocks as $block){
+			if($block["role"]!=="rock" || $block["geology"]===null){
+				continue;
+			}
 
-            if(!isset($catalog[$geology][$variant])){
-                $catalog[$geology][$variant]=[
-                    "material"=>$block["material"],
-                    "blocks"=>[]
-                ];
-            }
+			$geology=$block["geology"];
+			$material=$block["material"];
+			$variant=(string)$block["variant"];
 
-            $blockType=$block["voxel"]!==""?$block["voxel"]:$block["family"];
+			// Не допускаем перезаписи разных материалов
+			// с одинаковой разновидностью, например default.
+			$catalogVariant=$variant;
 
-            $catalog[$geology][$variant]["blocks"][$blockType]=$block;
-        }
+			while(
+				isset($catalog[$geology][$catalogVariant]) &&
+				$catalog[$geology][$catalogVariant]["material"]!==$material
+			){
+				$catalogVariant=$material."_".$variant;
+			}
 
-        ksort($catalog);
+			if(!isset($catalog[$geology][$catalogVariant])){
+				$catalog[$geology][$catalogVariant]=[
+					"material"=>$material,
+					"blocks"=>[]
+				];
+			}
 
-        foreach($catalog as &$variants){
-            ksort($variants);
-        }
-        unset($variants);
+			$blockType=$block["voxel"]!==""?$block["voxel"]:$block["family"];
 
-        return $catalog;
-    }
+			$catalog[$geology][$catalogVariant]["blocks"][$blockType]=$block;
+		}
+
+		ksort($catalog);
+
+		foreach($catalog as &$variants){
+			ksort($variants);
+		}
+		unset($variants);
+
+		return $catalog;
+	}
 
     public static function getGeologyVariants(string $geology): array{
         $geology=strtoupper(trim($geology));
