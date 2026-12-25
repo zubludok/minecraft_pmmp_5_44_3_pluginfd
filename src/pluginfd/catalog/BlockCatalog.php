@@ -8,25 +8,53 @@ final class BlockCatalog{
 
     private static array $blocks=[];
 
-    private const GEOLOGY_ALIASES=[
-        "granit"=>"GRANIT",
-        "diorite"=>"DIORITE",
-        "andesite"=>"ANDESITE",
-        "gabbro"=>"GABBRO",
-        "basalt"=>"BASALT",
-        "tuff"=>"TUFF",
-        "calcite"=>"CALCITE",
-        "sand"=>"SAND",
-        "gravel"=>"GRAVEL",
-        "clay"=>"CLAY",
-        "limestone"=>"LIMESTONE",
-        "dirt"=>"DIRT",
-        "sandstone"=>"SANDSTONE",
-        "marble"=>"MARBLE",
-        "shales"=>"SHALES",
-        "gneiss"=>"GNEISS",
-        "quartzites"=>"QUARTZITES"
-    ];
+	private const GEOLOGY_ALIASES=[
+		"granit"=>"GRANIT",
+		"diorite"=>"DIORITE",
+		"andesite"=>"ANDESITE",
+		"gabbro"=>"GABBRO",
+		"basalt"=>"BASALT",
+		"tuff"=>"TUFF",
+		"calcite"=>"CALCITE",
+		"sand"=>"SAND",
+		"gravel"=>"GRAVEL",
+		"clay"=>"CLAY",
+		"limestone"=>"LIMESTONE",
+		"dirt"=>"DIRT",
+		"sandstone"=>"SANDSTONE",
+		"marble"=>"MARBLE",
+		"shales"=>"SHALES",
+		"gneiss"=>"GNEISS",
+		"quartzites"=>"QUARTZITES",
+
+		// Минералы
+		"onyx"=>"MINERALS",
+		"jasper"=>"MINERALS",
+		"obsidian"=>"MINERALS",
+		"malachit"=>"MINERALS",
+		"lazurite"=>"MINERALS",
+		"turquoise"=>"MINERALS",
+		"sulfur"=>"MINERALS",
+		"jade"=>"MINERALS",
+
+		// Чёрные и цветные металлы
+		"cuprum"=>"OREFERROUS",
+		"stannum"=>"OREFERROUS",
+		"plumbum"=>"OREFERROUS",
+		"ferrum"=>"OREFERROUS",
+		"zinc"=>"OREFERROUS",
+		"chrome"=>"OREFERROUS",
+		"manganese"=>"OREFERROUS",
+		"wolframium"=>"OREFERROUS",
+		"aluminum"=>"OREFERROUS",
+		"cobalt"=>"OREFERROUS",
+
+		// Благородные металлы
+		"aurum"=>"OREPRECIOUS",
+		"silver"=>"OREPRECIOUS",
+		"nickel"=>"OREPRECIOUS",
+		"mercury"=>"OREPRECIOUS"
+	];
 
     public static function register(string $identifier,array $data): void{
         $identifier=strtolower(trim($identifier));
