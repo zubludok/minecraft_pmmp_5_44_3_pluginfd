@@ -110,7 +110,9 @@ final class BlockMaterialCatalog{
     public static function create(string $material): array{
         $material=strtolower(trim($material));
 		$column=preg_replace('/[-_][a-z]$/','',$material);
-
+		if(in_array($column,["sand","clay","calcite","andesite","diorite","limestone","granit","quartzites","tuff","gabbro"],true)){
+			return [new Material(Material::TARGET_ALL,"pluginfd:".$material,RenderMethod::OPAQUE,TintMethod::NONE,1.0,true,true)];
+		}
         if($material==="grass"){
 			return [new Material(Material::TARGET_ALL,"pluginfd:".$material,RenderMethod::BLEND,TintMethod::GRASS,1.0,true,false,true)];
         }
