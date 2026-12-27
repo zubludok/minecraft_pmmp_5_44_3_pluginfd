@@ -15,6 +15,7 @@ use pocketmine\block\VanillaBlocks;
 use pocketmine\event\Listener;
 use pocketmine\event\player\PlayerInteractEvent;
 use pocketmine\math\Facing;
+use pluginfd\block\ConfiguredResourceBlock;
 
 final class VoxelPlaceListener implements Listener{
 
@@ -55,7 +56,11 @@ final class VoxelPlaceListener implements Listener{
         }
 
         $block=CustomiesBlockFactory::getInstance()->get($targetIdentifier);
-
+		// Medium: при размещении возвращаем обе кости.
+		if($block instanceof ConfiguredResourceBlock){
+			$block=clone $block;
+			$block->setState(0);
+		}
         // Определяем начальную ориентацию cuber.
         if($block instanceof ConfiguredBlock && $block->getVoxelType()==="cuber"){
             $touch=$event->getTouchVector();

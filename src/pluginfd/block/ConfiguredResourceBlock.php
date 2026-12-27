@@ -40,20 +40,15 @@ final class ConfiguredResourceBlock extends Block implements BlockComponents,Blo
 
     private const ALLOWED_STATES=[0,1,2];
 
-    private int $state=0;
+    private int $state=2;
     private bool $gravity=false;
     private float $resourceSize;
     private string $baseMaterialKey;
+	
+	private const RESOURCE_BONE="res";
+	private const LOWER_BONE="ba";	// верхняя половина
+	private const UPPER_BONE="bb";	// нижняя половина
 
-	// Состояния оставшихся частей блока:
-	// 1 — верхняя половина, кость bb.
-	// 2 — нижняя половина, кость ba.
-	private const BONES=[
-		1=>"bb", // Верхняя кость.
-		2=>"ba"  // Нижняя кость.
-	];
-
-    private const RESOURCE_BONE="res";
     private const MAIN_BONE="main";
 
     public function __construct(
@@ -123,29 +118,23 @@ final class ConfiguredResourceBlock extends Block implements BlockComponents,Blo
         $this->addState(new BlockState(self::STATE,self::ALLOWED_STATES));
     }
 
-    private function initComponents(string $geometry,array $materials): void{
+	private function initComponents(string $geometry,array $materials): void{
 		$boneVisibility=[
-			self::MAIN_BONE=>"q.block_state('".self::STATE."') == 0",
-			self::RESOURCE_BONE=>"q.block_state('".self::STATE."') != 0"
+			self::RESOURCE_BONE=>"1.0",
+			self::LOWER_BONE=>"q.block_state('".self::STATE."') == 0 || q.block_state('".self::STATE."') == 2",
+			self::UPPER_BONE=>"q.block_state('".self::STATE."') == 0 || q.block_state('".self::STATE."') == 1"
 		];
 
-		$boneVisibility["bb"]="q.block_state('".self::STATE."') == 0 || q.block_state('".self::STATE."') == 1";
-		$boneVisibility["ba"]="q.block_state('".self::STATE."') == 0 || q.block_state('".self::STATE."') == 2";
+		$this->addComponent(new LiquidDetectionComponent(
+			true,
+			LiquidDetectionComponent::LIQUID_WATER,
+			LiquidDetectionComponent::NO_REACTION
+		));
 
-        foreach(self::BONES as $state=>$bone){
-            $boneVisibility[$bone]="q.block_state('".self::STATE."') == ".$state;
-        }
-
-        $this->addComponent(new LiquidDetectionComponent(
-            true,
-            LiquidDetectionComponent::LIQUID_WATER,
-            LiquidDetectionComponent::NO_REACTION
-        ));
-
-        $this->addComponent(new GeometryComponent($geometry,$boneVisibility));
-        $this->addComponent(new MaterialInstancesComponent($materials));
-        $this->addComponent(new CollisionBoxComponent(false));
-    }
+		$this->addComponent(new GeometryComponent($geometry,$boneVisibility));
+		$this->addComponent(new MaterialInstancesComponent($materials));
+		$this->addComponent(new CollisionBoxComponent(false));
+	}
 
     public function getCurrentStates(): array{
         return [$this->state];
