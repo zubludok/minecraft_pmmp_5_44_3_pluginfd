@@ -46,7 +46,10 @@ final class ConfiguredResourceCubeBlock extends Block implements BlockComponents
             new BlockTypeInfo(new BlockBreakInfo($hardness))
         );
 
-        $this->addComponent(new GeometryComponent($geometry));
+        $this->addComponent(new GeometryComponent($geometry,[
+			"main"=>"1.0",
+			"res"=>"1.0"
+		]));
         $this->addComponent(new MaterialInstancesComponent($materials));
 
         $collision=new CollisionBoxComponent(true);

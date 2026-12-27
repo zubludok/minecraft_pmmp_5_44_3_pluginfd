@@ -40,7 +40,7 @@ final class ConfiguredResourceBlock extends Block implements BlockComponents,Blo
 
     private const ALLOWED_STATES=[0,1,2];
 
-    private int $state=2;
+    private int $state=0;
     private bool $gravity=false;
     private float $resourceSize;
     private string $baseMaterialKey;
@@ -119,10 +119,14 @@ final class ConfiguredResourceBlock extends Block implements BlockComponents,Blo
     }
 
 	private function initComponents(string $geometry,array $materials): void{
+		$state="q.block_state('".self::STATE."')";
+
 		$boneVisibility=[
 			self::RESOURCE_BONE=>"1.0",
-			self::LOWER_BONE=>"q.block_state('".self::STATE."') == 0 || q.block_state('".self::STATE."') == 2",
-			self::UPPER_BONE=>"q.block_state('".self::STATE."') == 0 || q.block_state('".self::STATE."') == 1"
+			// Нижняя кость видна в состояниях 0 и 2.
+			self::LOWER_BONE=>$state." != 1",
+			// Верхняя кость видна в состояниях 0 и 1.
+			self::UPPER_BONE=>$state." != 2"
 		];
 
 		$this->addComponent(new LiquidDetectionComponent(

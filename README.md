@@ -96,4 +96,4 @@ gabbro_a,gabbro_b,gabbro_c
   
 Каменный уголь (Coal_l),  
 Серый уголь (Coal_g),  
-Сера (sulfurs)
+Сера (mineral_gs)

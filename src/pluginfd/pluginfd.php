@@ -198,29 +198,47 @@ class pluginfd extends PluginBase{
 			"gabbro_b"		=>["name"=>"Gabbro_b",	"hardness"=>0.2],
 			"gabbro_c"		=>["name"=>"Gabbro_c",	"hardness"=>0.2],
 			
-			"onyx"			=>["name"=>"Onyx",		"hardness"=>0.2],	//on yx
-			"jasper"		=>["name"=>"Jasper",	"hardness"=>0.2],	//ja sper
-			"obsidian"		=>["name"=>"Obsidian",	"hardness"=>0.2],	//ob sidian
-			"malachit"		=>["name"=>"Malachit",	"hardness"=>0.2],	//ma lachit
-			"lazurite"		=>["name"=>"Lazurite",	"hardness"=>0.2],	//la zurite
-			"turquoise"		=>["name"=>"Turquoise",	"hardness"=>0.2],	//tu rquoise
-			"sulfur"		=>["name"=>"Sulfur",	"hardness"=>0.2],	//su lfur
-			"jade"			=>["name"=>"Jade",		"hardness"=>0.2],	//ja de
+			"mineral_a"		=>["name"=>"Mineral_a",	"hardness"=>0.2],	//onyx
+			"mineral_b"		=>["name"=>"Mineral_b",	"hardness"=>0.2],	//jasper
+			"mineral_c"		=>["name"=>"Mineral_c",	"hardness"=>0.2],	//obsidian
+			"mineral_d"		=>["name"=>"Mineral_d",	"hardness"=>0.2],	//malachit
+			"mineral_e"		=>["name"=>"Mineral_e",	"hardness"=>0.2],	//ljewel_c
+			"mineral_f"		=>["name"=>"Mineral_f",	"hardness"=>0.2],	//turquoise
+			"mineral_g"		=>["name"=>"Mineral_g",	"hardness"=>0.2],	//sulfur
+			"mineral_h"		=>["name"=>"Mineral_h",	"hardness"=>0.2],	//jade
 			
-			"ferrou_a"		=>["name"=>"Ferrou_a",	"hardness"=>0.2],	// cuprum 		Малахит, Халькопирит, Азурит, Хризоколла, Борнит
+			"ferrou_a"		=>["name"=>"Ferrou_a",	"hardness"=>0.2],	// cuprum 		Малахит malachite, Халькопирит chalcopyrite, Азурит azurite, Хризоколла ch rysocolla, Борнит bornite
 			"ferrou_b"		=>["name"=>"Ferrou_b",	"hardness"=>0.2],	// aurum
 			"ferrou_c"		=>["name"=>"Ferrou_c",	"hardness"=>0.2],	// silver
 			"ferrou_d"		=>["name"=>"Ferrou_d",	"hardness"=>0.2],	// stannum
-			"ferrou_e"		=>["name"=>"Ferrou_e",	"hardness"=>0.2],	// plumbum 		Галена
-			"ferrou_f"		=>["name"=>"Ferrou_f",	"hardness"=>0.2],	// ferum 		Халькопирит, Борнит, Гематит, Лимонит, Магнетит
-			"ferrou_g"		=>["name"=>"Ferrou_g",	"hardness"=>0.2],	// zinc 		Сфалерит
-			"ferrou_h"		=>["name"=>"Ferrou_h",	"hardness"=>0.2],	// nickel 		Пентландит
-			"ferrou_i"		=>["name"=>"Ferrou_i",	"hardness"=>0.2],	// chrome 		Хромит
+			"ferrou_e"		=>["name"=>"Ferrou_e",	"hardness"=>0.2],	// plumbum 		Галена galena
+			"ferrou_f"		=>["name"=>"Ferrou_f",	"hardness"=>0.2],	// ferum 		Халькопирит chalcopyrite, Борнит bornite, Гематит hematite, Лимонит limonite, Магнетит magnetite
+			"ferrou_g"		=>["name"=>"Ferrou_g",	"hardness"=>0.2],	// zinc 		Сфалерит sphalerite
+			"ferrou_h"		=>["name"=>"Ferrou_h",	"hardness"=>0.2],	// nickel 		Пентландит pentlandite
+			"ferrou_i"		=>["name"=>"Ferrou_i",	"hardness"=>0.2],	// chrome 		Хромит chromite
 			"ferrou_j"		=>["name"=>"Ferrou_j",	"hardness"=>0.2],	// manganese
-			"ferrou_k"		=>["name"=>"Ferrou_k",	"hardness"=>0.2],	// wolframium 	Вольфрамит, Шеелит
-			"ferrou_l"		=>["name"=>"Ferrou_l",	"hardness"=>0.2],	// aluminum 	Боксит???
-			"ferrou_m"		=>["name"=>"Ferrou_m",	"hardness"=>0.2],	// cobalt 		Кобальтин
-			"ferrou_n"		=>["name"=>"Ferrou_n",	"hardness"=>0.2],	// mercury 		Киноварь
+			"ferrou_k"		=>["name"=>"Ferrou_k",	"hardness"=>0.2],	// wolframium 	Вольфрамит wolframite, Шеелит scheelite
+			"ferrou_l"		=>["name"=>"Ferrou_l",	"hardness"=>0.2],	// aluminum 	Боксит bauxite
+			"ferrou_m"		=>["name"=>"Ferrou_m",	"hardness"=>0.2],	// cobalt 		Кобальтин cobaltite
+			"ferrou_n"		=>["name"=>"Ferrou_n",	"hardness"=>0.2],	// mercury 		Киноварь cinnabar
+			
+/* 			jewel_a	malachite
+			jewel_b	chalcopyrite
+			jewel_c	azurite
+			jewel_d	chrysocolla
+			jewel_e	bornite
+			jewel_f	galena
+			jewel_g	hematite
+			jewel_h	limonite
+			jewel_i	magnetite
+			jewel_j	sphalerite
+			jewel_k	pentlandite
+			jewel_l	chromite
+			jewel_m	wolframite
+			jewel_n	scheelite
+			jewel_o	bauxite
+			jewel_p	cobaltite
+			jewel_q	cinnabar */
 			
 			"tourbe_a"		=>["name"=>"Tourbe_a",	"hardness"=>0.2, "gravity"=>true],		// Сухой торф
 			"tourbeb"		=>["name"=>"Tourbeb",	"hardness"=>0.2, "gravity"=>true],		// Влажный орф
@@ -1111,23 +1129,23 @@ class pluginfd extends PluginBase{
 			],
 			
 			"gabbro_a_ferrou_m"=>[
-				"base"	=>["key"	=>"gabbro_a",		"name"	=>"Gab",		"hardness"	=>1.5],
-				"res"	=>["key"	=>"ferrou_m",		"name"	=>"Fem"],
+				"base"	=>["key"	=>"gabbro_a",	"name"	=>"Gab",		"hardness"	=>1.5],
+				"res"	=>["key"	=>"ferrou_m",	"name"	=>"Fem"],
 				"variants"=>["large"]
 			],
 			"gabbro_b_ferrou_m"=>[
-				"base"	=>["key"	=>"gabbro_b",		"name"	=>"Gab",		"hardness"	=>1.5],
-				"res"	=>["key"	=>"ferrou_m",		"name"	=>"Fem"],
+				"base"	=>["key"	=>"gabbro_b",	"name"	=>"Gab",		"hardness"	=>1.5],
+				"res"	=>["key"	=>"ferrou_m",	"name"	=>"Fem"],
 				"variants"=>["large"]
 			],
 			"gabbro_c_ferrou_m"=>[
-				"base"	=>["key"	=>"gabbro_c",		"name"	=>"Gab",		"hardness"	=>1.5],
-				"res"	=>["key"	=>"ferrou_m",		"name"	=>"Fem"],
+				"base"	=>["key"	=>"gabbro_c",	"name"	=>"Gab",		"hardness"	=>1.5],
+				"res"	=>["key"	=>"ferrou_m",	"name"	=>"Fem"],
 				"variants"=>["large"]
 			],
 			"basalt_c_ferrou_m"=>[
-				"base"	=>["key"	=>"basalt_c_s",		"name"	=>"Bas",		"hardness"	=>1.5],
-				"res"	=>["key"	=>"ferrou_m",		"name"	=>"Fem"],
+				"base"	=>["key"	=>"basalt_c_s",	"name"	=>"Bas",		"hardness"	=>1.5],
+				"res"	=>["key"	=>"ferrou_m",	"name"	=>"Fem"],
 				"variants"=>["large"]
 			],
 			
@@ -1205,18 +1223,18 @@ class pluginfd extends PluginBase{
 				"variants"=>["medium","large"]
 			],
 			"ferrou_e_ferrou_c"=>[
-				"base"	=>["key"	=>"ferrou_e",	"name"	=>"Fee",		"hardness"	=>1.5],
+				"base"	=>["key"	=>"ferrou_e",		"name"	=>"Fee",		"hardness"	=>1.5],
 				"res"	=>["key"	=>"ferrou_c",		"name"	=>"Fec"],
 				"variants"=>["medium","large"]
 			],
 			"ferrou_e_ferrou_g"=>[
-				"base"	=>["key"	=>"ferrou_e",	"name"	=>"Fee",		"hardness"	=>1.5],
+				"base"	=>["key"	=>"ferrou_e",		"name"	=>"Fee",		"hardness"	=>1.5],
 				"res"	=>["key"	=>"ferrou_g",		"name"	=>"Feg"],
 				"variants"=>["large"]
 			],
 			"ferrou_g_ferrou_e"=>[
 				"base"	=>["key"	=>"ferrou_g",		"name"	=>"Feg",	"hardness"	=>1.5],
-				"res"	=>["key"	=>"ferrou_e",	"name"	=>"Fee"],
+				"res"	=>["key"	=>"ferrou_e",		"name"	=>"Fee"],
 				"variants"=>["large"]
 			],
 			"ferrou_g_ferrou_c"=>[
@@ -1226,396 +1244,401 @@ class pluginfd extends PluginBase{
 			],
 			
 			/* JEWEL */
-			"ferrou_a_malachite"=>[
-				"base"	=>["key"	=>"ferrou_a",			"name"	=>"Fea","hardness"	=>1.5],
-				"res"	=>["key"	=>"malachite",		"name"	=>"Mal"],
+			"ferrou_a_jewel_a"=>[
+				"base"	=>["key"	=>"ferrou_a",		"name"	=>"Fea",	"hardness"	=>1.5],
+				"res"	=>["key"	=>"jewel_a",		"name"	=>"Mal"],
 				"variants"=>["medium"]
 			],
-			"ferrou_a_chalcopyrite"=>[
-				"base"	=>["key"	=>"ferrou_a",			"name"	=>"Fea","hardness"	=>1.5],
-				"res"	=>["key"	=>"chalcopyrite",	"name"	=>"Cha"],
+			"ferrou_a_jewel_b"=>[
+				"base"	=>["key"	=>"ferrou_a",		"name"	=>"Fea",	"hardness"	=>1.5],
+				"res"	=>["key"	=>"jewel_b",	"name"	=>"Cha"],
 				"variants"=>["medium"]
 			],
-			"ferrou_a_azurite"=>[
-				"base"	=>["key"	=>"ferrou_a",			"name"	=>"Fea","hardness"	=>1.5],
-				"res"	=>["key"	=>"azurite",		"name"	=>"Azu"],
+			"ferrou_a_jewel_c"=>[
+				"base"	=>["key"	=>"ferrou_a",		"name"	=>"Fea",	"hardness"	=>1.5],
+				"res"	=>["key"	=>"jewel_c",		"name"	=>"Azu"],
 				"variants"=>["medium"]
 			],
-			"ferrou_a_chrysocolla"=>[
-				"base"	=>["key"	=>"ferrou_a",			"name"	=>"Fea","hardness"	=>1.5],
-				"res"	=>["key"	=>"chrysocolla",	"name"	=>"Chr"],
+			"ferrou_a_jewel_d"=>[
+				"base"	=>["key"	=>"ferrou_a",		"name"	=>"Fea",	"hardness"	=>1.5],
+				"res"	=>["key"	=>"jewel_d",	"name"	=>"Chr"],
 				"variants"=>["medium"]
 			],
-			"ferrou_a_bornite"=>[
-				"base"	=>["key"	=>"ferrou_a",			"name"	=>"Fea","hardness"	=>1.5],
-				"res"	=>["key"	=>"bornite",		"name"	=>"Bor"],
+			"ferrou_a_jewel_e"=>[
+				"base"	=>["key"	=>"ferrou_a",		"name"	=>"Fea",	"hardness"	=>1.5],
+				"res"	=>["key"	=>"jewel_e",		"name"	=>"Bor"],
 				"variants"=>["medium"]
 			],
 			
-			"ferrou_e_galena"=>[
+			"ferrou_e_jewel_f"=>[
 				"base"	=>["key"	=>"ferrou_e",		"name"	=>"Fee",	"hardness"	=>1.5],
-				"res"	=>["key"	=>"galena",			"name"	=>"Gal"],
+				"res"	=>["key"	=>"jewel_f",			"name"	=>"Gal"],
 				"variants"=>["medium"]
 			],
-			"ferrou_f_chalcopyrite"=>[
+			"ferrou_f_jewel_b"=>[
 				"base"	=>["key"	=>"ferrou_f",		"name"	=>"Fef",	"hardness"	=>1.5],
-				"res"	=>["key"	=>"chalcopyrite",	"name"	=>"Cha"],
+				"res"	=>["key"	=>"jewel_b",	"name"	=>"Cha"],
 				"variants"=>["medium"]
 			],
-			"ferrou_f_bornite"=>[
+			"ferrou_f_jewel_e"=>[
 				"base"	=>["key"	=>"ferrou_f",		"name"	=>"Fef",	"hardness"	=>1.5],
-				"res"	=>["key"	=>"bornite",		"name"	=>"Bor"],
+				"res"	=>["key"	=>"jewel_e",		"name"	=>"Bor"],
 				"variants"=>["medium"]
 			],
-			"ferrou_f_hematite"=>[
+			"ferrou_f_jewel_g"=>[
 				"base"	=>["key"	=>"ferrou_f",		"name"	=>"Fef",	"hardness"	=>1.5],
-				"res"	=>["key"	=>"hematite",		"name"	=>"Hem"],
+				"res"	=>["key"	=>"jewel_g",		"name"	=>"Hem"],
 				"variants"=>["medium"]
 			],
-			"ferrou_f_limonite"=>[
+			"ferrou_f_jewel_h"=>[
 				"base"	=>["key"	=>"ferrou_f",		"name"	=>"Fef",	"hardness"	=>1.5],
-				"res"	=>["key"	=>"limonite",		"name"	=>"Lim"],
+				"res"	=>["key"	=>"jewel_h",		"name"	=>"Lim"],
 				"variants"=>["medium"]
 			],
-			"ferrou_f_magnetite"=>[
+			"ferrou_f_jewel_i"=>[
 				"base"	=>["key"	=>"ferrou_f",		"name"	=>"Fef",	"hardness"	=>1.5],
-				"res"	=>["key"	=>"magnetite",		"name"	=>"Mag"],
+				"res"	=>["key"	=>"jewel_i",		"name"	=>"Mag"],
 				"variants"=>["medium"]
 			],
 			
-			"ferrou_g_sphalerite"=>[
+			"ferrou_g_jewel_j"=>[
 				"base"	=>["key"	=>"ferrou_g",		"name"	=>"Feg",	"hardness"	=>1.5],
-				"res"	=>["key"	=>"sphalerite",		"name"	=>"Sph"],
+				"res"	=>["key"	=>"jewel_j",		"name"	=>"Sph"],
 				"variants"=>["medium"]
 			],
 			
-			"ferrou_h_pentlandite"=>[
+			"ferrou_h_jewel_k"=>[
 				"base"	=>["key"	=>"ferrou_h",		"name"	=>"Feh",	"hardness"	=>1.5],
-				"res"	=>["key"	=>"pentlandite",	"name"	=>"Pen"],
+				"res"	=>["key"	=>"jewel_k",	"name"	=>"Pen"],
 				"variants"=>["medium"]
 			],
 			
-			"ferrou_i_chromite"=>[
+			"ferrou_i_jewel_l"=>[
 				"base"	=>["key"	=>"ferrou_i",		"name"	=>"Fei",	"hardness"	=>1.5],
-				"res"	=>["key"	=>"chromite",		"name"	=>"Chr"],
+				"res"	=>["key"	=>"jewel_l",		"name"	=>"Chr"],
 				"variants"=>["medium"]
 			],
 			
-			"ferrou_k_wolframite"=>[
+			"ferrou_k_jewel_m"=>[
 				"base"	=>["key"	=>"ferrou_k",		"name"	=>"Fek",	"hardness"	=>1.5],
-				"res"	=>["key"	=>"wolframite",		"name"	=>"Wol"],
+				"res"	=>["key"	=>"jewel_m",		"name"	=>"Wol"],
 				"variants"=>["medium"]
 			],
-			"ferrou_k_scheelite"=>[
+			"ferrou_k_jewel_n"=>[
 				"base"	=>["key"	=>"ferrou_k",		"name"	=>"Fek",	"hardness"	=>1.5],
-				"res"	=>["key"	=>"scheelite",		"name"	=>"Sch"],
+				"res"	=>["key"	=>"jewel_n",		"name"	=>"Sch"],
+				"variants"=>["medium"]
+			],
+			"ferrou_l_jewel_n"=>[
+				"base"	=>["key"	=>"ferrou_k",		"name"	=>"Fek",	"hardness"	=>1.5],
+				"res"	=>["key"	=>"jewel_o",		"name"	=>"Sch"],
 				"variants"=>["medium"]
 			],
 			
-			"ferrou_m_ferrou_mite"=>[
+			"ferrou_m_jewel_p"=>[
 				"base"	=>["key"	=>"ferrou_m",		"name"	=>"Fem",	"hardness"	=>1.5],
-				"res"	=>["key"	=>"ferrou_mite",	"name"	=>"Cob"],
+				"res"	=>["key"	=>"jewel_p",		"name"	=>"Cob"],
 				"variants"=>["medium"]
 			],
 			
-			"ferrou_n_cinnabar"=>[
+			"ferrou_n_jewel_q"=>[
 				"base"	=>["key"	=>"ferrou_n",		"name"	=>"Fen",	"hardness"	=>1.5],
-				"res"	=>["key"	=>"cinnabar",		"name"	=>"Cob"],
+				"res"	=>["key"	=>"jewel_q",		"name"	=>"Cob"],
 				"variants"=>["medium"]
 			],
 			
-			/* MINERALS добавить large*/
- 			"calcite_a_onyx"=>[
+			/* MINERALS */
+ 			"calcite_a_mineral_a"=>[
 				"base"	=>["key"	=>"calcite_a",		"name"	=>"Cal",	"hardness"	=>1.5,	"gravity"=>true],
-				"res"	=>["key"	=>"onyx",			"name"	=>"Ony"],
+				"res"	=>["key"	=>"mineral_a",		"name"	=>"Mia"],
 				"variants"=>["large"]
 			],
-			"calcite_b_onyx"=>[
+			"calcite_b_mineral_a"=>[
 				"base"	=>["key"	=>"calcite_b",		"name"	=>"Cal",	"hardness"	=>1.5,	"gravity"=>true],
-				"res"	=>["key"	=>"onyx",			"name"	=>"Ony"],
+				"res"	=>["key"	=>"mineral_a",		"name"	=>"Mia"],
 				"variants"=>["large"]
 			],
-			"calcite_c_onyx"=>[
+			"calcite_c_mineral_a"=>[
 				"base"	=>["key"	=>"calcite_c",		"name"	=>"Cal",	"hardness"	=>1.5,	"gravity"=>true],
-				"res"	=>["key"	=>"onyx",			"name"	=>"Ony"],
+				"res"	=>["key"	=>"mineral_a",		"name"	=>"Mia"],
 				"variants"=>["large"]
 			],
-			"limestone_a_onyx"=>[
+			"limestone_a_mineral_a"=>[
 				"base"	=>["key"	=>"limestone_a",	"name"	=>"Lim",	"hardness"	=>1.5],
-				"res"	=>["key"	=>"onyx",			"name"	=>"Ony"],
+				"res"	=>["key"	=>"mineral_a",		"name"	=>"Mia"],
 				"variants"=>["large"]
 			],
-			"limestone_b_onyx"=>[
+			"limestone_b_mineral_a"=>[
 				"base"	=>["key"	=>"limestone_b",	"name"	=>"Lim",	"hardness"	=>1.5],
-				"res"	=>["key"	=>"onyx",			"name"	=>"Ony"],
+				"res"	=>["key"	=>"mineral_a",		"name"	=>"Mia"],
 				"variants"=>["large"]
 			],
-			"limestone_c_onyx"=>[
+			"limestone_c_mineral_a"=>[
 				"base"	=>["key"	=>"limestone_c",	"name"	=>"Lim",	"hardness"	=>1.5],
-				"res"	=>["key"	=>"onyx",			"name"	=>"Ony"],
+				"res"	=>["key"	=>"mineral_a",		"name"	=>"Mia"],
 				"variants"=>["large"]
 			],
-			"limestone_d_onyx"=>[
+			"limestone_d_mineral_a"=>[
 				"base"	=>["key"	=>"limestone_d",	"name"	=>"Lim",	"hardness"	=>1.5],
-				"res"	=>["key"	=>"onyx",			"name"	=>"Ony"],
+				"res"	=>["key"	=>"mineral_a",		"name"	=>"Mia"],
 				"variants"=>["large"]
 			],
 			
 			
-			"sand_w_jasper"=>[
+			"sand_w_mineral_b"=>[
 				"base"	=>["key"	=>"sand_w",			"name"	=>"San",	"hardness"	=>1.5,	"gravity"	=>true],
-				"res"	=>["key"	=>"jasper",			"name"	=>"Jas"],
+				"res"	=>["key"	=>"mineral_b",		"name"	=>"Mib"],
 				"variants"=>["large"]
 			],
-			"sand_b_jasper"=>[
+			"sand_b_mineral_b"=>[
 				"base"	=>["key"	=>"sand_b",			"name"	=>"San",	"hardness"	=>1.5,	"gravity"	=>true],
-				"res"	=>["key"	=>"jasper",			"name"	=>"Jas"],
+				"res"	=>["key"	=>"mineral_b",		"name"	=>"Mib"],
 				"variants"=>["large"]
 			],
-			"sand_o_jasper"=>[
+			"sand_o_mineral_b"=>[
 				"base"	=>["key"	=>"sand_o",			"name"	=>"San",	"hardness"	=>1.5,	"gravity"	=>true],
-				"res"	=>["key"	=>"jasper",			"name"	=>"Jas"],
+				"res"	=>["key"	=>"mineral_b",		"name"	=>"Mib"],
 				"variants"=>["large"]
 			],
-			"tuff_a_jasper"=>[
+			"tuff_a_mineral_b"=>[
 				"base"	=>["key"	=>"tuff_a",			"name"	=>"Tuf",	"hardness"	=>1.5],
-				"res"	=>["key"	=>"jasper",			"name"	=>"Jas"],
+				"res"	=>["key"	=>"mineral_b",		"name"	=>"Mib"],
 				"variants"=>["large"]
 			],
-			"tuff_c_jasper"=>[
+			"tuff_c_mineral_b"=>[
 				"base"	=>["key"	=>"tuff_c",			"name"	=>"Tuf",	"hardness"	=>1.5],
-				"res"	=>["key"	=>"jasper",			"name"	=>"Jas"],
+				"res"	=>["key"	=>"mineral_b",		"name"	=>"Mib"],
 				"variants"=>["large"]
 			],
-			"tuff_e_jasper"=>[
+			"tuff_e_mineral_b"=>[
 				"base"	=>["key"	=>"tuff_e",			"name"	=>"Tuf",	"hardness"	=>1.5],
-				"res"	=>["key"	=>"jasper",			"name"	=>"Jas"],
+				"res"	=>["key"	=>"mineral_b",		"name"	=>"Mib"],
 				"variants"=>["large"]
 			],
-			"basalt_c_jasper"=>[
+			"basalt_c_mineral_b"=>[
 				"base"	=>["key"	=>"basalt_c_s",		"name"	=>"Bas",	"hardness"	=>1.5],
-				"res"	=>["key"	=>"jasper",			"name"	=>"Jas"],
+				"res"	=>["key"	=>"mineral_b",		"name"	=>"Mib"],
 				"variants"=>["medium"]
 			],
-			"basalt_d_jasper"=>[
+			"basalt_d_mineral_b"=>[
 				"base"	=>["key"	=>"basalt_d_s",		"name"	=>"Bas",	"hardness"	=>1.5],
-				"res"	=>["key"	=>"jasper",			"name"	=>"Jas"],
+				"res"	=>["key"	=>"mineral_b",		"name"	=>"Mib"],
 				"variants"=>["medium"]
 			],
 			
- 			"andesite_a_obsidian"=>[
+ 			"andesite_a_mineral_c"=>[
 				"base"	=>["key"	=>"andesite_a",		"name"	=>"And",	"hardness"	=>1.5],
-				"res"	=>["key"	=>"obsidian",		"name"	=>"Obs"],
+				"res"	=>["key"	=>"mineral_c",		"name"	=>"Mic"],
 				"variants"=>["medium"]
 			],
-			"andesite_b_obsidian"=>[
+			"andesite_b_mineral_c"=>[
 				"base"	=>["key"	=>"andesite_b",		"name"	=>"And",	"hardness"	=>1.5],
-				"res"	=>["key"	=>"obsidian",		"name"	=>"Obs"],
+				"res"	=>["key"	=>"mineral_c",		"name"	=>"Mic"],
 				"variants"=>["medium"]
 			],
-			"andesite_c_obsidian"=>[
+			"andesite_c_mineral_c"=>[
 				"base"	=>["key"	=>"andesite_c",		"name"	=>"And",	"hardness"	=>1.5],
-				"res"	=>["key"	=>"obsidian",		"name"	=>"Obs"],
+				"res"	=>["key"	=>"mineral_c",		"name"	=>"Mic"],
 				"variants"=>["medium"]
 			],
-			"andesite_d_obsidian"=>[
+			"andesite_d_mineral_c"=>[
 				"base"	=>["key"	=>"andesite_d",		"name"	=>"And",	"hardness"	=>1.5],
-				"res"	=>["key"	=>"obsidian",		"name"	=>"Obs"],
+				"res"	=>["key"	=>"mineral_c",		"name"	=>"Mic"],
 				"variants"=>["medium"]
 			],
-			"tuff_b_obsidian"=>[
+			"tuff_b_mineral_c"=>[
 				"base"	=>["key"	=>"tuff_b",			"name"	=>"Tuf",	"hardness"	=>1.5],
-				"res"	=>["key"	=>"obsidian",		"name"	=>"Obs"],
+				"res"	=>["key"	=>"mineral_c",		"name"	=>"Mic"],
 				"variants"=>["large"]
 			],
-			"tuff_d_obsidian"=>[
+			"tuff_d_mineral_c"=>[
 				"base"	=>["key"	=>"tuff_d",			"name"	=>"Tuf",	"hardness"	=>1.5],
-				"res"	=>["key"	=>"obsidian",		"name"	=>"Obs"],
+				"res"	=>["key"	=>"mineral_c",		"name"	=>"Mic"],
 				"variants"=>["large"]
 			],
 			
-			"sand_w_malachit"=>[
+			"sand_w_mineral_d"=>[
 				"base"	=>["key"	=>"sand_w",			"name"	=>"San",	"hardness"	=>1.5,	"gravity"	=>true],
-				"res"	=>["key"	=>"malachit",		"name"	=>"Mal"],
+				"res"	=>["key"	=>"mineral_d",		"name"	=>"Mid"],
 				"variants"=>["large"]
 			],
-			"sand_b_malachit"=>[
+			"sand_b_mineral_d"=>[
 				"base"	=>["key"	=>"sand_b",			"name"	=>"San",	"hardness"	=>1.5,	"gravity"	=>true],
-				"res"	=>["key"	=>"malachit",		"name"	=>"Mal"],
+				"res"	=>["key"	=>"mineral_d",		"name"	=>"Mid"],
 				"variants"=>["large"]
 			],
-			"sand_o_malachit"=>[
+			"sand_o_mineral_d"=>[
 				"base"	=>["key"	=>"sand_o",			"name"	=>"San",	"hardness"	=>1.5,	"gravity"	=>true],
-				"res"	=>["key"	=>"malachit",		"name"	=>"Mal"],
+				"res"	=>["key"	=>"mineral_d",		"name"	=>"Mid"],
 				"variants"=>["large"]
 			],
-			"limestone_b_malachit"=>[
+			"limestone_b_mineral_d"=>[
 				"base"	=>["key"	=>"limestone_b",	"name"	=>"Lim",	"hardness"	=>1.5],
-				"res"	=>["key"	=>"malachit",		"name"	=>"Mal"],
+				"res"	=>["key"	=>"mineral_d",		"name"	=>"Mid"],
 				"variants"=>["medium"]
 			],
-			"limestone_c_malachit"=>[
+			"limestone_c_mineral_d"=>[
 				"base"	=>["key"	=>"limestone_c",	"name"	=>"Lim",	"hardness"	=>1.5],
-				"res"	=>["key"	=>"malachit",		"name"	=>"Mal"],
+				"res"	=>["key"	=>"mineral_d",		"name"	=>"Mid"],
 				"variants"=>["medium"]
 			],
-			"limestone_d_malachit"=>[
+			"limestone_d_mineral_d"=>[
 				"base"	=>["key"	=>"limestone_d",	"name"	=>"Lim",	"hardness"	=>1.5],
-				"res"	=>["key"	=>"malachit",		"name"	=>"Mal"],
+				"res"	=>["key"	=>"mineral_d",		"name"	=>"Mid"],
 				"variants"=>["medium"]
 			],
-			"clay_i_malachit"=>[
+			"clay_i_mineral_d"=>[
 				"base"	=>["key"	=>"clay_i",			"name"	=>"Cla",	"hardness"	=>1.5],
-				"res"	=>["key"	=>"malachit",		"name"	=>"Mal"],
+				"res"	=>["key"	=>"mineral_d",		"name"	=>"Mid"],
 				"variants"=>["large"]
 			],
 			
-			"quartzites_c_lazurite"=>[
+			"quartzites_c_mineral_e"=>[
 				"base"	=>["key"	=>"quartzites_c",	"name"	=>"Qua",	"hardness"	=>1.5],
-				"res"	=>["key"	=>"lazurite",		"name"	=>"Laz"],
+				"res"	=>["key"	=>"mineral_e",		"name"	=>"Mie"],
 				"variants"=>["medium"]
 			],
-			"quartzites_d_lazurite"=>[
+			"quartzites_d_mineral_e"=>[
 				"base"	=>["key"	=>"quartzites_d",	"name"	=>"Qua",	"hardness"	=>1.5],
-				"res"	=>["key"	=>"lazurite",		"name"	=>"Laz"],
+				"res"	=>["key"	=>"mineral_e",		"name"	=>"Mie"],
 				"variants"=>["medium"]
 			],
-			"quartzites_e_lazurite"=>[
+			"quartzites_e_mineral_e"=>[
 				"base"	=>["key"	=>"quartzites_e",	"name"	=>"Qua",	"hardness"	=>1.5],
-				"res"	=>["key"	=>"lazurite",		"name"	=>"Laz"],
+				"res"	=>["key"	=>"mineral_e",		"name"	=>"Mie"],
 				"variants"=>["medium"]
 			],
-			"limestone_b_lazurite"=>[
+			"limestone_b_mineral_e"=>[
 				"base"	=>["key"	=>"limestone_b",	"name"	=>"Lim",	"hardness"	=>1.5],
-				"res"	=>["key"	=>"lazurite",		"name"	=>"Laz"],
+				"res"	=>["key"	=>"mineral_e",		"name"	=>"Mie"],
 				"variants"=>["medium"]
 			],
-			"limestone_c_lazurite"=>[
+			"limestone_c_mineral_e"=>[
 				"base"	=>["key"	=>"limestone_c",	"name"	=>"Lim",	"hardness"	=>1.5],
-				"res"	=>["key"	=>"lazurite",		"name"	=>"Laz"],
+				"res"	=>["key"	=>"mineral_e",		"name"	=>"Mie"],
 				"variants"=>["medium"]
 			],
-			"limestone_d_lazurite"=>[
+			"limestone_d_mineral_e"=>[
 				"base"	=>["key"	=>"limestone_d",	"name"	=>"Lim",	"hardness"	=>1.5],
-				"res"	=>["key"	=>"lazurite",		"name"	=>"Laz"],
+				"res"	=>["key"	=>"mineral_e",		"name"	=>"Mie"],
 				"variants"=>["medium"]
 			],
 			
-			"sand_o_turquoise"=>[
+			"sand_o_mineral_f"=>[
 				"base"	=>["key"	=>"sand_o",			"name"	=>"San",	"hardness"	=>1.5,	"gravity"	=>true],
-				"res"	=>["key"	=>"turquoise",		"name"	=>"Tur"],
+				"res"	=>["key"	=>"mineral_f",		"name"	=>"Mif"],
 				"variants"=>["large"]
 			],
-			"sand_b_turquoise"=>[
+			"sand_b_mineral_f"=>[
 				"base"	=>["key"	=>"sand_b",			"name"	=>"San",	"hardness"	=>1.5,	"gravity"	=>true],
-				"res"	=>["key"	=>"turquoise",		"name"	=>"Tur"],
+				"res"	=>["key"	=>"mineral_f",		"name"	=>"Mif"],
 				"variants"=>["large"]
 			],
-			"clay_a_turquoise"=>[
+			"clay_a_mineral_f"=>[
 				"base"	=>["key"	=>"clay_a",			"name"	=>"Cla",	"hardness"	=>1.5],
-				"res"	=>["key"	=>"turquoise",		"name"	=>"Tur"],
+				"res"	=>["key"	=>"mineral_f",		"name"	=>"Mif"],
 				"variants"=>["large"]
 			],
-			"clay_i_turquoise"=>[
+			"clay_i_mineral_f"=>[
 				"base"	=>["key"	=>"clay_i",			"name"	=>"Cla",	"hardness"	=>1.5],
-				"res"	=>["key"	=>"turquoise",		"name"	=>"Tur"],
+				"res"	=>["key"	=>"mineral_f",		"name"	=>"Mif"],
 				"variants"=>["large"]
 			],
 			
-			"basalt_c_sulfur"=>[
+			"basalt_c_mineral_g"=>[
 				"base"	=>["key"	=>"basalt_c_s",		"name"	=>"Bas",	"hardness"	=>1.5],
-				"res"	=>["key"	=>"sulfur",			"name"	=>"Sul"],
+				"res"	=>["key"	=>"mineral_g",		"name"	=>"Mig"],
 				"variants"=>["large"]
 			],
-			"basalt_d_sulfur"=>[
+			"basalt_d_mineral_g"=>[
 				"base"	=>["key"	=>"basalt_d_s",		"name"	=>"Bas",	"hardness"	=>1.5],
-				"res"	=>["key"	=>"sulfur",			"name"	=>"Sul"],
+				"res"	=>["key"	=>"mineral_g",		"name"	=>"Mig"],
 				"variants"=>["large"]
 			],
-			"tuff_a_sulfur"=>[
+			"tuff_a_mineral_g"=>[
 				"base"	=>["key"	=>"tuff_a",			"name"	=>"Tuf",	"hardness"	=>1.5],
-				"res"	=>["key"	=>"sulfur",			"name"	=>"Sul"],
+				"res"	=>["key"	=>"mineral_g",		"name"	=>"Mig"],
 				"variants"=>["large"]
 			],
-			"tuff_b_sulfur"=>[
+			"tuff_b_mineral_g"=>[
 				"base"	=>["key"	=>"tuff_b",			"name"	=>"Tuf",	"hardness"	=>1.5],
-				"res"	=>["key"	=>"sulfur",			"name"	=>"Sul"],
+				"res"	=>["key"	=>"mineral_g",		"name"	=>"Mig"],
 				"variants"=>["large"]
 			],
-			"tuff_c_sulfur"=>[
+			"tuff_c_mineral_g"=>[
 				"base"	=>["key"	=>"tuff_c",			"name"	=>"Tuf",	"hardness"	=>1.5],
-				"res"	=>["key"	=>"sulfur",			"name"	=>"Sul"],
+				"res"	=>["key"	=>"mineral_g",		"name"	=>"Mig"],
 				"variants"=>["large"]
 			],
-			"tuff_d_sulfur"=>[
+			"tuff_d_mineral_g"=>[
 				"base"	=>["key"	=>"tuff_d",			"name"	=>"Tuf",	"hardness"	=>1.5],
-				"res"	=>["key"	=>"sulfur",			"name"	=>"Sul"],
+				"res"	=>["key"	=>"mineral_g",		"name"	=>"Mig"],
 				"variants"=>["large"]
 			],
-			"tuff_e_sulfur"=>[
+			"tuff_e_mineral_g"=>[
 				"base"	=>["key"	=>"tuff_e",			"name"	=>"Tuf",	"hardness"	=>1.5],
-				"res"	=>["key"	=>"sulfur",			"name"	=>"Sul"],
+				"res"	=>["key"	=>"mineral_g",		"name"	=>"Mig"],
 				"variants"=>["large"]
 			],
-			"clay_b_sulfur"=>[
+			"clay_b_mineral_g"=>[
 				"base"	=>["key"	=>"clay_b",			"name"	=>"Cla",	"hardness"	=>1.5],
-				"res"	=>["key"	=>"sulfur",			"name"	=>"Sul"],
+				"res"	=>["key"	=>"mineral_g",		"name"	=>"Mig"],
 				"variants"=>["large"]
 			],
-			"clay_c_sulfur"=>[
+			"clay_c_mineral_g"=>[
 				"base"	=>["key"	=>"clay_c",			"name"	=>"Cla",	"hardness"	=>1.5],
-				"res"	=>["key"	=>"sulfur",			"name"	=>"Sul"],
+				"res"	=>["key"	=>"mineral_g",		"name"	=>"Mig"],
 				"variants"=>["large"]
 			],
-			"clay_d_sulfur"=>[
+			"clay_d_mineral_g"=>[
 				"base"	=>["key"	=>"clay_d",			"name"	=>"Cla",	"hardness"	=>1.5],
-				"res"	=>["key"	=>"sulfur",			"name"	=>"Sul"],
+				"res"	=>["key"	=>"mineral_g",		"name"	=>"Mig"],
 				"variants"=>["large"]
 			],
-			"clay_e_sulfur"=>[
+			"clay_e_mineral_g"=>[
 				"base"	=>["key"	=>"clay_e",			"name"	=>"Cla",	"hardness"	=>1.5],
-				"res"	=>["key"	=>"sulfur",			"name"	=>"Sul"],
+				"res"	=>["key"	=>"mineral_g",		"name"	=>"Mig"],
 				"variants"=>["large"]
 			],
-			"clay_f_sulfur"=>[
+			"clay_f_mineral_g"=>[
 				"base"	=>["key"	=>"clay_f",			"name"	=>"Cla",	"hardness"	=>1.5],
-				"res"	=>["key"	=>"sulfur",			"name"	=>"Sul"],
+				"res"	=>["key"	=>"mineral_g",		"name"	=>"Mig"],
 				"variants"=>["large"]
 			],
 			
-			"gneiss_b_jade"=>[
+			"gneiss_b_mineral_h"=>[
 				"base"	=>["key"	=>"gneiss_b",		"name"	=>"Gne",	"hardness"	=>1.5],
-				"res"	=>["key"	=>"jade",			"name"	=>"Jad"],
+				"res"	=>["key"	=>"mineral_h",		"name"	=>"Mih"],
 				"variants"=>["medium"]
 			],
-			"gneiss_e_jade"=>[
+			"gneiss_e_mineral_h"=>[
 				"base"	=>["key"	=>"gneiss_e",		"name"	=>"Gne",	"hardness"	=>1.5],
-				"res"	=>["key"	=>"jade",			"name"	=>"Jad"],
+				"res"	=>["key"	=>"mineral_h",		"name"	=>"Mih"],
 				"variants"=>["medium"]
 			],
-			"gneiss_f_jade"=>[
+			"gneiss_f_mineral_h"=>[
 				"base"	=>["key"	=>"gneiss_f",		"name"	=>"Gne",	"hardness"	=>1.5],
-				"res"	=>["key"	=>"jade",			"name"	=>"Jad"],
+				"res"	=>["key"	=>"mineral_h",		"name"	=>"Mih"],
 				"variants"=>["medium"]
 			],
-			"gneiss_h_jade"=>[
+			"gneiss_h_mineral_h"=>[
 				"base"	=>["key"	=>"gneiss_h",		"name"	=>"Gne",	"hardness"	=>1.5],
-				"res"	=>["key"	=>"jade",			"name"	=>"Jad"],
+				"res"	=>["key"	=>"mineral_h",		"name"	=>"Mih"],
 				"variants"=>["medium"]
 			],
-			"gabbro_a_jade"=>[
+			"gabbro_a_mineral_h"=>[
 				"base"	=>["key"	=>"gabbro_a",		"name"	=>"Gab",	"hardness"	=>1.5],
-				"res"	=>["key"	=>"jade",			"name"	=>"Jad"],
+				"res"	=>["key"	=>"mineral_h",		"name"	=>"Mih"],
 				"variants"=>["medium"]
 			],
-			"gabbro_b_jade"=>[
+			"gabbro_b_mineral_h"=>[
 				"base"	=>["key"	=>"gabbro_b",		"name"	=>"Gab",	"hardness"	=>1.5],
-				"res"	=>["key"	=>"jade",			"name"	=>"Jad"],
+				"res"	=>["key"	=>"mineral_h",		"name"	=>"Mih"],
 				"variants"=>["medium"]
 			],
-			"gabbro_c_jade"=>[
+			"gabbro_c_mineral_h"=>[
 				"base"	=>["key"	=>"gabbro_c",		"name"	=>"Gab",	"hardness"	=>1.5],
-				"res"	=>["key"	=>"jade",			"name"	=>"Jad"],
+				"res"	=>["key"	=>"mineral_h",		"name"	=>"Mih"],
 				"variants"=>["medium"]
 			]
 			

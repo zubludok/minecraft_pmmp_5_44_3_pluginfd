@@ -28,14 +28,14 @@ final class BlockCatalog{
 		"quartzites"=>"QUARTZITES",
 
 		// Минералы
-		"onyx"=>"MINERALS",
-		"jasper"=>"MINERALS",
-		"obsidian"=>"MINERALS",
-		"malachit"=>"MINERALS",
-		"lazurite"=>"MINERALS",
-		"turquoise"=>"MINERALS",
-		"sulfur"=>"MINERALS",
-		"jade"=>"MINERALS",
+		"mineral_a"=>"MINERALS",
+		"mineral_b"=>"MINERALS",
+		"mineral_c"=>"MINERALS",
+		"mineral_d"=>"MINERALS",
+		"mineral_e"=>"MINERALS",
+		"mineral_f"=>"MINERALS",
+		"mineral_g"=>"MINERALS",
+		"mineral_h"=>"MINERALS",
 
 		// Чёрные и цветные металлы
 		"ferrou_a"=>"OREFERROUS",
