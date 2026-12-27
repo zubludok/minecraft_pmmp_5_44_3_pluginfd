@@ -6,6 +6,7 @@ namespace pluginfd\material;
 
 use customiesdevs\customies\block\properties\Material;
 use customiesdevs\customies\block\properties\RenderMethod;
+use customiesdevs\customies\block\properties\TintMethod;
 
 final class ResourceMaterialCatalog{
 
@@ -22,7 +23,7 @@ final class ResourceMaterialCatalog{
         };
 
         return [
-            new Material(Material::TARGET_ALL,"pluginfd:".$baseMaterial,RenderMethod::OPAQUE),
+            new Material(Material::TARGET_ALL,"pluginfd:".$baseMaterial,RenderMethod::OPAQUE,TintMethod::NONE,1.0,true,true),
             new Material("res","pluginfd:".$resourceMaterial,$resourceRender)
         ];
     }

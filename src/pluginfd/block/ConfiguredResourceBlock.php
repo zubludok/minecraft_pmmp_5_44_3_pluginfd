@@ -45,12 +45,13 @@ final class ConfiguredResourceBlock extends Block implements BlockComponents,Blo
     private float $resourceSize;
     private string $baseMaterialKey;
 
-    // 1 — осталась верхняя половина (bb).
-    // 2 — осталась нижняя половина (ba).
-    private const BONES=[
-        1=>"bb",
-        2=>"ba"
-    ];
+	// Состояния оставшихся частей блока:
+	// 1 — верхняя половина, кость bb.
+	// 2 — нижняя половина, кость ba.
+	private const BONES=[
+		1=>"bb", // Верхняя кость.
+		2=>"ba"  // Нижняя кость.
+	];
 
     private const RESOURCE_BONE="res";
     private const MAIN_BONE="main";
@@ -123,10 +124,13 @@ final class ConfiguredResourceBlock extends Block implements BlockComponents,Blo
     }
 
     private function initComponents(string $geometry,array $materials): void{
-        $boneVisibility=[
-            self::MAIN_BONE=>"q.block_state('".self::STATE."') == 0",
-            self::RESOURCE_BONE=>"q.block_state('".self::STATE."') != 0"
-        ];
+		$boneVisibility=[
+			self::MAIN_BONE=>"q.block_state('".self::STATE."') == 0",
+			self::RESOURCE_BONE=>"q.block_state('".self::STATE."') != 0"
+		];
+
+		$boneVisibility["bb"]="q.block_state('".self::STATE."') == 0 || q.block_state('".self::STATE."') == 1";
+		$boneVisibility["ba"]="q.block_state('".self::STATE."') == 0 || q.block_state('".self::STATE."') == 2";
 
         foreach(self::BONES as $state=>$bone){
             $boneVisibility[$bone]="q.block_state('".self::STATE."') == ".$state;

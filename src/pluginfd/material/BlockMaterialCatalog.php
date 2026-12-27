@@ -114,7 +114,7 @@ final class BlockMaterialCatalog{
 			return [new Material(Material::TARGET_ALL,"pluginfd:".$material,RenderMethod::OPAQUE,TintMethod::NONE,1.0,true,true)];
 		}
         if($material==="grass"){
-			return [new Material(Material::TARGET_ALL,"pluginfd:".$material,RenderMethod::BLEND,TintMethod::GRASS,1.0,true,false,true)];
+			return [new Material(Material::TARGET_ALL,"pluginfd:".$material,RenderMethod::BLEND,TintMethod::GRASS,1.0,true,true,true)];
         }
         if(in_array($material,["oil","gas"],true)){
 			return [new Material(Material::TARGET_ALL,"pluginfd:".$material,RenderMethod::BLEND)];
