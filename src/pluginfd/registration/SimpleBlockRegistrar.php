@@ -17,9 +17,9 @@ final class SimpleBlockRegistrar{
 
 	public static function register(array $variants): int{
 		$resourceKeys=[
-			"cuprum","aurum","silver","stannum","plumbum",
-			"ferrum","zinc","nickel","chrome","manganese",
-			"wolframium","aluminum","cobalt","mercury"
+			"ferrou_a","ferrou_b","ferrou_c","ferrou_d","ferrou_e",
+			"ferrou_f","ferrou_g","ferrou_h","ferrou_i","ferrou_j",
+			"ferrou_k","ferrou_l","ferrou_m","ferrou_n"
 		];
 		$registered=0;
 		foreach($variants as $materialKey=>$data){

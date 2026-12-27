@@ -25,7 +25,7 @@ final class ConfiguredResourceBlockInteraction{
 
         $event->cancel();
 
-        // Если ресурс уже раскрыт, следующий удар ломает блок.
+        // Второй удар полностью удаляет уже повреждённый блок.
         if($block->isDamaged()){
             $event->getPlayer()->getWorld()->setBlock(
                 $block->getPosition(),
@@ -34,17 +34,15 @@ final class ConfiguredResourceBlockInteraction{
             return;
         }
 
-        // Выбираем форму по стороне, с которой ударили.
+        // Удар снизу оставляет верхнюю половину.
+        // Удар сверху оставляет нижнюю половину.
         $state=match($event->getFace()){
             Facing::DOWN=>1,
             Facing::UP=>2,
-            Facing::SOUTH=>3,
-            Facing::NORTH=>4,
-            Facing::WEST=>5,
-            Facing::EAST=>6,
             default=>null
         };
 
+        // Боковые удары не изменяют состояние.
         if($state===null){
             return;
         }

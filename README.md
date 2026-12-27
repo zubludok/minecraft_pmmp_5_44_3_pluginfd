@@ -79,9 +79,9 @@ tuff_a,tuff_b,tuff_c,tuff_d,tuff_e
 gabbro_a,gabbro_b,gabbro_c  
   
 Перечень ресурсов:  
-Медь (Cuprum),  
-Золото (Aurum),  
-Серебро (Silver),  
+Медь (Ferrou_a),  
+Золото (Ferrou_b),  
+Серебро (Ferrou_c),  
 Олово (Stannum),  
 Свинец (Plumbum),  
 Железо (Ferrum),  

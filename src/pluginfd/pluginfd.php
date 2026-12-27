@@ -198,31 +198,32 @@ class pluginfd extends PluginBase{
 			"gabbro_b"		=>["name"=>"Gabbro_b",	"hardness"=>0.2],
 			"gabbro_c"		=>["name"=>"Gabbro_c",	"hardness"=>0.2],
 			
-			"onyx"			=>["name"=>"Onyx",		"hardness"=>0.2],
-			"jasper"		=>["name"=>"Jasper",	"hardness"=>0.2],
-			"obsidian"		=>["name"=>"Obsidian",	"hardness"=>0.2],
-			"malachit"		=>["name"=>"Malachit",	"hardness"=>0.2],
-			"lazurite"		=>["name"=>"Lazurite",	"hardness"=>0.2],
-			"turquoise"		=>["name"=>"Turquoise",	"hardness"=>0.2],
-			"sulfur"		=>["name"=>"Sulfur",	"hardness"=>0.2],
-			"jade"			=>["name"=>"Jade",		"hardness"=>0.2],
+			"onyx"			=>["name"=>"Onyx",		"hardness"=>0.2],	//on yx
+			"jasper"		=>["name"=>"Jasper",	"hardness"=>0.2],	//ja sper
+			"obsidian"		=>["name"=>"Obsidian",	"hardness"=>0.2],	//ob sidian
+			"malachit"		=>["name"=>"Malachit",	"hardness"=>0.2],	//ma lachit
+			"lazurite"		=>["name"=>"Lazurite",	"hardness"=>0.2],	//la zurite
+			"turquoise"		=>["name"=>"Turquoise",	"hardness"=>0.2],	//tu rquoise
+			"sulfur"		=>["name"=>"Sulfur",	"hardness"=>0.2],	//su lfur
+			"jade"			=>["name"=>"Jade",		"hardness"=>0.2],	//ja de
 			
-			"cuprum"		=>["name"=>"Cuprum",	"hardness"=>0.2],	// Малахит, Халькопирит, Азурит, Хризоколла, Борнит
-			"aurum"			=>["name"=>"Aurum",		"hardness"=>0.2],
-			"silver"		=>["name"=>"Silver",	"hardness"=>0.2],
-			"stannum"		=>["name"=>"Stannum",	"hardness"=>0.2],
-			"plumbum"		=>["name"=>"Plumbum",	"hardness"=>0.2],	// Галена
-			"ferrum"		=>["name"=>"Ferrum",	"hardness"=>0.2],	// Халькопирит, Борнит, Гематит, Лимонит, Магнетит
-			"zinc"			=>["name"=>"Zinc",		"hardness"=>0.2],	// Сфалерит
-			"nickel"		=>["name"=>"Nickel",	"hardness"=>0.2],	// Пентландит
-			"chrome"		=>["name"=>"Chrome",	"hardness"=>0.2],	// Хромит
-			"manganese"		=>["name"=>"Manganese",	"hardness"=>0.2],
-			"wolframium"	=>["name"=>"Wolframium","hardness"=>0.2],	// Вольфрамит, Шеелит
-			"aluminum"		=>["name"=>"Aluminum",	"hardness"=>0.2],	// Боксит???
-			"cobalt"		=>["name"=>"Cobalt",	"hardness"=>0.2],	// Кобальтин
-			"mercury"		=>["name"=>"Mercury",	"hardness"=>0.2],	// Киноварь
+			"ferrou_a"		=>["name"=>"Ferrou_a",	"hardness"=>0.2],	// cuprum Малахит, Халькопирит, Азурит, Хризоколла, Борнит
+			"ferrou_b"		=>["name"=>"Ferrou_b",	"hardness"=>0.2],	// aurum
+			"ferrou_c"		=>["name"=>"Ferrou_c",	"hardness"=>0.2],	// silver
+			"ferrou_d"		=>["name"=>"Ferrou_d",	"hardness"=>0.2],	// stannum
+			"ferrou_e"		=>["name"=>"Ferrou_e",	"hardness"=>0.2],	// plumbum Галена
+			"ferrou_f"		=>["name"=>"Ferrou_f",	"hardness"=>0.2],	// ferum Халькопирит, Борнит, Гематит, Лимонит, Магнетит
+			"ferrou_g"		=>["name"=>"Ferrou_g",	"hardness"=>0.2],	// zinc Сфалерит
+			"ferrou_h"		=>["name"=>"Ferrou_h",	"hardness"=>0.2],	// nickel Пентландит
+			"ferrou_i"		=>["name"=>"Ferrou_i",	"hardness"=>0.2],	// chrome Хромит
+			"ferrou_j"		=>["name"=>"Ferrou_j",	"hardness"=>0.2],	// manganese
+			"ferrou_k"		=>["name"=>"Ferrou_k",	"hardness"=>0.2],	// wolframium Вольфрамит, Шеелит
+			"ferrou_l"		=>["name"=>"Ferrou_l",	"hardness"=>0.2],	// aluminum Боксит???
+			"ferrou_m"		=>["name"=>"Ferrou_m",	"hardness"=>0.2],	// cobalt Кобальтин
+			"ferrou_n"		=>["name"=>"Ferrou_n",	"hardness"=>0.2],	// mercury Киноварь
 			
-			"tourbe_a"		=>["name"=>"Tourbe_a",	"hardness"=>0.2, "gravity"=>true],		// Торф
+			"tourbe_a"		=>["name"=>"Tourbe_a",	"hardness"=>0.2, "gravity"=>true],		// Сухой торф
+			"tourbeb"		=>["name"=>"Tourbeb",	"hardness"=>0.2, "gravity"=>true],		// Влажный орф
 			"petroleum"		=>["name"=>"Petroleum",	"hardness"=>0.2, "gravity"=>true],		// Нефть
 			"oil"			=>["name"=>"Oil",		"hardness"=>0.2, "gravity"=>true],		// Масло
 			"gas"			=>["name"=>"Gas",		"hardness"=>0.2, "gravity"=>true]		// Бензин
@@ -271,1054 +272,1054 @@ class pluginfd extends PluginBase{
 		
 		$resourceMaterials = [
 			/*CUPRUM*/
-			"granit_d_cuprum"=>[
+			"granit_d_ferrou_a"=>[
 				"base"	=>["key"	=>"granit_d",		"name"	=>"Gra",		"hardness"	=>1.5],
-				"res"	=>["key"	=>"cuprum",			"name"	=>"Cu"],
+				"res"	=>["key"	=>"ferrou_a",		"name"	=>"Fea"],
 				"variants"=>["large"]
 			],
-			"granit_f_cuprum"=>[
+			"granit_f_ferrou_a"=>[
 				"base"	=>["key"	=>"granit_f",		"name"	=>"Gra",		"hardness"	=>1.5],
-				"res"	=>["key"	=>"cuprum",			"name"	=>"Cu"],
+				"res"	=>["key"	=>"ferrou_a",		"name"	=>"Fea"],
 				"variants"=>["large"]
 			],
-			"granit_g_cuprum"=>[
+			"granit_g_ferrou_a"=>[
 				"base"	=>["key"	=>"granit_g",		"name"	=>"Gra",		"hardness"	=>1.5],
-				"res"	=>["key"	=>"cuprum",			"name"	=>"Cu"],
+				"res"	=>["key"	=>"ferrou_a",		"name"	=>"Fea"],
 				"variants"=>["large"]
 			],
-			"granit_h_cuprum"=>[
+			"granit_h_ferrou_a"=>[
 				"base"	=>["key"	=>"granit_h",		"name"	=>"Gra",		"hardness"	=>1.5],
-				"res"	=>["key"	=>"cuprum",			"name"	=>"Cu"],
+				"res"	=>["key"	=>"ferrou_a",		"name"	=>"Fea"],
 				"variants"=>["large"]
 			],
-			"granit_i_cuprum"=>[
+			"granit_i_ferrou_a"=>[
 				"base"	=>["key"	=>"granit_i",		"name"	=>"Gra",		"hardness"	=>1.5],
-				"res"	=>["key"	=>"cuprum",			"name"	=>"Cu"],
+				"res"	=>["key"	=>"ferrou_a",		"name"	=>"Fea"],
 				"variants"=>["large"]
 			],
-			"andesite_a_cuprum"=>[
+			"andesite_a_ferrou_a"=>[
 				"base"	=>["key"	=>"andesite_a",		"name"	=>"And",		"hardness"	=>1.5],
-				"res"	=>["key"	=>"cuprum",			"name"	=>"Cu"],
+				"res"	=>["key"	=>"ferrou_a",		"name"	=>"Fea"],
 				"variants"=>["large"]
 			],
-			"andesite_c_cuprum"=>[
+			"andesite_c_ferrou_a"=>[
 				"base"	=>["key"	=>"andesite_c",		"name"	=>"And",		"hardness"	=>1.5],
-				"res"	=>["key"	=>"cuprum",			"name"	=>"Cu"],
+				"res"	=>["key"	=>"ferrou_a",		"name"	=>"Fea"],
 				"variants"=>["large"]
 			],
-			"andesite_d_cuprum"=>[
+			"andesite_d_ferrou_a"=>[
 				"base"	=>["key"	=>"andesite_d",		"name"	=>"And",		"hardness"	=>1.5],
-				"res"	=>["key"	=>"cuprum",			"name"	=>"Cu"],
+				"res"	=>["key"	=>"ferrou_a",		"name"	=>"Fea"],
 				"variants"=>["large"]
 			],
-			"limestone_c_cuprum"=>[
+			"limestone_c_ferrou_a"=>[
 				"base"	=>["key"	=>"limestone_c",	"name"	=>"Lim",		"hardness"	=>1.5],
-				"res"	=>["key"	=>"cuprum",			"name"	=>"Cu"],
+				"res"	=>["key"	=>"ferrou_a",		"name"	=>"Fea"],
 				"variants"=>["large"]
 			],
-			"limestone_d_cuprum"=>[
+			"limestone_d_ferrou_a"=>[
 				"base"	=>["key"	=>"limestone_d",	"name"	=>"Lim",		"hardness"	=>1.5],
-				"res"	=>["key"	=>"cuprum",			"name"	=>"Cu"],
+				"res"	=>["key"	=>"ferrou_a",		"name"	=>"Fea"],
 				"variants"=>["large"]
 			],
 			
 			/* AURUM */
-			"quartzites_a_aurum"=>[
+			"quartzites_a_ferrou_b"=>[
 				"base"	=>["key"	=>"quartzites_a",	"name"	=>"Qua",		"hardness"	=>1.5],
-				"res"	=>["key"	=>"aurum",			"name"	=>"Au"],
+				"res"	=>["key"	=>"ferrou_b",		"name"	=>"Feb"],
 				"variants"=>["medium","large"]
 			],
-			"quartzites_d_aurum"=>[
+			"quartzites_d_ferrou_b"=>[
 				"base"	=>["key"	=>"quartzites_d",	"name"	=>"Qua",		"hardness"	=>1.5],
-				"res"	=>["key"	=>"aurum",			"name"	=>"Au"],
+				"res"	=>["key"	=>"ferrou_b",		"name"	=>"Feb"],
 				"variants"=>["large"]
 			],
-			"quartzites_f_aurum"=>[
+			"quartzites_f_ferrou_b"=>[
 				"base"	=>["key"	=>"quartzites_f",	"name"	=>"Qua",		"hardness"	=>1.5],
-				"res"	=>["key"	=>"aurum",			"name"	=>"Au"],
+				"res"	=>["key"	=>"ferrou_b",		"name"	=>"Feb"],
 				"variants"=>["large"]
 			],
-			"granit_a_aurum"=>[
+			"granit_a_ferrou_b"=>[
 				"base"	=>["key"	=>"granit_a",		"name"	=>"Gra",		"hardness"	=>1.5],
-				"res"	=>["key"	=>"aurum",			"name"	=>"Au"],
+				"res"	=>["key"	=>"ferrou_b",		"name"	=>"Feb"],
 				"variants"=>["large"]
 			],
-			"granit_b_aurum"=>[
+			"granit_b_ferrou_b"=>[
 				"base"	=>["key"	=>"granit_b",		"name"	=>"Gra",		"hardness"	=>1.5],
-				"res"	=>["key"	=>"aurum",			"name"	=>"Au"],
+				"res"	=>["key"	=>"ferrou_b",		"name"	=>"Feb"],
 				"variants"=>["large"]
 			],
-			"granit_d_aurum"=>[
+			"granit_d_ferrou_b"=>[
 				"base"	=>["key"	=>"granit_d",		"name"	=>"Gra",		"hardness"	=>1.5],
-				"res"	=>["key"	=>"aurum",			"name"	=>"Au"],
+				"res"	=>["key"	=>"ferrou_b",		"name"	=>"Feb"],
 				"variants"=>["large"]
 			],
-			"granit_h_aurum"=>[
+			"granit_h_ferrou_b"=>[
 				"base"	=>["key"	=>"granit_h",		"name"	=>"Gra",		"hardness"	=>1.5],
-				"res"	=>["key"	=>"aurum",			"name"	=>"Au"],
+				"res"	=>["key"	=>"ferrou_b",		"name"	=>"Feb"],
 				"variants"=>["large"]
 			],
-			"granit_i_aurum"=>[
+			"granit_i_ferrou_b"=>[
 				"base"	=>["key"	=>"granit_i",		"name"	=>"Gra",		"hardness"	=>1.5],
-				"res"	=>["key"	=>"aurum",			"name"	=>"Au"],
+				"res"	=>["key"	=>"ferrou_b",		"name"	=>"Feb"],
 				"variants"=>["large"]
 			],
-			"granit_j_aurum"=>[
+			"granit_j_ferrou_b"=>[
 				"base"	=>["key"	=>"granit_j",		"name"	=>"Gra",		"hardness"	=>1.5],
-				"res"	=>["key"	=>"aurum",			"name"	=>"Au"],
+				"res"	=>["key"	=>"ferrou_b",		"name"	=>"Feb"],
 				"variants"=>["large"]
 			],
-			"andesite_b_aurum"=>[
+			"andesite_b_ferrou_b"=>[
 				"base"	=>["key"	=>"andesite_b",		"name"	=>"And",		"hardness"	=>1.5],
-				"res"	=>["key"	=>"aurum",			"name"	=>"Au"],
+				"res"	=>["key"	=>"ferrou_b",			"name"	=>"Feb"],
 				"variants"=>["large"]
 			],
-			"andesite_c_aurum"=>[
+			"andesite_c_ferrou_b"=>[
 				"base"	=>["key"	=>"andesite_c",		"name"	=>"And",		"hardness"	=>1.5],
-				"res"	=>["key"	=>"aurum",			"name"	=>"Au"],
+				"res"	=>["key"	=>"ferrou_b",		"name"	=>"Feb"],
 				"variants"=>["large"]
 			],
-			"andesite_d_aurum"=>[
+			"andesite_d_ferrou_b"=>[
 				"base"	=>["key"	=>"andesite_d",		"name"	=>"And",		"hardness"	=>1.5],
-				"res"	=>["key"	=>"aurum",			"name"	=>"Au"],
+				"res"	=>["key"	=>"ferrou_b",		"name"	=>"Feb"],
 				"variants"=>["medium","large"]
 			],
-			"diorite_c_aurum"=>[
+			"diorite_c_ferrou_b"=>[
 				"base"	=>["key"	=>"diorite_c",		"name"	=>"Dio",		"hardness"	=>1.5],
-				"res"	=>["key"	=>"aurum",			"name"	=>"Au"],
+				"res"	=>["key"	=>"ferrou_b",		"name"	=>"Feb"],
 				"variants"=>["medium"]
 			],
-			"diorite_d_aurum"=>[
+			"diorite_d_ferrou_b"=>[
 				"base"	=>["key"	=>"diorite_d",		"name"	=>"Dio",		"hardness"	=>1.5],
-				"res"	=>["key"	=>"aurum",			"name"	=>"Au"],
+				"res"	=>["key"	=>"ferrou_b",		"name"	=>"Feb"],
 				"variants"=>["medium","large"]
 			],
-			"gneiss_a_aurum"=>[
+			"gneiss_a_ferrou_b"=>[
 				"base"	=>["key"	=>"gneiss_a",		"name"	=>"Gne",		"hardness"	=>1.5],
-				"res"	=>["key"	=>"aurum",			"name"	=>"Au"],
+				"res"	=>["key"	=>"ferrou_b",		"name"	=>"Feb"],
 				"variants"=>["large"]
 			],
-			"gneiss_b_aurum"=>[
+			"gneiss_b_ferrou_b"=>[
 				"base"	=>["key"	=>"gneiss_b",		"name"	=>"Gne",		"hardness"	=>1.5],
-				"res"	=>["key"	=>"aurum",			"name"	=>"Au"],
+				"res"	=>["key"	=>"ferrou_b",		"name"	=>"Feb"],
 				"variants"=>["large"]
 			],
-			"gneiss_c_aurum"=>[
+			"gneiss_c_ferrou_b"=>[
 				"base"	=>["key"	=>"gneiss_c",		"name"	=>"Gne",		"hardness"	=>1.5],
-				"res"	=>["key"	=>"aurum",			"name"	=>"Au"],
+				"res"	=>["key"	=>"ferrou_b",		"name"	=>"Feb"],
 				"variants"=>["large"]
 			],
-			"gneiss_d_aurum"=>[
+			"gneiss_d_ferrou_b"=>[
 				"base"	=>["key"	=>"gneiss_d",		"name"	=>"Gne",		"hardness"	=>1.5],
-				"res"	=>["key"	=>"aurum",			"name"	=>"Au"],
+				"res"	=>["key"	=>"ferrou_b",		"name"	=>"Feb"],
 				"variants"=>["large"]
 			],
-			"gneiss_e_aurum"=>[
+			"gneiss_e_ferrou_b"=>[
 				"base"	=>["key"	=>"gneiss_e",		"name"	=>"Gne",		"hardness"	=>1.5],
-				"res"	=>["key"	=>"aurum",			"name"	=>"Au"],
+				"res"	=>["key"	=>"ferrou_b",		"name"	=>"Feb"],
 				"variants"=>["large"]
 			],
-			"gneiss_f_aurum"=>[
+			"gneiss_f_ferrou_b"=>[
 				"base"	=>["key"	=>"gneiss_f",		"name"	=>"Gne",		"hardness"	=>1.5],
-				"res"	=>["key"	=>"aurum",			"name"	=>"Au"],
+				"res"	=>["key"	=>"ferrou_b",		"name"	=>"Feb"],
 				"variants"=>["large"]
 			],
-			"gneiss_g_aurum"=>[
+			"gneiss_g_ferrou_b"=>[
 				"base"	=>["key"	=>"gneiss_g",		"name"	=>"Gne",		"hardness"	=>1.5],
-				"res"	=>["key"	=>"aurum",			"name"	=>"Au"],
+				"res"	=>["key"	=>"ferrou_b",		"name"	=>"Feb"],
 				"variants"=>["large"]
 			],
-			"gneiss_h_aurum"=>[
+			"gneiss_h_ferrou_b"=>[
 				"base"	=>["key"	=>"gneiss_h",		"name"	=>"Gne",		"hardness"	=>1.5],
-				"res"	=>["key"	=>"aurum",			"name"	=>"Au"],
+				"res"	=>["key"	=>"ferrou_b",		"name"	=>"Feb"],
 				"variants"=>["large"]
 			],
-			"gneiss_i_aurum"=>[
+			"gneiss_i_ferrou_b"=>[
 				"base"	=>["key"	=>"gneiss_i",		"name"	=>"Gne",		"hardness"	=>1.5],
-				"res"	=>["key"	=>"aurum",			"name"	=>"Au"],
+				"res"	=>["key"	=>"ferrou_b",		"name"	=>"Feb"],
 				"variants"=>["large"]
 			],
 			
 			/* SILVER */
-			"limestone_a_silver"=>[
+			"limestone_a_ferrou_c"=>[
 				"base"	=>["key"	=>"limestone_a",	"name"	=>"Lim",		"hardness"	=>1.5],
-				"res"	=>["key"	=>"silver",			"name"	=>"Si"],
+				"res"	=>["key"	=>"ferrou_c",		"name"	=>"Fec"],
 				"variants"=>["medium","large"]
 			],
-			"limestone_b_silver"=>[
+			"limestone_b_ferrou_c"=>[
 				"base"	=>["key"	=>"limestone_b",	"name"	=>"Lim",		"hardness"	=>1.5],
-				"res"	=>["key"	=>"silver",			"name"	=>"Si"],
+				"res"	=>["key"	=>"ferrou_c",		"name"	=>"Fec"],
 				"variants"=>["medium","large"]
 			],
-			"limestone_d_silver"=>[
+			"limestone_d_ferrou_c"=>[
 				"base"	=>["key"	=>"limestone_d",	"name"	=>"Lim",		"hardness"	=>1.5],
-				"res"	=>["key"	=>"silver",			"name"	=>"Si"],
+				"res"	=>["key"	=>"ferrou_c",		"name"	=>"Fec"],
 				"variants"=>["medium","large"]
 			],
-			"granit_a_silver"=>[
+			"granit_a_ferrou_c"=>[
 				"base"	=>["key"	=>"granit_a",		"name"	=>"Gra",		"hardness"	=>1.5],
-				"res"	=>["key"	=>"silver",			"name"	=>"Si"],
+				"res"	=>["key"	=>"ferrou_c",		"name"	=>"Fec"],
 				"variants"=>["large"]
 			],
-			"granit_b_silver"=>[
+			"granit_b_ferrou_c"=>[
 				"base"	=>["key"	=>"granit_b",		"name"	=>"Gra",		"hardness"	=>1.5],
-				"res"	=>["key"	=>"silver",			"name"	=>"Si"],
+				"res"	=>["key"	=>"ferrou_c",		"name"	=>"Fec"],
 				"variants"=>["large"]
 			],
-			"granit_c_silver"=>[
+			"granit_c_ferrou_c"=>[
 				"base"	=>["key"	=>"granit_c",		"name"	=>"Gra",		"hardness"	=>1.5],
-				"res"	=>["key"	=>"silver",			"name"	=>"Si"],
+				"res"	=>["key"	=>"ferrou_c",		"name"	=>"Fec"],
 				"variants"=>["large"]
 			],
-			"granit_d_silver"=>[
+			"granit_d_ferrou_c"=>[
 				"base"	=>["key"	=>"granit_d",		"name"	=>"Gra",		"hardness"	=>1.5],
-				"res"	=>["key"	=>"silver",			"name"	=>"Si"],
+				"res"	=>["key"	=>"ferrou_c",		"name"	=>"Fec"],
 				"variants"=>["large"]
 			],
-			"granit_e_silver"=>[
+			"granit_e_ferrou_c"=>[
 				"base"	=>["key"	=>"granit_e",		"name"	=>"Gra",		"hardness"	=>1.5],
-				"res"	=>["key"	=>"silver",			"name"	=>"Si"],
+				"res"	=>["key"	=>"ferrou_c",		"name"	=>"Fec"],
 				"variants"=>["large"]
 			],
-			"granit_f_silver"=>[
+			"granit_f_ferrou_c"=>[
 				"base"	=>["key"	=>"granit_f",		"name"	=>"Gra",		"hardness"	=>1.5],
-				"res"	=>["key"	=>"silver",			"name"	=>"Si"],
+				"res"	=>["key"	=>"ferrou_c",		"name"	=>"Fec"],
 				"variants"=>["large"]
 			],
-			"granit_h_silver"=>[
+			"granit_h_ferrou_c"=>[
 				"base"	=>["key"	=>"granit_h",		"name"	=>"Gra",		"hardness"	=>1.5],
-				"res"	=>["key"	=>"silver",			"name"	=>"Si"],
+				"res"	=>["key"	=>"ferrou_c",		"name"	=>"Fec"],
 				"variants"=>["large"]
 			],
-			"granit_i_silver"=>[
+			"granit_i_ferrou_c"=>[
 				"base"	=>["key"	=>"granit_i",		"name"	=>"Gra",		"hardness"	=>1.5],
-				"res"	=>["key"	=>"silver",			"name"	=>"Si"],
+				"res"	=>["key"	=>"ferrou_c",		"name"	=>"Fec"],
 				"variants"=>["large"]
 			],
-			"granit_j_silver"=>[
+			"granit_j_ferrou_c"=>[
 				"base"	=>["key"	=>"granit_j",		"name"	=>"Gra",		"hardness"	=>1.5],
-				"res"	=>["key"	=>"silver",			"name"	=>"Si"],
+				"res"	=>["key"	=>"ferrou_c",		"name"	=>"Fec"],
 				"variants"=>["large"]
 			],
-			"granit_k_silver"=>[
+			"granit_k_ferrou_c"=>[
 				"base"	=>["key"	=>"granit_k",		"name"	=>"Gra",		"hardness"	=>1.5],
-				"res"	=>["key"	=>"silver",			"name"	=>"Si"],
+				"res"	=>["key"	=>"ferrou_c",		"name"	=>"Fec"],
 				"variants"=>["large"]
 			],
-			"quartzites_b_silver"=>[
+			"quartzites_b_ferrou_c"=>[
 				"base"	=>["key"	=>"quartzites_b",	"name"	=>"Qua",		"hardness"	=>1.5],
-				"res"	=>["key"	=>"silver",			"name"	=>"Si"],
+				"res"	=>["key"	=>"ferrou_c",		"name"	=>"Fec"],
 				"variants"=>["large"]
 			],
-			"quartzites_c_silver"=>[
+			"quartzites_c_ferrou_c"=>[
 				"base"	=>["key"	=>"quartzites_c",	"name"	=>"Qua",		"hardness"	=>1.5],
-				"res"	=>["key"	=>"silver",			"name"	=>"Si"],
+				"res"	=>["key"	=>"ferrou_c",		"name"	=>"Fec"],
 				"variants"=>["large"]
 			],
 			
 			/* STANNUM */
-			"granit_b_stannum"=>[
+			"granit_b_ferrou_d"=>[
 				"base"	=>["key"	=>"granit_b",	"name"	=>"Gra",		"hardness"	=>1.5],
-				"res"	=>["key"	=>"stannum",	"name"	=>"Sn"],
+				"res"	=>["key"	=>"ferrou_d",	"name"	=>"Sn"],
 				"variants"=>["large"]
 			],
-			"granit_c_stannum"=>[
+			"granit_c_ferrou_d"=>[
 				"base"	=>["key"	=>"granit_c",	"name"	=>"Gra",		"hardness"	=>1.5],
-				"res"	=>["key"	=>"stannum",	"name"	=>"Sn"],
+				"res"	=>["key"	=>"ferrou_d",	"name"	=>"Sn"],
 				"variants"=>["large"]
 			],
-			"granit_d_stannum"=>[
+			"granit_d_ferrou_d"=>[
 				"base"	=>["key"	=>"granit_d",	"name"	=>"Gra",		"hardness"	=>1.5],
-				"res"	=>["key"	=>"stannum",	"name"	=>"Sn"],
+				"res"	=>["key"	=>"ferrou_d",	"name"	=>"Sn"],
 				"variants"=>["large"]
 			],
-			"granit_h_stannum"=>[
+			"granit_h_ferrou_d"=>[
 				"base"	=>["key"	=>"granit_h",	"name"	=>"Gra",		"hardness"	=>1.5],
-				"res"	=>["key"	=>"stannum",	"name"	=>"Sn"],
+				"res"	=>["key"	=>"ferrou_d",	"name"	=>"Sn"],
 				"variants"=>["large"]
 			],
-			"granit_j_stannum"=>[
+			"granit_j_ferrou_d"=>[
 				"base"	=>["key"	=>"granit_j",	"name"	=>"Gra",		"hardness"	=>1.5],
-				"res"	=>["key"	=>"stannum",	"name"	=>"Sn"],
+				"res"	=>["key"	=>"ferrou_d",	"name"	=>"Sn"],
 				"variants"=>["large"]
 			],
-			"granit_k_stannum"=>[
+			"granit_k_ferrou_d"=>[
 				"base"	=>["key"	=>"granit_k",	"name"	=>"Gra",		"hardness"	=>1.5],
-				"res"	=>["key"	=>"stannum",	"name"	=>"Sn"],
+				"res"	=>["key"	=>"ferrou_d",	"name"	=>"Sn"],
 				"variants"=>["large"]
 			],
-			"quartzites_a_stannum"=>[
+			"quartzites_a_ferrou_d"=>[
 				"base"	=>["key"	=>"quartzites_a","name"	=>"Qua",		"hardness"	=>1.5],
-				"res"	=>["key"	=>"stannum",	"name"	=>"Sn"],
+				"res"	=>["key"	=>"ferrou_d",	"name"	=>"Sn"],
 				"variants"=>["large"]
 			],
-			"quartzites_d_stannum"=>[
+			"quartzites_d_ferrou_d"=>[
 				"base"	=>["key"	=>"quartzites_d","name"	=>"Qua",		"hardness"	=>1.5],
-				"res"	=>["key"	=>"stannum",	"name"	=>"Sn"],
+				"res"	=>["key"	=>"ferrou_d",	"name"	=>"Sn"],
 				"variants"=>["large"]
 			],
-			"diorite_a_stannum"=>[
+			"diorite_a_ferrou_d"=>[
 				"base"	=>["key"	=>"diorite_a",	"name"	=>"Dio",		"hardness"	=>1.5],
-				"res"	=>["key"	=>"stannum",	"name"	=>"Sn"],
+				"res"	=>["key"	=>"ferrou_d",	"name"	=>"Sn"],
 				"variants"=>["medium","large"]
 			],
-			"diorite_b_stannum"=>[
+			"diorite_b_ferrou_d"=>[
 				"base"	=>["key"	=>"diorite_b",	"name"	=>"Dio",		"hardness"	=>1.5],
-				"res"	=>["key"	=>"stannum",	"name"	=>"Sn"],
+				"res"	=>["key"	=>"ferrou_d",	"name"	=>"Sn"],
 				"variants"=>["medium","large"]
 			],
-			"tuff_b_stannum"=>[
+			"tuff_b_ferrou_d"=>[
 				"base"	=>["key"	=>"tuff_b",		"name"	=>"Tuf",		"hardness"	=>1.5],
-				"res"	=>["key"	=>"stannum",	"name"	=>"Sn"],
+				"res"	=>["key"	=>"ferrou_d",	"name"	=>"Sn"],
 				"variants"=>["large"]
 			],
-			"tuff_d_stannum"=>[
+			"tuff_d_ferrou_d"=>[
 				"base"	=>["key"	=>"tuff_d",		"name"	=>"Tuf",		"hardness"	=>1.5],
-				"res"	=>["key"	=>"stannum",	"name"	=>"Sn"],
+				"res"	=>["key"	=>"ferrou_d",	"name"	=>"Sn"],
 				"variants"=>["large"]
 			],
-			"tuff_e_stannum"=>[
+			"tuff_e_ferrou_d"=>[
 				"base"	=>["key"	=>"tuff_e",		"name"	=>"Tuf",		"hardness"	=>1.5],
-				"res"	=>["key"	=>"stannum",	"name"	=>"Sn"],
+				"res"	=>["key"	=>"ferrou_d",	"name"	=>"Sn"],
 				"variants"=>["large"]
 			],
 			
 			/* PLUMBUM */
-			"limestone_a_plumbum"=>[
+			"limestone_a_ferrou_e"=>[
 				"base"	=>["key"	=>"limestone_a",	"name"	=>"Lim",		"hardness"	=>1.5],
-				"res"	=>["key"	=>"plumbum",		"name"	=>"Pb"],
+				"res"	=>["key"	=>"ferrou_e",		"name"	=>"Pb"],
 				"variants"=>["large"]
 			],
-			"limestone_b_plumbum"=>[
+			"limestone_b_ferrou_e"=>[
 				"base"	=>["key"	=>"limestone_b",	"name"	=>"Lim",		"hardness"	=>1.5],
-				"res"	=>["key"	=>"plumbum",		"name"	=>"Pb"],
+				"res"	=>["key"	=>"ferrou_e",		"name"	=>"Pb"],
 				"variants"=>["large"]
 			],
-			"limestone_c_plumbum"=>[
+			"limestone_c_ferrou_e"=>[
 				"base"	=>["key"	=>"limestone_c",	"name"	=>"Lim",		"hardness"	=>1.5],
-				"res"	=>["key"	=>"plumbum",		"name"	=>"Pb"],
+				"res"	=>["key"	=>"ferrou_e",		"name"	=>"Pb"],
 				"variants"=>["large"]
 			],
-			"granit_a_plumbum"=>[
+			"granit_a_ferrou_e"=>[
 				"base"	=>["key"	=>"granit_a",		"name"	=>"Gra",		"hardness"	=>1.5],
-				"res"	=>["key"	=>"plumbum",		"name"	=>"Pb"],
+				"res"	=>["key"	=>"ferrou_e",		"name"	=>"Pb"],
 				"variants"=>["large"]
 			],
-			"granit_b_plumbum"=>[
+			"granit_b_ferrou_e"=>[
 				"base"	=>["key"	=>"granit_b",		"name"	=>"Gra",		"hardness"	=>1.5],
-				"res"	=>["key"	=>"plumbum",		"name"	=>"Pb"],
+				"res"	=>["key"	=>"ferrou_e",		"name"	=>"Pb"],
 				"variants"=>["large"]
 			],
-			"granit_c_plumbum"=>[
+			"granit_c_ferrou_e"=>[
 				"base"	=>["key"	=>"granit_c",		"name"	=>"Gra",		"hardness"	=>1.5],
-				"res"	=>["key"	=>"plumbum",		"name"	=>"Pb"],
+				"res"	=>["key"	=>"ferrou_e",		"name"	=>"Pb"],
 				"variants"=>["large"]
 			],
-			"granit_d_plumbum"=>[
+			"granit_d_ferrou_e"=>[
 				"base"	=>["key"	=>"granit_d",		"name"	=>"Gra",		"hardness"	=>1.5],
-				"res"	=>["key"	=>"plumbum",		"name"	=>"Pb"],
+				"res"	=>["key"	=>"ferrou_e",		"name"	=>"Pb"],
 				"variants"=>["large"]
 			],
-			"granit_e_plumbum"=>[
+			"granit_e_ferrou_e"=>[
 				"base"	=>["key"	=>"granit_e",		"name"	=>"Gra",		"hardness"	=>1.5],
-				"res"	=>["key"	=>"plumbum",		"name"	=>"Pb"],
+				"res"	=>["key"	=>"ferrou_e",		"name"	=>"Pb"],
 				"variants"=>["large"]
 			],
-			"granit_f_plumbum"=>[
+			"granit_f_ferrou_e"=>[
 				"base"	=>["key"	=>"granit_f",		"name"	=>"Gra",		"hardness"	=>1.5],
-				"res"	=>["key"	=>"plumbum",		"name"	=>"Pb"],
+				"res"	=>["key"	=>"ferrou_e",		"name"	=>"Pb"],
 				"variants"=>["large"]
 			],
-			"granit_g_plumbum"=>[
+			"granit_g_ferrou_e"=>[
 				"base"	=>["key"	=>"granit_g",		"name"	=>"Gra",		"hardness"	=>1.5],
-				"res"	=>["key"	=>"plumbum",		"name"	=>"Pb"],
+				"res"	=>["key"	=>"ferrou_e",		"name"	=>"Pb"],
 				"variants"=>["large"]
 			],
-			"granit_h_plumbum"=>[
+			"granit_h_ferrou_e"=>[
 				"base"	=>["key"	=>"granit_h",		"name"	=>"Gra",		"hardness"	=>1.5],
-				"res"	=>["key"	=>"plumbum",		"name"	=>"Pb"],
+				"res"	=>["key"	=>"ferrou_e",		"name"	=>"Pb"],
 				"variants"=>["large"]
 			],
-			"granit_i_plumbum"=>[
+			"granit_i_ferrou_e"=>[
 				"base"	=>["key"	=>"granit_i",		"name"	=>"Gra",		"hardness"	=>1.5],
-				"res"	=>["key"	=>"plumbum",		"name"	=>"Pb"],
+				"res"	=>["key"	=>"ferrou_e",		"name"	=>"Pb"],
 				"variants"=>["large"]
 			],
-			"granit_j_plumbum"=>[
+			"granit_j_ferrou_e"=>[
 				"base"	=>["key"	=>"granit_j",		"name"	=>"Gra",		"hardness"	=>1.5],
-				"res"	=>["key"	=>"plumbum",		"name"	=>"Pb"],
+				"res"	=>["key"	=>"ferrou_e",		"name"	=>"Pb"],
 				"variants"=>["large"]
 			],
-			"granit_k_plumbum"=>[
+			"granit_k_ferrou_e"=>[
 				"base"	=>["key"	=>"granit_k",		"name"	=>"Gra",		"hardness"	=>1.5],
-				"res"	=>["key"	=>"plumbum",		"name"	=>"Pb"],
+				"res"	=>["key"	=>"ferrou_e",		"name"	=>"Pb"],
 				"variants"=>["large"]
 			],
 			
 			/* FERRUM */
-			"basalt_c_ferrum"=>[
+			"basalt_c_ferrou_f"=>[
 				"base"	=>["key"	=>"basalt_c_s",	"name"	=>"Bas",		"hardness"	=>1.5],
-				"res"	=>["key"	=>"ferrum",		"name"	=>"Fe"],
+				"res"	=>["key"	=>"ferrou_f",		"name"	=>"Fe"],
 				"variants"=>["medium","large"]
 			],
-			"basalt_d_ferrum"=>[
+			"basalt_d_ferrou_f"=>[
 				"base"	=>["key"	=>"basalt_d_s",	"name"	=>"Bas",		"hardness"	=>1.5],
-				"res"	=>["key"	=>"ferrum",		"name"	=>"Fe"],
+				"res"	=>["key"	=>"ferrou_f",		"name"	=>"Fe"],
 				"variants"=>["medium","large"]
 			],
-			"andesite_a_ferrum"=>[
+			"andesite_a_ferrou_f"=>[
 				"base"	=>["key"	=>"andesite_a",	"name"	=>"And",		"hardness"	=>1.5],
-				"res"	=>["key"	=>"ferrum",		"name"	=>"Fe"],
+				"res"	=>["key"	=>"ferrou_f",		"name"	=>"Fe"],
 				"variants"=>["medium","large"]
 			],
-			"andesite_b_ferrum"=>[
+			"andesite_b_ferrou_f"=>[
 				"base"	=>["key"	=>"andesite_b",	"name"	=>"And",		"hardness"	=>1.5],
-				"res"	=>["key"	=>"ferrum",		"name"	=>"Fe"],
+				"res"	=>["key"	=>"ferrou_f",		"name"	=>"Fe"],
 				"variants"=>["medium","large"]
 			],
-			"andesite_c_ferrum"=>[
+			"andesite_c_ferrou_f"=>[
 				"base"	=>["key"	=>"andesite_c",	"name"	=>"And",		"hardness"	=>1.5],
-				"res"	=>["key"	=>"ferrum",		"name"	=>"Fe"],
+				"res"	=>["key"	=>"ferrou_f",		"name"	=>"Fe"],
 				"variants"=>["medium","large"]
 			],
-			"andesite_d_ferrum"=>[
+			"andesite_d_ferrou_f"=>[
 				"base"	=>["key"	=>"andesite_d",	"name"	=>"And",		"hardness"	=>1.5],
-				"res"	=>["key"	=>"ferrum",		"name"	=>"Fe"],
+				"res"	=>["key"	=>"ferrou_f",		"name"	=>"Fe"],
 				"variants"=>["medium","large"]
 			],
-			"granit_a_ferrum"=>[
+			"granit_a_ferrou_f"=>[
 				"base"	=>["key"	=>"granit_a",	"name"	=>"Gra",		"hardness"	=>1.5],
-				"res"	=>["key"	=>"ferrum",		"name"	=>"Fe"],
+				"res"	=>["key"	=>"ferrou_f",		"name"	=>"Fe"],
 				"variants"=>["large"]
 			],
-			"granit_b_ferrum"=>[
+			"granit_b_ferrou_f"=>[
 				"base"	=>["key"	=>"granit_b",	"name"	=>"Gra",		"hardness"	=>1.5],
-				"res"	=>["key"	=>"ferrum",		"name"	=>"Fe"],
+				"res"	=>["key"	=>"ferrou_f",		"name"	=>"Fe"],
 				"variants"=>["large"]
 			],
-			"granit_c_ferrum"=>[
+			"granit_c_ferrou_f"=>[
 				"base"	=>["key"	=>"granit_c",	"name"	=>"Gra",		"hardness"	=>1.5],
-				"res"	=>["key"	=>"ferrum",		"name"	=>"Fe"],
+				"res"	=>["key"	=>"ferrou_f",		"name"	=>"Fe"],
 				"variants"=>["large"]
 			],
-			"granit_d_ferrum"=>[
+			"granit_d_ferrou_f"=>[
 				"base"	=>["key"	=>"granit_d",	"name"	=>"Gra",		"hardness"	=>1.5],
-				"res"	=>["key"	=>"ferrum",		"name"	=>"Fe"],
+				"res"	=>["key"	=>"ferrou_f",		"name"	=>"Fe"],
 				"variants"=>["large"]
 			],
-			"granit_e_ferrum"=>[
+			"granit_e_ferrou_f"=>[
 				"base"	=>["key"	=>"granit_e",	"name"	=>"Gra",		"hardness"	=>1.5],
-				"res"	=>["key"	=>"ferrum",		"name"	=>"Fe"],
+				"res"	=>["key"	=>"ferrou_f",		"name"	=>"Fe"],
 				"variants"=>["large"]
 			],
-			"granit_f_ferrum"=>[
+			"granit_f_ferrou_f"=>[
 				"base"	=>["key"	=>"granit_f",	"name"	=>"Gra",		"hardness"	=>1.5],
-				"res"	=>["key"	=>"ferrum",		"name"	=>"Fe"],
+				"res"	=>["key"	=>"ferrou_f",		"name"	=>"Fe"],
 				"variants"=>["large"]
 			],
-			"granit_g_ferrum"=>[
+			"granit_g_ferrou_f"=>[
 				"base"	=>["key"	=>"granit_g",	"name"	=>"Gra",		"hardness"	=>1.5],
-				"res"	=>["key"	=>"ferrum",		"name"	=>"Fe"],
+				"res"	=>["key"	=>"ferrou_f",		"name"	=>"Fe"],
 				"variants"=>["large"]
 			],
-			"granit_h_ferrum"=>[
+			"granit_h_ferrou_f"=>[
 				"base"	=>["key"	=>"granit_h",	"name"	=>"Gra",		"hardness"	=>1.5],
-				"res"	=>["key"	=>"ferrum",		"name"	=>"Fe"],
+				"res"	=>["key"	=>"ferrou_f",		"name"	=>"Fe"],
 				"variants"=>["large"]
 			],
-			"granit_i_ferrum"=>[
+			"granit_i_ferrou_f"=>[
 				"base"	=>["key"	=>"granit_i",	"name"	=>"Gra",		"hardness"	=>1.5],
-				"res"	=>["key"	=>"ferrum",		"name"	=>"Fe"],
+				"res"	=>["key"	=>"ferrou_f",		"name"	=>"Fe"],
 				"variants"=>["large"]
 			],
-			"granit_j_ferrum"=>[
+			"granit_j_ferrou_f"=>[
 				"base"	=>["key"	=>"granit_j",	"name"	=>"Gra",		"hardness"	=>1.5],
-				"res"	=>["key"	=>"ferrum",		"name"	=>"Fe"],
+				"res"	=>["key"	=>"ferrou_f",		"name"	=>"Fe"],
 				"variants"=>["large"]
 			],
-			"granit_k_ferrum"=>[
+			"granit_k_ferrou_f"=>[
 				"base"	=>["key"	=>"granit_k",	"name"	=>"Gra",		"hardness"	=>1.5],
-				"res"	=>["key"	=>"ferrum",		"name"	=>"Fe"],
+				"res"	=>["key"	=>"ferrou_f",		"name"	=>"Fe"],
 				"variants"=>["large"]
 			],
-			"diorite_a_ferrum"=>[
+			"diorite_a_ferrou_f"=>[
 				"base"	=>["key"	=>"diorite_a",	"name"	=>"Dio",		"hardness"	=>1.5],
-				"res"	=>["key"	=>"ferrum",		"name"	=>"Fe"],
+				"res"	=>["key"	=>"ferrou_f",		"name"	=>"Fe"],
 				"variants"=>["medium","large"]
 			],
-			"diorite_b_ferrum"=>[
+			"diorite_b_ferrou_f"=>[
 				"base"	=>["key"	=>"diorite_b",	"name"	=>"Dio",		"hardness"	=>1.5],
-				"res"	=>["key"	=>"ferrum",		"name"	=>"Fe"],
+				"res"	=>["key"	=>"ferrou_f",		"name"	=>"Fe"],
 				"variants"=>["medium","large"]
 			],
-			"diorite_c_ferrum"=>[
+			"diorite_c_ferrou_f"=>[
 				"base"	=>["key"	=>"diorite_c",	"name"	=>"Dio",		"hardness"	=>1.5],
-				"res"	=>["key"	=>"ferrum",		"name"	=>"Fe"],
+				"res"	=>["key"	=>"ferrou_f",		"name"	=>"Fe"],
 				"variants"=>["medium","large"]
 			],
-			"diorite_d_ferrum"=>[
+			"diorite_d_ferrou_f"=>[
 				"base"	=>["key"	=>"diorite_d",	"name"	=>"Dio",		"hardness"	=>1.5],
-				"res"	=>["key"	=>"ferrum",		"name"	=>"Fe"],
+				"res"	=>["key"	=>"ferrou_f",		"name"	=>"Fe"],
 				"variants"=>["medium","large"]
 			],
-			"limestone_a_ferrum"=>[
+			"limestone_a_ferrou_f"=>[
 				"base"	=>["key"	=>"limestone_a","name"	=>"Lim",		"hardness"	=>1.5],
-				"res"	=>["key"	=>"ferrum",		"name"	=>"Fe"],
+				"res"	=>["key"	=>"ferrou_f",		"name"	=>"Fe"],
 				"variants"=>["medium","large"]
 			],
-			"limestone_b_ferrum"=>[
+			"limestone_b_ferrou_f"=>[
 				"base"	=>["key"	=>"limestone_b","name"	=>"Lim",		"hardness"	=>1.5],
-				"res"	=>["key"	=>"ferrum",		"name"	=>"Fe"],
+				"res"	=>["key"	=>"ferrou_f",		"name"	=>"Fe"],
 				"variants"=>["medium","large"]
 			],
-			"limestone_c_ferrum"=>[
+			"limestone_c_ferrou_f"=>[
 				"base"	=>["key"	=>"limestone_c","name"	=>"Lim",		"hardness"	=>1.5],
-				"res"	=>["key"	=>"ferrum",		"name"	=>"Fe"],
+				"res"	=>["key"	=>"ferrou_f",		"name"	=>"Fe"],
 				"variants"=>["medium","large"]
 			],
-			"limestone_d_ferrum"=>[
+			"limestone_d_ferrou_f"=>[
 				"base"	=>["key"	=>"limestone_d","name"	=>"Lim",		"hardness"	=>1.5],
-				"res"	=>["key"	=>"ferrum",		"name"	=>"Fe"],
+				"res"	=>["key"	=>"ferrou_f",		"name"	=>"Fe"],
 				"variants"=>["medium","large"]
 			],
-			"gneiss_a_ferrum"=>[
+			"gneiss_a_ferrou_f"=>[
 				"base"	=>["key"	=>"gneiss_a",	"name"	=>"Gne",		"hardness"	=>1.5],
-				"res"	=>["key"	=>"ferrum",		"name"	=>"Fe"],
+				"res"	=>["key"	=>"ferrou_f",		"name"	=>"Fe"],
 				"variants"=>["large"]
 			],
-			"gneiss_b_ferrum"=>[
+			"gneiss_b_ferrou_f"=>[
 				"base"	=>["key"	=>"gneiss_b",	"name"	=>"Gne",		"hardness"	=>1.5],
-				"res"	=>["key"	=>"ferrum",		"name"	=>"Fe"],
+				"res"	=>["key"	=>"ferrou_f",		"name"	=>"Fe"],
 				"variants"=>["large"]
 			],
-			"gneiss_c_ferrum"=>[
+			"gneiss_c_ferrou_f"=>[
 				"base"	=>["key"	=>"gneiss_c",	"name"	=>"Gne",		"hardness"	=>1.5],
-				"res"	=>["key"	=>"ferrum",		"name"	=>"FeFe"],
+				"res"	=>["key"	=>"ferrou_f",		"name"	=>"FeFe"],
 				"variants"=>["large"]
 			],
-			"gneiss_d_ferrum"=>[
+			"gneiss_d_ferrou_f"=>[
 				"base"	=>["key"	=>"gneiss_d",	"name"	=>"Gne",		"hardness"	=>1.5],
-				"res"	=>["key"	=>"ferrum",		"name"	=>"Fe"],
+				"res"	=>["key"	=>"ferrou_f",		"name"	=>"Fe"],
 				"variants"=>["large"]
 			],
-			"gneiss_e_ferrum"=>[
+			"gneiss_e_ferrou_f"=>[
 				"base"	=>["key"	=>"gneiss_e",	"name"	=>"Gne",		"hardness"	=>1.5],
-				"res"	=>["key"	=>"ferrum",		"name"	=>"Fe"],
+				"res"	=>["key"	=>"ferrou_f",		"name"	=>"Fe"],
 				"variants"=>["large"]
 			],
-			"gneiss_f_ferrum"=>[
+			"gneiss_f_ferrou_f"=>[
 				"base"	=>["key"	=>"gneiss_f",	"name"	=>"Gne",		"hardness"	=>1.5],
-				"res"	=>["key"	=>"ferrum",		"name"	=>"Fe"],
+				"res"	=>["key"	=>"ferrou_f",		"name"	=>"Fe"],
 				"variants"=>["large"]
 			],
-			"gneiss_g_ferrum"=>[
+			"gneiss_g_ferrou_f"=>[
 				"base"	=>["key"	=>"gneiss_g",	"name"	=>"Gne",		"hardness"	=>1.5],
-				"res"	=>["key"	=>"ferrum",		"name"	=>"Fe"],
+				"res"	=>["key"	=>"ferrou_f",		"name"	=>"Fe"],
 				"variants"=>["large"]
 			],
-			"gneiss_h_ferrum"=>[
+			"gneiss_h_ferrou_f"=>[
 				"base"	=>["key"	=>"gneiss_h",	"name"	=>"Gne",		"hardness"	=>1.5],
-				"res"	=>["key"	=>"ferrum",		"name"	=>"Fe"],
+				"res"	=>["key"	=>"ferrou_f",		"name"	=>"Fe"],
 				"variants"=>["large"]
 			],
-			"gneiss_i_ferrum"=>[
+			"gneiss_i_ferrou_f"=>[
 				"base"	=>["key"	=>"gneiss_i",	"name"	=>"Gne",		"hardness"	=>1.5],
-				"res"	=>["key"	=>"ferrum",		"name"	=>"Fe"],
+				"res"	=>["key"	=>"ferrou_f",		"name"	=>"Fe"],
 				"variants"=>["large"]
 			],
 			
 			/* ZINC */
-			"limestone_a_zinc"=>[
+			"limestone_a_ferrou_g"=>[
 				"base"	=>["key"	=>"limestone_a",	"name"	=>"Lim",		"hardness"	=>1.5],
-				"res"	=>["key"	=>"zinc",			"name"	=>"Zn"],
+				"res"	=>["key"	=>"ferrou_g",			"name"	=>"Zn"],
 				"variants"=>["large"]
 			],
-			"limestone_b_zinc"=>[
+			"limestone_b_ferrou_g"=>[
 				"base"	=>["key"	=>"limestone_b",	"name"	=>"Lim",		"hardness"	=>1.5],
-				"res"	=>["key"	=>"zinc",			"name"	=>"Zn"],
+				"res"	=>["key"	=>"ferrou_g",			"name"	=>"Zn"],
 				"variants"=>["large"]
 			],
-			"limestone_c_zinc"=>[
+			"limestone_c_ferrou_g"=>[
 				"base"	=>["key"	=>"limestone_c",	"name"	=>"Lim",		"hardness"	=>1.5],
-				"res"	=>["key"	=>"zinc",			"name"	=>"Zn"],
+				"res"	=>["key"	=>"ferrou_g",			"name"	=>"Zn"],
 				"variants"=>["large"]
 			],
-			"limestone_d_zinc"=>[
+			"limestone_d_ferrou_g"=>[
 				"base"	=>["key"	=>"limestone_d",	"name"	=>"Lim",		"hardness"	=>1.5],
-				"res"	=>["key"	=>"zinc",			"name"	=>"Zn"],
+				"res"	=>["key"	=>"ferrou_g",			"name"	=>"Zn"],
 				"variants"=>["large"]
 			],
-			"granit_a_zinc"=>[
+			"granit_a_ferrou_g"=>[
 				"base"	=>["key"	=>"granit_a",		"name"	=>"Gra",		"hardness"	=>1.5],
-				"res"	=>["key"	=>"zinc",			"name"	=>"Zn"],
+				"res"	=>["key"	=>"ferrou_g",			"name"	=>"Zn"],
 				"variants"=>["large"]
 			],
-			"granit_b_zinc"=>[
+			"granit_b_ferrou_g"=>[
 				"base"	=>["key"	=>"granit_b",		"name"	=>"Gra",		"hardness"	=>1.5],
-				"res"	=>["key"	=>"zinc",			"name"	=>"Zn"],
+				"res"	=>["key"	=>"ferrou_g",			"name"	=>"Zn"],
 				"variants"=>["large"]
 			],
-			"granit_c_zinc"=>[
+			"granit_c_ferrou_g"=>[
 				"base"	=>["key"	=>"granit_c",		"name"	=>"Gra",		"hardness"	=>1.5],
-				"res"	=>["key"	=>"zinc",			"name"	=>"Zn"],
+				"res"	=>["key"	=>"ferrou_g",			"name"	=>"Zn"],
 				"variants"=>["large"]
 			],
-			"granit_d_zinc"=>[
+			"granit_d_ferrou_g"=>[
 				"base"	=>["key"	=>"granit_d",		"name"	=>"Gra",		"hardness"	=>1.5],
-				"res"	=>["key"	=>"zinc",			"name"	=>"Zn"],
+				"res"	=>["key"	=>"ferrou_g",			"name"	=>"Zn"],
 				"variants"=>["large"]
 			],
-			"granit_e_zinc"=>[
+			"granit_e_ferrou_g"=>[
 				"base"	=>["key"	=>"granit_e",		"name"	=>"Gra",		"hardness"	=>1.5],
-				"res"	=>["key"	=>"zinc",			"name"	=>"Zn"],
+				"res"	=>["key"	=>"ferrou_g",			"name"	=>"Zn"],
 				"variants"=>["large"]
 			],
-			"granit_f_zinc"=>[
+			"granit_f_ferrou_g"=>[
 				"base"	=>["key"	=>"granit_f",		"name"	=>"Gra",		"hardness"	=>1.5],
-				"res"	=>["key"	=>"zinc",			"name"	=>"Zn"],
+				"res"	=>["key"	=>"ferrou_g",			"name"	=>"Zn"],
 				"variants"=>["large"]
 			],
-			"granit_g_zinc"=>[
+			"granit_g_ferrou_g"=>[
 				"base"	=>["key"	=>"granit_g",		"name"	=>"Gra",		"hardness"	=>1.5],
-				"res"	=>["key"	=>"zinc",			"name"	=>"Zn"],
+				"res"	=>["key"	=>"ferrou_g",			"name"	=>"Zn"],
 				"variants"=>["large"]
 			],
-			"granit_h_zinc"=>[
+			"granit_h_ferrou_g"=>[
 				"base"	=>["key"	=>"granit_h",		"name"	=>"Gra",		"hardness"	=>1.5],
-				"res"	=>["key"	=>"zinc",			"name"	=>"Zn"],
+				"res"	=>["key"	=>"ferrou_g",			"name"	=>"Zn"],
 				"variants"=>["large"]
 			],
-			"granit_i_zinc"=>[
+			"granit_i_ferrou_g"=>[
 				"base"	=>["key"	=>"granit_i",		"name"	=>"Gra",		"hardness"	=>1.5],
-				"res"	=>["key"	=>"zinc",			"name"	=>"Zn"],
+				"res"	=>["key"	=>"ferrou_g",			"name"	=>"Zn"],
 				"variants"=>["large"]
 			],
-			"granit_j_zinc"=>[
+			"granit_j_ferrou_g"=>[
 				"base"	=>["key"	=>"granit_j",		"name"	=>"Gra",		"hardness"	=>1.5],
-				"res"	=>["key"	=>"zinc",			"name"	=>"Zn"],
+				"res"	=>["key"	=>"ferrou_g",			"name"	=>"Zn"],
 				"variants"=>["large"]
 			],
-			"granit_k_zinc"=>[
+			"granit_k_ferrou_g"=>[
 				"base"	=>["key"	=>"granit_k",		"name"	=>"Gra",		"hardness"	=>1.5],
-				"res"	=>["key"	=>"zinc",			"name"	=>"Zn"],
+				"res"	=>["key"	=>"ferrou_g",			"name"	=>"Zn"],
 				"variants"=>["large"]
 			],
 			
 			/* NICKEL */
-			"gabbro_a_nickel"=>[
+			"gabbro_a_ferrou_h"=>[
 				"base"	=>["key"	=>"gabbro_a",	"name"	=>"Gab",		"hardness"	=>1.5],
-				"res"	=>["key"	=>"nickel",		"name"	=>"Ni"],
+				"res"	=>["key"	=>"ferrou_h",		"name"	=>"Ni"],
 				"variants"=>["large"]
 			],
-			"gabbro_b_nickel"=>[
+			"gabbro_b_ferrou_h"=>[
 				"base"	=>["key"	=>"gabbro_b",	"name"	=>"Gab",		"hardness"	=>1.5],
-				"res"	=>["key"	=>"nickel",		"name"	=>"Ni"],
+				"res"	=>["key"	=>"ferrou_h",		"name"	=>"Ni"],
 				"variants"=>["large"]
 			],
-			"gabbro_c_nickel"=>[
+			"gabbro_c_ferrou_h"=>[
 				"base"	=>["key"	=>"gabbro_c",	"name"	=>"Gab",		"hardness"	=>1.5],
-				"res"	=>["key"	=>"nickel",		"name"	=>"Ni"],
+				"res"	=>["key"	=>"ferrou_h",		"name"	=>"Ni"],
 				"variants"=>["large"]
 			],
-			"basalt_d_nickel"=>[
+			"basalt_d_ferrou_h"=>[
 				"base"	=>["key"	=>"basalt_d_s",	"name"	=>"Bas",		"hardness"	=>1.5],
-				"res"	=>["key"	=>"nickel",		"name"	=>"Ni"],
+				"res"	=>["key"	=>"ferrou_h",		"name"	=>"Ni"],
 				"variants"=>["large"]
 			],
 			
 			/* CHROME */
-			"limestone_a_chrome"=>[
+			"limestone_a_ferrou_i"=>[
 				"base"	=>["key"	=>"limestone_a",	"name"	=>"Lim",		"hardness"	=>1.5],
-				"res"	=>["key"	=>"chrome",			"name"	=>"Cr"],
+				"res"	=>["key"	=>"ferrou_i",			"name"	=>"Cr"],
 				"variants"=>["large"]
 			],
-			"limestone_b_chrome"=>[
+			"limestone_b_ferrou_i"=>[
 				"base"	=>["key"	=>"limestone_b",	"name"	=>"Lim",		"hardness"	=>1.5],
-				"res"	=>["key"	=>"chrome",			"name"	=>"Cr"],
+				"res"	=>["key"	=>"ferrou_i",			"name"	=>"Cr"],
 				"variants"=>["large"]
 			],
-			"limestone_c_chrome"=>[
+			"limestone_c_ferrou_i"=>[
 				"base"	=>["key"	=>"limestone_c",	"name"	=>"Lim",		"hardness"	=>1.5],
-				"res"	=>["key"	=>"chrome",			"name"	=>"Cr"],
+				"res"	=>["key"	=>"ferrou_i",			"name"	=>"Cr"],
 				"variants"=>["large"]
 			],
-			"limestone_d_chrome"=>[
+			"limestone_d_ferrou_i"=>[
 				"base"	=>["key"	=>"limestone_d",	"name"	=>"Lim",		"hardness"	=>1.5],
-				"res"	=>["key"	=>"chrome",			"name"	=>"Cr"],
+				"res"	=>["key"	=>"ferrou_i",			"name"	=>"Cr"],
 				"variants"=>["large"]
 			],
-			"gabbro_a_chrome"=>[
+			"gabbro_a_ferrou_i"=>[
 				"base"	=>["key"	=>"gabbro_a",		"name"	=>"Gab",		"hardness"	=>1.5],
-				"res"	=>["key"	=>"chrome",			"name"	=>"Cr"],
+				"res"	=>["key"	=>"ferrou_i",			"name"	=>"Cr"],
 				"variants"=>["large"]
 			],
-			"gabbro_b_chrome"=>[
+			"gabbro_b_ferrou_i"=>[
 				"base"	=>["key"	=>"gabbro_b",		"name"	=>"Gab",		"hardness"	=>1.5],
-				"res"	=>["key"	=>"chrome",			"name"	=>"Cr"],
+				"res"	=>["key"	=>"ferrou_i",			"name"	=>"Cr"],
 				"variants"=>["large"]
 			],
-			"gabbro_c_chrome"=>[
+			"gabbro_c_ferrou_i"=>[
 				"base"	=>["key"	=>"gabbro_c",		"name"	=>"Gab",		"hardness"	=>1.5],
-				"res"	=>["key"	=>"chrome",			"name"	=>"Cr"],
+				"res"	=>["key"	=>"ferrou_i",			"name"	=>"Cr"],
 				"variants"=>["large"]
 			],
 			
 			/* MANGANESE */
-			"granit_d_manganese"=>[
+			"granit_d_ferrou_j"=>[
 				"base"	=>["key"	=>"granit_d",	"name"	=>"Gra",		"hardness"	=>1.5],
-				"res"	=>["key"	=>"manganese",	"name"	=>"Mn"],
+				"res"	=>["key"	=>"ferrou_j",	"name"	=>"Mn"],
 				"variants"=>["large"]
 			],
-			"granit_e_manganese"=>[
+			"granit_e_ferrou_j"=>[
 				"base"	=>["key"	=>"granit_e",	"name"	=>"Gra",		"hardness"	=>1.5],
-				"res"	=>["key"	=>"manganese",	"name"	=>"Mn"],
+				"res"	=>["key"	=>"ferrou_j",	"name"	=>"Mn"],
 				"variants"=>["large"]
 			],
-			"granit_j_manganese"=>[
+			"granit_j_ferrou_j"=>[
 				"base"	=>["key"	=>"granit_j",	"name"	=>"Gra",		"hardness"	=>1.5],
-				"res"	=>["key"	=>"manganese",	"name"	=>"Mn"],
+				"res"	=>["key"	=>"ferrou_j",	"name"	=>"Mn"],
 				"variants"=>["large"]
 			],
-			"granit_k_manganese"=>[
+			"granit_k_ferrou_j"=>[
 				"base"	=>["key"	=>"granit_k",	"name"	=>"Gra",		"hardness"	=>1.5],
-				"res"	=>["key"	=>"manganese",	"name"	=>"Mn"],
+				"res"	=>["key"	=>"ferrou_j",	"name"	=>"Mn"],
 				"variants"=>["large"]
 			],
-			"granit_f_manganese"=>[
+			"granit_f_ferrou_j"=>[
 				"base"	=>["key"	=>"granit_f",	"name"	=>"Gra",		"hardness"	=>1.5],
-				"res"	=>["key"	=>"manganese",	"name"	=>"Mn"],
+				"res"	=>["key"	=>"ferrou_j",	"name"	=>"Mn"],
 				"variants"=>["large"]
 			],
-			"limestone_b_manganese"=>[
+			"limestone_b_ferrou_j"=>[
 				"base"	=>["key"	=>"limestone_b","name"	=>"Lim",		"hardness"	=>1.5],
-				"res"	=>["key"	=>"manganese",	"name"	=>"Mn"],
+				"res"	=>["key"	=>"ferrou_j",	"name"	=>"Mn"],
 				"variants"=>["large"]
 			],
-			"limestone_c_manganese"=>[
+			"limestone_c_ferrou_j"=>[
 				"base"	=>["key"	=>"limestone_c","name"	=>"Lim",		"hardness"	=>1.5],
-				"res"	=>["key"	=>"manganese",	"name"	=>"Mn"],
+				"res"	=>["key"	=>"ferrou_j",	"name"	=>"Mn"],
 				"variants"=>["large"]
 			],
-			"limestone_d_manganese"=>[
+			"limestone_d_ferrou_j"=>[
 				"base"	=>["key"	=>"limestone_d","name"	=>"Lim",		"hardness"	=>1.5],
-				"res"	=>["key"	=>"manganese",	"name"	=>"Mn"],
+				"res"	=>["key"	=>"ferrou_j",	"name"	=>"Mn"],
 				"variants"=>["large"]
 			],
 			
 			/* WOLFRAMIUM */
-			"granit_c_wolframium"=>[
+			"granit_c_ferrou_k"=>[
 				"base"	=>["key"	=>"granit_c",		"name"	=>"Gra",		"hardness"	=>1.5],
-				"res"	=>["key"	=>"wolframium",		"name"	=>"W"],
+				"res"	=>["key"	=>"ferrou_k",		"name"	=>"W"],
 				"variants"=>["large"]
 			],
-			"granit_d_wolframium"=>[
+			"granit_d_ferrou_k"=>[
 				"base"	=>["key"	=>"granit_d",		"name"	=>"Gra",		"hardness"	=>1.5],
-				"res"	=>["key"	=>"wolframium",		"name"	=>"W"],
+				"res"	=>["key"	=>"ferrou_k",		"name"	=>"W"],
 				"variants"=>["large"]
 			],
-			"granit_e_wolframium"=>[
+			"granit_e_ferrou_k"=>[
 				"base"	=>["key"	=>"granit_e",		"name"	=>"Gra",		"hardness"	=>1.5],
-				"res"	=>["key"	=>"wolframium",		"name"	=>"W"],
+				"res"	=>["key"	=>"ferrou_k",		"name"	=>"W"],
 				"variants"=>["large"]
 			],
-			"granit_f_wolframium"=>[
+			"granit_f_ferrou_k"=>[
 				"base"	=>["key"	=>"granit_f",		"name"	=>"Gra",		"hardness"	=>1.5],
-				"res"	=>["key"	=>"wolframium",		"name"	=>"W"],
+				"res"	=>["key"	=>"ferrou_k",		"name"	=>"W"],
 				"variants"=>["large"]
 			],
-			"granit_h_wolframium"=>[
+			"granit_h_ferrou_k"=>[
 				"base"	=>["key"	=>"granit_h",		"name"	=>"Gra",		"hardness"	=>1.5],
-				"res"	=>["key"	=>"wolframium",		"name"	=>"W"],
+				"res"	=>["key"	=>"ferrou_k",		"name"	=>"W"],
 				"variants"=>["large"]
 			],
-			"granit_j_wolframium"=>[
+			"granit_j_ferrou_k"=>[
 				"base"	=>["key"	=>"granit_j",		"name"	=>"Gra",		"hardness"	=>1.5],
-				"res"	=>["key"	=>"wolframium",		"name"	=>"W"],
+				"res"	=>["key"	=>"ferrou_k",		"name"	=>"W"],
 				"variants"=>["large"]
 			],
-			"quartzites_b_wolframium"=>[
+			"quartzites_b_ferrou_k"=>[
 				"base"	=>["key"	=>"quartzites_b",	"name"	=>"Qua",		"hardness"	=>1.5],
-				"res"	=>["key"	=>"wolframium",		"name"	=>"W"],
+				"res"	=>["key"	=>"ferrou_k",		"name"	=>"W"],
 				"variants"=>["large"]
 			],
-			"quartzites_c_wolframium"=>[
+			"quartzites_c_ferrou_k"=>[
 				"base"	=>["key"	=>"quartzites_c",	"name"	=>"Qua",		"hardness"	=>1.5],
-				"res"	=>["key"	=>"wolframium",		"name"	=>"W"],
+				"res"	=>["key"	=>"ferrou_k",		"name"	=>"W"],
 				"variants"=>["large"]
 			],
-			"quartzites_d_wolframium"=>[
+			"quartzites_d_ferrou_k"=>[
 				"base"	=>["key"	=>"quartzites_d",	"name"	=>"Qua",		"hardness"	=>1.5],
-				"res"	=>["key"	=>"wolframium",		"name"	=>"W"],
+				"res"	=>["key"	=>"ferrou_k",		"name"	=>"W"],
 				"variants"=>["large"]
 			],
-			"quartzites_f_wolframium"=>[
+			"quartzites_f_ferrou_k"=>[
 				"base"	=>["key"	=>"quartzites_f",	"name"	=>"Qua",		"hardness"	=>1.5],
-				"res"	=>["key"	=>"wolframium",		"name"	=>"W"],
+				"res"	=>["key"	=>"ferrou_k",		"name"	=>"W"],
 				"variants"=>["large"]
 			],
-			"diorite_c_wolframium"=>[
+			"diorite_c_ferrou_k"=>[
 				"base"	=>["key"	=>"diorite_c",		"name"	=>"Dio",		"hardness"	=>1.5],
-				"res"	=>["key"	=>"wolframium",		"name"	=>"W"],
+				"res"	=>["key"	=>"ferrou_k",		"name"	=>"W"],
 				"variants"=>["large"]
 			],
-			"diorite_d_wolframium"=>[
+			"diorite_d_ferrou_k"=>[
 				"base"	=>["key"	=>"diorite_d",		"name"	=>"Dio",		"hardness"	=>1.5],
-				"res"	=>["key"	=>"wolframium",		"name"	=>"W"],
+				"res"	=>["key"	=>"ferrou_k",		"name"	=>"W"],
 				"variants"=>["large"]
 			],
-			"limestone_d_wolframium"=>[
+			"limestone_d_ferrou_k"=>[
 				"base"	=>["key"	=>"limestone_d",	"name"	=>"Lim",		"hardness"	=>1.5],
-				"res"	=>["key"	=>"wolframium",		"name"	=>"W"],
+				"res"	=>["key"	=>"ferrou_k",		"name"	=>"W"],
 				"variants"=>["large"]
 			],
 			
 			/* ALUMINUM */
-			"clay_e_aluminum"=>[
+			"clay_e_ferrou_l"=>[
 				"base"	=>["key"	=>"clay_e",		"name"	=>"Cla",		"hardness"	=>1.5],
-				"res"	=>["key"	=>"aluminum",	"name"	=>"Al"],
+				"res"	=>["key"	=>"ferrou_l",	"name"	=>"Al"],
 				"variants"=>["large"]
 			],
-			"clay_d_aluminum"=>[
+			"clay_d_ferrou_l"=>[
 				"base"	=>["key"	=>"clay_d",		"name"	=>"Cla",		"hardness"	=>1.5],
-				"res"	=>["key"	=>"aluminum",	"name"	=>"Al"],
+				"res"	=>["key"	=>"ferrou_l",	"name"	=>"Al"],
 				"variants"=>["large"]
 			],
-			"clay_g_aluminum"=>[
+			"clay_g_ferrou_l"=>[
 				"base"	=>["key"	=>"clay_g",		"name"	=>"Cla",		"hardness"	=>1.5],
-				"res"	=>["key"	=>"aluminum",	"name"	=>"Al"],
+				"res"	=>["key"	=>"ferrou_l",	"name"	=>"Al"],
 				"variants"=>["large"]
 			],
-			"limestone_a_aluminum"=>[
+			"limestone_a_ferrou_l"=>[
 				"base"	=>["key"	=>"limestone_a","name"	=>"Lim",		"hardness"	=>1.5],
-				"res"	=>["key"	=>"aluminum",	"name"	=>"Al"],
+				"res"	=>["key"	=>"ferrou_l",	"name"	=>"Al"],
 				"variants"=>["large"]
 			],
-			"limestone_b_aluminum"=>[
+			"limestone_b_ferrou_l"=>[
 				"base"	=>["key"	=>"limestone_b","name"	=>"Lim",		"hardness"	=>1.5],
-				"res"	=>["key"	=>"aluminum",	"name"	=>"Al"],
+				"res"	=>["key"	=>"ferrou_l",	"name"	=>"Al"],
 				"variants"=>["large"]
 			],
-			"limestone_c_aluminum"=>[
+			"limestone_c_ferrou_l"=>[
 				"base"	=>["key"	=>"limestone_c","name"	=>"Lim",		"hardness"	=>1.5],
-				"res"	=>["key"	=>"aluminum",	"name"	=>"Al"],
+				"res"	=>["key"	=>"ferrou_l",	"name"	=>"Al"],
 				"variants"=>["medium","large"]
 			],
-			"limestone_d_aluminum"=>[
+			"limestone_d_ferrou_l"=>[
 				"base"	=>["key"	=>"limestone_d","name"	=>"Lim",		"hardness"	=>1.5],
-				"res"	=>["key"	=>"aluminum",	"name"	=>"Al"],
+				"res"	=>["key"	=>"ferrou_l",	"name"	=>"Al"],
 				"variants"=>["large"]
 			],
 			
-			"gabbro_a_cobalt"=>[
+			"gabbro_a_ferrou_m"=>[
 				"base"	=>["key"	=>"gabbro_a",		"name"	=>"Gab",		"hardness"	=>1.5],
-				"res"	=>["key"	=>"cobalt",			"name"	=>"Co"],
+				"res"	=>["key"	=>"ferrou_m",			"name"	=>"Co"],
 				"variants"=>["large"]
 			],
-			"gabbro_b_cobalt"=>[
+			"gabbro_b_ferrou_m"=>[
 				"base"	=>["key"	=>"gabbro_b",		"name"	=>"Gab",		"hardness"	=>1.5],
-				"res"	=>["key"	=>"cobalt",			"name"	=>"Co"],
+				"res"	=>["key"	=>"ferrou_m",			"name"	=>"Co"],
 				"variants"=>["large"]
 			],
-			"gabbro_c_cobalt"=>[
+			"gabbro_c_ferrou_m"=>[
 				"base"	=>["key"	=>"gabbro_c",		"name"	=>"Gab",		"hardness"	=>1.5],
-				"res"	=>["key"	=>"cobalt",			"name"	=>"Co"],
+				"res"	=>["key"	=>"ferrou_m",			"name"	=>"Co"],
 				"variants"=>["large"]
 			],
-			"basalt_c_cobalt"=>[
+			"basalt_c_ferrou_m"=>[
 				"base"	=>["key"	=>"basalt_c_s",		"name"	=>"Bas",		"hardness"	=>1.5],
-				"res"	=>["key"	=>"cobalt",			"name"	=>"Co"],
+				"res"	=>["key"	=>"ferrou_m",			"name"	=>"Co"],
 				"variants"=>["large"]
 			],
 			
 			/* MERCURY */
-			"basalt_c_mercury"=>[
+			"basalt_c_ferrou_n"=>[
 				"base"	=>["key"	=>"basalt_c_s",	"name"	=>"Bas",		"hardness"	=>1.5],
-				"res"	=>["key"	=>"mercury",	"name"	=>"Hg"],
+				"res"	=>["key"	=>"ferrou_n",	"name"	=>"Hg"],
 				"variants"=>["large"]
 			],
-			"basalt_d_mercury"=>[
+			"basalt_d_ferrou_n"=>[
 				"base"	=>["key"	=>"basalt_d_s",	"name"	=>"Bas",		"hardness"	=>1.5],
-				"res"	=>["key"	=>"mercury",	"name"	=>"Hg"],
+				"res"	=>["key"	=>"ferrou_n",	"name"	=>"Hg"],
 				"variants"=>["large"]
 			],
-			"andesite_b_mercury"=>[
+			"andesite_b_ferrou_n"=>[
 				"base"	=>["key"	=>"andesite_b",	"name"	=>"And",		"hardness"	=>1.5],
-				"res"	=>["key"	=>"mercury",	"name"	=>"Hg"],
+				"res"	=>["key"	=>"ferrou_n",	"name"	=>"Hg"],
 				"variants"=>["large"]
 			],
-			"andesite_c_mercury"=>[
+			"andesite_c_ferrou_n"=>[
 				"base"	=>["key"	=>"andesite_c",	"name"	=>"And",		"hardness"	=>1.5],
-				"res"	=>["key"	=>"mercury",	"name"	=>"Hg"],
+				"res"	=>["key"	=>"ferrou_n",	"name"	=>"Hg"],
 				"variants"=>["large"]
 			],
-			"andesite_d_mercury"=>[
+			"andesite_d_ferrou_n"=>[
 				"base"	=>["key"	=>"andesite_d",	"name"	=>"And",		"hardness"	=>1.5],
-				"res"	=>["key"	=>"mercury",	"name"	=>"Hg"],
+				"res"	=>["key"	=>"ferrou_n",	"name"	=>"Hg"],
 				"variants"=>["large"]
 			],
-			"tuff_c_mercury"=>[
+			"tuff_c_ferrou_n"=>[
 				"base"	=>["key"	=>"tuff_c",		"name"	=>"Tuf",		"hardness"	=>1.5],
-				"res"	=>["key"	=>"mercury",	"name"	=>"Hg"],
+				"res"	=>["key"	=>"ferrou_n",	"name"	=>"Hg"],
 				"variants"=>["large"]
 			],
-			"tuff_d_mercury"=>[
+			"tuff_d_ferrou_n"=>[
 				"base"	=>["key"	=>"tuff_d",		"name"	=>"Tuf",		"hardness"	=>1.5],
-				"res"	=>["key"	=>"mercury",	"name"	=>"Hg"],
+				"res"	=>["key"	=>"ferrou_n",	"name"	=>"Hg"],
 				"variants"=>["large"]
 			],
-			"tuff_e_mercury"=>[
+			"tuff_e_ferrou_n"=>[
 				"base"	=>["key"	=>"tuff_e",		"name"	=>"Tuf",		"hardness"	=>1.5],
-				"res"	=>["key"	=>"mercury",	"name"	=>"Hg"],
+				"res"	=>["key"	=>"ferrou_n",	"name"	=>"Hg"],
 				"variants"=>["large"]
 			],
-			"limestone_d_mercury"=>[
+			"limestone_d_ferrou_n"=>[
 				"base"	=>["key"	=>"limestone_d","name"	=>"Lim",		"hardness"	=>1.5],
-				"res"	=>["key"	=>"mercury",	"name"	=>"Hg"],
+				"res"	=>["key"	=>"ferrou_n",	"name"	=>"Hg"],
 				"variants"=>["large"]
 			],
 			
 			/* ORE */
-			"ferrum_aurum"=>[
-				"base"	=>["key"	=>"ferrum",		"name"	=>"Fe",		"hardness"	=>1.5],
-				"res"	=>["key"	=>"aurum",		"name"	=>"Au"],
+			"ferrou_f_ferrou_b"=>[
+				"base"	=>["key"	=>"ferrou_f",		"name"	=>"Fe",		"hardness"	=>1.5],
+				"res"	=>["key"	=>"ferrou_b",		"name"	=>"Feb"],
 				"variants"=>["medium","large"]
 			],
-			"ferrum_nickel"=>[
-				"base"	=>["key"	=>"ferrum",		"name"	=>"Fe",		"hardness"	=>1.5],
-				"res"	=>["key"	=>"nickel",		"name"	=>"Ni"],
+			"ferrou_f_ferrou_h"=>[
+				"base"	=>["key"	=>"ferrou_f",		"name"	=>"Fe",		"hardness"	=>1.5],
+				"res"	=>["key"	=>"ferrou_h",		"name"	=>"Ni"],
 				"variants"=>["large"]
 			],
-			"ferrum_cobalt"=>[
-				"base"	=>["key"	=>"ferrum",		"name"	=>"Fe",		"hardness"	=>1.5],
-				"res"	=>["key"	=>"cobalt",		"name"	=>"Co"],
+			"ferrou_f_ferrou_m"=>[
+				"base"	=>["key"	=>"ferrou_f",		"name"	=>"Fe",		"hardness"	=>1.5],
+				"res"	=>["key"	=>"ferrou_m",		"name"	=>"Co"],
 				"variants"=>["large"]
 			],
-			"cuprum_aurum"=>[
-				"base"	=>["key"	=>"cuprum",		"name"	=>"Cu",		"hardness"	=>1.5],
-				"res"	=>["key"	=>"aurum",		"name"	=>"Au"],
+			"ferrou_a_ferrou_b"=>[
+				"base"	=>["key"	=>"ferrou_a",		"name"	=>"Fea",		"hardness"	=>1.5],
+				"res"	=>["key"	=>"ferrou_b",		"name"	=>"Feb"],
 				"variants"=>["medium","large"]
 			],
-			"cuprum_silver"=>[
-				"base"	=>["key"	=>"cuprum",		"name"	=>"Cu",		"hardness"	=>1.5],
-				"res"	=>["key"	=>"silver",		"name"	=>"Si"],
+			"ferrou_a_ferrou_c"=>[
+				"base"	=>["key"	=>"ferrou_a",		"name"	=>"Fea",		"hardness"	=>1.5],
+				"res"	=>["key"	=>"ferrou_c",		"name"	=>"Fec"],
 				"variants"=>["medium","large"]
 			],
-			"plumbum_silver"=>[
-				"base"	=>["key"	=>"plumbum",	"name"	=>"Pb",		"hardness"	=>1.5],
-				"res"	=>["key"	=>"silver",		"name"	=>"Si"],
+			"ferrou_e_ferrou_c"=>[
+				"base"	=>["key"	=>"ferrou_e",	"name"	=>"Pb",		"hardness"	=>1.5],
+				"res"	=>["key"	=>"ferrou_c",		"name"	=>"Fec"],
 				"variants"=>["medium","large"]
 			],
-			"plumbum_zinc"=>[
-				"base"	=>["key"	=>"plumbum",	"name"	=>"Pb",		"hardness"	=>1.5],
-				"res"	=>["key"	=>"zinc",		"name"	=>"Zn"],
+			"ferrou_e_ferrou_g"=>[
+				"base"	=>["key"	=>"ferrou_e",	"name"	=>"Pb",		"hardness"	=>1.5],
+				"res"	=>["key"	=>"ferrou_g",		"name"	=>"Zn"],
 				"variants"=>["large"]
 			],
-			"zinc_plumbum"=>[
-				"base"	=>["key"	=>"zinc",		"name"	=>"Zn",		"hardness"	=>1.5],
-				"res"	=>["key"	=>"plumbum",	"name"	=>"Pb"],
+			"ferrou_g_ferrou_e"=>[
+				"base"	=>["key"	=>"ferrou_g",		"name"	=>"Zn",		"hardness"	=>1.5],
+				"res"	=>["key"	=>"ferrou_e",	"name"	=>"Pb"],
 				"variants"=>["large"]
 			],
-			"zinc_silver"=>[
-				"base"	=>["key"	=>"zinc",		"name"	=>"Zn",		"hardness"	=>1.5],
-				"res"	=>["key"	=>"silver",		"name"	=>"Si"],
+			"ferrou_g_ferrou_c"=>[
+				"base"	=>["key"	=>"ferrou_g",		"name"	=>"Zn",		"hardness"	=>1.5],
+				"res"	=>["key"	=>"ferrou_c",		"name"	=>"Fec"],
 				"variants"=>["medium","large"]
 			],
 			
 			/* JEWEL */
-			"cuprum_malachite"=>[
-				"base"	=>["key"	=>"cuprum",			"name"	=>"Cu",		"hardness"	=>1.5],
+			"ferrou_a_malachite"=>[
+				"base"	=>["key"	=>"ferrou_a",			"name"	=>"Fea",		"hardness"	=>1.5],
 				"res"	=>["key"	=>"malachite",		"name"	=>"Mal"],
 				"variants"=>["medium"]
 			],
-			"cuprum_chalcopyrite"=>[
-				"base"	=>["key"	=>"cuprum",			"name"	=>"Cu",		"hardness"	=>1.5],
+			"ferrou_a_chalcopyrite"=>[
+				"base"	=>["key"	=>"ferrou_a",			"name"	=>"Fea",		"hardness"	=>1.5],
 				"res"	=>["key"	=>"chalcopyrite",	"name"	=>"Cha"],
 				"variants"=>["medium"]
 			],
-			"cuprum_azurite"=>[
-				"base"	=>["key"	=>"cuprum",			"name"	=>"Cu",		"hardness"	=>1.5],
+			"ferrou_a_azurite"=>[
+				"base"	=>["key"	=>"ferrou_a",			"name"	=>"Fea",		"hardness"	=>1.5],
 				"res"	=>["key"	=>"azurite",		"name"	=>"Azu"],
 				"variants"=>["medium"]
 			],
-			"cuprum_chrysocolla"=>[
-				"base"	=>["key"	=>"cuprum",			"name"	=>"Cu",		"hardness"	=>1.5],
+			"ferrou_a_chrysocolla"=>[
+				"base"	=>["key"	=>"ferrou_a",			"name"	=>"Fea",		"hardness"	=>1.5],
 				"res"	=>["key"	=>"chrysocolla",	"name"	=>"Chr"],
 				"variants"=>["medium"]
 			],
-			"cuprum_bornite"=>[
-				"base"	=>["key"	=>"cuprum",			"name"	=>"Cu",		"hardness"	=>1.5],
+			"ferrou_a_bornite"=>[
+				"base"	=>["key"	=>"ferrou_a",			"name"	=>"Fea",		"hardness"	=>1.5],
 				"res"	=>["key"	=>"bornite",		"name"	=>"Bor"],
 				"variants"=>["medium"]
 			],
 			
-			"plumbum_galena"=>[
-				"base"	=>["key"	=>"plumbum",		"name"	=>"Pb",		"hardness"	=>1.5],
+			"ferrou_e_galena"=>[
+				"base"	=>["key"	=>"ferrou_e",		"name"	=>"Pb",		"hardness"	=>1.5],
 				"res"	=>["key"	=>"galena",			"name"	=>"Gal"],
 				"variants"=>["medium"]
 			],
-			"ferrum_chalcopyrite"=>[
-				"base"	=>["key"	=>"ferrum",			"name"	=>"Fe",		"hardness"	=>1.5],
+			"ferrou_f_chalcopyrite"=>[
+				"base"	=>["key"	=>"ferrou_f",			"name"	=>"Fe",		"hardness"	=>1.5],
 				"res"	=>["key"	=>"chalcopyrite",	"name"	=>"Cha"],
 				"variants"=>["medium"]
 			],
-			"ferrum_bornite"=>[
-				"base"	=>["key"	=>"ferrum",			"name"	=>"Fe",		"hardness"	=>1.5],
+			"ferrou_f_bornite"=>[
+				"base"	=>["key"	=>"ferrou_f",			"name"	=>"Fe",		"hardness"	=>1.5],
 				"res"	=>["key"	=>"bornite",		"name"	=>"Bor"],
 				"variants"=>["medium"]
 			],
-			"ferrum_hematite"=>[
-				"base"	=>["key"	=>"ferrum",			"name"	=>"Fe",		"hardness"	=>1.5],
+			"ferrou_f_hematite"=>[
+				"base"	=>["key"	=>"ferrou_f",			"name"	=>"Fe",		"hardness"	=>1.5],
 				"res"	=>["key"	=>"hematite",		"name"	=>"Hem"],
 				"variants"=>["medium"]
 			],
-			"ferrum_limonite"=>[
-				"base"	=>["key"	=>"ferrum",			"name"	=>"Fe",		"hardness"	=>1.5],
+			"ferrou_f_limonite"=>[
+				"base"	=>["key"	=>"ferrou_f",			"name"	=>"Fe",		"hardness"	=>1.5],
 				"res"	=>["key"	=>"limonite",		"name"	=>"Lim"],
 				"variants"=>["medium"]
 			],
-			"ferrum_magnetite"=>[
-				"base"	=>["key"	=>"ferrum",			"name"	=>"Fe",		"hardness"	=>1.5],
+			"ferrou_f_magnetite"=>[
+				"base"	=>["key"	=>"ferrou_f",			"name"	=>"Fe",		"hardness"	=>1.5],
 				"res"	=>["key"	=>"magnetite",		"name"	=>"Mag"],
 				"variants"=>["medium"]
 			],
 			
-			"zinc_sphalerite"=>[
-				"base"	=>["key"	=>"zinc",			"name"	=>"Zn",		"hardness"	=>1.5],
+			"ferrou_g_sphalerite"=>[
+				"base"	=>["key"	=>"ferrou_g",			"name"	=>"Zn",		"hardness"	=>1.5],
 				"res"	=>["key"	=>"sphalerite",		"name"	=>"Sph"],
 				"variants"=>["medium"]
 			],
 			
-			"nickel_pentlandite"=>[
-				"base"	=>["key"	=>"nickel",			"name"	=>"Ni",		"hardness"	=>1.5],
+			"ferrou_h_pentlandite"=>[
+				"base"	=>["key"	=>"ferrou_h",			"name"	=>"Ni",		"hardness"	=>1.5],
 				"res"	=>["key"	=>"pentlandite",	"name"	=>"Pen"],
 				"variants"=>["medium"]
 			],
 			
-			"chrome_chromite"=>[
-				"base"	=>["key"	=>"chrome",			"name"	=>"Cr",		"hardness"	=>1.5],
+			"ferrou_i_chromite"=>[
+				"base"	=>["key"	=>"ferrou_i",			"name"	=>"Cr",		"hardness"	=>1.5],
 				"res"	=>["key"	=>"chromite",		"name"	=>"Chr"],
 				"variants"=>["medium"]
 			],
 			
-			"wolframium_wolframite"=>[
-				"base"	=>["key"	=>"wolframium",		"name"	=>"W",		"hardness"	=>1.5],
+			"ferrou_k_wolframite"=>[
+				"base"	=>["key"	=>"ferrou_k",		"name"	=>"W",		"hardness"	=>1.5],
 				"res"	=>["key"	=>"wolframite",		"name"	=>"Wol"],
 				"variants"=>["medium"]
 			],
-			"wolframium_scheelite"=>[
-				"base"	=>["key"	=>"wolframium",		"name"	=>"W",		"hardness"	=>1.5],
+			"ferrou_k_scheelite"=>[
+				"base"	=>["key"	=>"ferrou_k",		"name"	=>"W",		"hardness"	=>1.5],
 				"res"	=>["key"	=>"scheelite",		"name"	=>"Sch"],
 				"variants"=>["medium"]
 			],
 			
-			"cobalt_cobaltite"=>[
-				"base"	=>["key"	=>"cobalt",			"name"	=>"Co",		"hardness"	=>1.5],
-				"res"	=>["key"	=>"cobaltite",		"name"	=>"Cob"],
+			"ferrou_m_ferrou_mite"=>[
+				"base"	=>["key"	=>"ferrou_m",			"name"	=>"Co",		"hardness"	=>1.5],
+				"res"	=>["key"	=>"ferrou_mite",		"name"	=>"Cob"],
 				"variants"=>["medium"]
 			],
 			
-			"mercury_cinnabar"=>[
-				"base"	=>["key"	=>"mercury",		"name"	=>"Hg",		"hardness"	=>1.5],
+			"ferrou_n_cinnabar"=>[
+				"base"	=>["key"	=>"ferrou_n",		"name"	=>"Hg",		"hardness"	=>1.5],
 				"res"	=>["key"	=>"cinnabar",		"name"	=>"Cob"],
 				"variants"=>["medium"]
 			],

@@ -38,22 +38,22 @@ final class BlockCatalog{
 		"jade"=>"MINERALS",
 
 		// Чёрные и цветные металлы
-		"cuprum"=>"OREFERROUS",
-		"stannum"=>"OREFERROUS",
-		"plumbum"=>"OREFERROUS",
-		"ferrum"=>"OREFERROUS",
-		"zinc"=>"OREFERROUS",
-		"chrome"=>"OREFERROUS",
-		"manganese"=>"OREFERROUS",
-		"wolframium"=>"OREFERROUS",
-		"aluminum"=>"OREFERROUS",
-		"cobalt"=>"OREFERROUS",
+		"ferrou_a"=>"OREFERROUS",
+		"ferrou_d"=>"OREFERROUS",
+		"ferrou_e"=>"OREFERROUS",
+		"ferrou_f"=>"OREFERROUS",
+		"ferrou_g"=>"OREFERROUS",
+		"ferrou_i"=>"OREFERROUS",
+		"ferrou_j"=>"OREFERROUS",
+		"ferrou_k"=>"OREFERROUS",
+		"ferrou_l"=>"OREFERROUS",
+		"ferrou_m"=>"OREFERROUS",
 
 		// Благородные металлы
-		"aurum"=>"OREPRECIOUS",
-		"silver"=>"OREPRECIOUS",
-		"nickel"=>"OREPRECIOUS",
-		"mercury"=>"OREPRECIOUS"
+		"ferrou_b"=>"OREPRECIOUS",
+		"ferrou_c"=>"OREPRECIOUS",
+		"ferrou_h"=>"OREPRECIOUS",
+		"ferrou_n"=>"OREPRECIOUS"
 	];
 
     public static function register(string $identifier,array $data): void{

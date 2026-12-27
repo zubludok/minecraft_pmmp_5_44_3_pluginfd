@@ -38,20 +38,18 @@ final class ConfiguredResourceBlock extends Block implements BlockComponents,Blo
 
     public const STATE="pluginfd:state";
 
-    private const ALLOWED_STATES=[0,1,2,3,4,5,6];
+    private const ALLOWED_STATES=[0,1,2];
 
     private int $state=0;
     private bool $gravity=false;
     private float $resourceSize;
     private string $baseMaterialKey;
 
+    // 1 — осталась верхняя половина (bb).
+    // 2 — осталась нижняя половина (ba).
     private const BONES=[
-		1=>"bb",
-		2=>"ba",
-		3=>"bd",
-		4=>"bc",
-		5=>"bf",
-		6=>"be"
+        1=>"bb",
+        2=>"ba"
     ];
 
     private const RESOURCE_BONE="res";
@@ -86,9 +84,9 @@ final class ConfiguredResourceBlock extends Block implements BlockComponents,Blo
         $this->initPermutations();
     }
 
-	protected function describeBlockOnlyState(RuntimeDataDescriber $w): void{
-		$w->boundedIntAuto(0,6,$this->state);
-	}
+    protected function describeBlockOnlyState(RuntimeDataDescriber $w): void{
+        $w->boundedIntAuto(0,2,$this->state);
+    }
 
     public function hasGravity(): bool{
         return $this->gravity;
@@ -154,7 +152,7 @@ final class ConfiguredResourceBlock extends Block implements BlockComponents,Blo
     }
 
     public function deserializeState(BlockStateReader $in): void{
-        $state=$in->readBoundedInt(self::STATE,0,6);
+        $state=$in->readBoundedInt(self::STATE,0,2);
 
         if(!in_array($state,self::ALLOWED_STATES,true)){
             throw new \UnexpectedValueException("Invalid resource state: ".$state);
@@ -164,18 +162,20 @@ final class ConfiguredResourceBlock extends Block implements BlockComponents,Blo
         $this->collisionBoxes=null;
     }
 
-	private static function getShape(int $state): array{
-		return match($state){
-			0=>[0,0,0,1,1,1],
-			1=>[0,0.5,0,1,1,1],
-			2=>[0,0,0,1,0.5,1],
-			3=>[0,0,0,1,1,0.5],
-			4=>[0,0,0.5,1,1,1],
-			5=>[0,0,0,0.5,1,1],
-			6=>[0.5,0,0,1,1,1],
-			default=>throw new \InvalidArgumentException("Unknown resource state: ".$state)
-		};
-	}
+    private static function getShape(int $state): array{
+        return match($state){
+            // Целый блок.
+            0=>[0,0,0,1,1,1],
+
+            // Осталась верхняя половина.
+            1=>[0,0.5,0,1,1,1],
+
+            // Осталась нижняя половина.
+            2=>[0,0,0,1,0.5,1],
+
+            default=>throw new \InvalidArgumentException("Unknown resource state: ".$state)
+        };
+    }
 
     protected function recalculateCollisionBoxes(): array{
         [$minX,$minY,$minZ,$maxX,$maxY,$maxZ]=self::getShape($this->state);
