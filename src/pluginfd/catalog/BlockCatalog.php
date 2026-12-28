@@ -28,32 +28,13 @@ final class BlockCatalog{
 		"quartzites"=>"QUARTZITES",
 
 		// Минералы
-		"mineral_a"=>"MINERALS",
-		"mineral_b"=>"MINERALS",
-		"mineral_c"=>"MINERALS",
-		"mineral_d"=>"MINERALS",
-		"mineral_e"=>"MINERALS",
-		"mineral_f"=>"MINERALS",
-		"mineral_g"=>"MINERALS",
-		"mineral_h"=>"MINERALS",
+		"mineral"=>"MINERALS",
 
 		// Чёрные и цветные металлы
-		"ferrou_a"=>"OREFERROUS",
-		"ferrou_d"=>"OREFERROUS",
-		"ferrou_e"=>"OREFERROUS",
-		"ferrou_f"=>"OREFERROUS",
-		"ferrou_g"=>"OREFERROUS",
-		"ferrou_i"=>"OREFERROUS",
-		"ferrou_j"=>"OREFERROUS",
-		"ferrou_k"=>"OREFERROUS",
-		"ferrou_l"=>"OREFERROUS",
-		"ferrou_m"=>"OREFERROUS",
+		"ferrou"=>"OREFERROUS",
 
 		// Благородные металлы
-		"ferrou_b"=>"OREPRECIOUS",
-		"ferrou_c"=>"OREPRECIOUS",
-		"ferrou_h"=>"OREPRECIOUS",
-		"ferrou_n"=>"OREPRECIOUS"
+		"ferrou"=>"OREPRECIOUS"
 	];
 
     public static function register(string $identifier,array $data): void{
