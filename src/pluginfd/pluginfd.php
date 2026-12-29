@@ -172,13 +172,13 @@ class pluginfd extends PluginBase{
 			"granit_k"		=>["name"=>"Granit_k",	"hardness"=>0.2],
 			
 			"gneiss_a"		=>["name"=>"Gneiss_a",	"hardness"=>0.2],
-			"gneissb"		=>["name"=>"Gneissb",	"hardness"=>0.2],
+			"gneiss_b"		=>["name"=>"Gneiss_b",	"hardness"=>0.2],
 			"gneiss_c"		=>["name"=>"Gneiss_c",	"hardness"=>0.2],
 			"gneiss_d"		=>["name"=>"Gneiss_d",	"hardness"=>0.2],
-			"gneisse"		=>["name"=>"Gneisse",	"hardness"=>0.2],
+			"gneiss_e"		=>["name"=>"Gneiss_e",	"hardness"=>0.2],
 			"gneiss_f"		=>["name"=>"Gneiss_f",	"hardness"=>0.2],
 			"gneiss_g"		=>["name"=>"Gneiss_g",	"hardness"=>0.2],
-			"gneissh"		=>["name"=>"Gneissh",	"hardness"=>0.2],
+			"gneiss_h"		=>["name"=>"Gneiss_h",	"hardness"=>0.2],
 			"gneiss_i"		=>["name"=>"Gneiss_i",	"hardness"=>0.2],
 			
 			"quartzites_a"	=>["name"=>"Quartzites_a",	"hardness"=>0.2],
@@ -255,8 +255,8 @@ class pluginfd extends PluginBase{
 			jewel_p	cobaltite
 			jewel_q	cinnabar */
 			
-			"tourbe_a"		=>["name"=>"Tourbe_a",	"hardness"=>0.2, "gravity"=>true],		// Сухой торф
-			"tourbeb"		=>["name"=>"Tourbeb",	"hardness"=>0.2, "gravity"=>true],		// Влажный орф
+			"peat_a"		=>["name"=>"Peat_a",	"hardness"=>0.2, "gravity"=>true],		// Сухой торф
+			"peat_b"		=>["name"=>"Peat_b",	"hardness"=>0.2, "gravity"=>true],		// Влажный орф
 			"petroleum"		=>["name"=>"Petroleum",	"hardness"=>0.2, "gravity"=>true],		// Нефть
 			"oil"			=>["name"=>"Oil",		"hardness"=>0.2, "gravity"=>true],		// Масло
 			"gas"			=>["name"=>"Gas",		"hardness"=>0.2, "gravity"=>true]		// Бензин
@@ -432,8 +432,8 @@ class pluginfd extends PluginBase{
 				"res"	=>["key"	=>"ferrou_b",		"name"	=>"Feb"],
 				"variants"=>["large"]
 			],
-			"gneissb_t_ferrou_b"=>[
-				"base"	=>["key"	=>"gneissb_t",		"name"	=>"Gne",		"hardness"	=>1.5],
+			"gneiss_b_t_ferrou_b"=>[
+				"base"	=>["key"	=>"gneiss_b_t",		"name"	=>"Gne",		"hardness"	=>1.5],
 				"res"	=>["key"	=>"ferrou_b",		"name"	=>"Feb"],
 				"variants"=>["large"]
 			],
@@ -447,8 +447,8 @@ class pluginfd extends PluginBase{
 				"res"	=>["key"	=>"ferrou_b",		"name"	=>"Feb"],
 				"variants"=>["large"]
 			],
-			"gneisse_t_ferrou_b"=>[
-				"base"	=>["key"	=>"gneisse_t",		"name"	=>"Gne",		"hardness"	=>1.5],
+			"gneiss_e_t_ferrou_b"=>[
+				"base"	=>["key"	=>"gneiss_e_t",		"name"	=>"Gne",		"hardness"	=>1.5],
 				"res"	=>["key"	=>"ferrou_b",		"name"	=>"Feb"],
 				"variants"=>["large"]
 			],
@@ -462,8 +462,8 @@ class pluginfd extends PluginBase{
 				"res"	=>["key"	=>"ferrou_b",		"name"	=>"Feb"],
 				"variants"=>["large"]
 			],
-			"gneissh_t_ferrou_b"=>[
-				"base"	=>["key"	=>"gneissh_t",		"name"	=>"Gne",		"hardness"	=>1.5],
+			"gneiss_h_t_ferrou_b"=>[
+				"base"	=>["key"	=>"gneiss_h_t",		"name"	=>"Gne",		"hardness"	=>1.5],
 				"res"	=>["key"	=>"ferrou_b",		"name"	=>"Feb"],
 				"variants"=>["large"]
 			],
@@ -820,8 +820,8 @@ class pluginfd extends PluginBase{
 				"res"	=>["key"	=>"ferrou_f",	"name"	=>"Fef"],
 				"variants"=>["large"]
 			],
-			"gneissb_t_ferrou_f"=>[
-				"base"	=>["key"	=>"gneissb_t",	"name"	=>"Gne",		"hardness"	=>1.5],
+			"gneiss_b_t_ferrou_f"=>[
+				"base"	=>["key"	=>"gneiss_b_t",	"name"	=>"Gne",		"hardness"	=>1.5],
 				"res"	=>["key"	=>"ferrou_f",	"name"	=>"Fef"],
 				"variants"=>["large"]
 			],
@@ -835,8 +835,8 @@ class pluginfd extends PluginBase{
 				"res"	=>["key"	=>"ferrou_f",	"name"	=>"Fef"],
 				"variants"=>["large"]
 			],
-			"gneisse_t_ferrou_f"=>[
-				"base"	=>["key"	=>"gneisse_t",	"name"	=>"Gne",		"hardness"	=>1.5],
+			"gneiss_e_t_ferrou_f"=>[
+				"base"	=>["key"	=>"gneiss_e_t",	"name"	=>"Gne",		"hardness"	=>1.5],
 				"res"	=>["key"	=>"ferrou_f",	"name"	=>"Fef"],
 				"variants"=>["large"]
 			],
@@ -850,8 +850,8 @@ class pluginfd extends PluginBase{
 				"res"	=>["key"	=>"ferrou_f",	"name"	=>"Fef"],
 				"variants"=>["large"]
 			],
-			"gneissh_t_ferrou_f"=>[
-				"base"	=>["key"	=>"gneissh_t",	"name"	=>"Gne",		"hardness"	=>1.5],
+			"gneiss_h_t_ferrou_f"=>[
+				"base"	=>["key"	=>"gneiss_h_t",	"name"	=>"Gne",		"hardness"	=>1.5],
 				"res"	=>["key"	=>"ferrou_f",	"name"	=>"Fef"],
 				"variants"=>["large"]
 			],
@@ -1621,13 +1621,13 @@ class pluginfd extends PluginBase{
 				"variants"=>["large"]
 			],
 			
-			"gneissb_t_mineral_h"=>[
-				"base"	=>["key"	=>"gneissb_t",		"name"	=>"Gne",	"hardness"	=>1.5],
+			"gneiss_b_t_mineral_h"=>[
+				"base"	=>["key"	=>"gneiss_b_t",		"name"	=>"Gne",	"hardness"	=>1.5],
 				"res"	=>["key"	=>"mineral_h",		"name"	=>"Mih"],
 				"variants"=>["medium"]
 			],
-			"gneisse_t_mineral_h"=>[
-				"base"	=>["key"	=>"gneisse_t",		"name"	=>"Gne",	"hardness"	=>1.5],
+			"gneiss_e_t_mineral_h"=>[
+				"base"	=>["key"	=>"gneiss_e_t",		"name"	=>"Gne",	"hardness"	=>1.5],
 				"res"	=>["key"	=>"mineral_h",		"name"	=>"Mih"],
 				"variants"=>["medium"]
 			],
@@ -1636,8 +1636,8 @@ class pluginfd extends PluginBase{
 				"res"	=>["key"	=>"mineral_h",		"name"	=>"Mih"],
 				"variants"=>["medium"]
 			],
-			"gneissh_t_mineral_h"=>[
-				"base"	=>["key"	=>"gneissh_t",		"name"	=>"Gne",	"hardness"	=>1.5],
+			"gneiss_h_t_mineral_h"=>[
+				"base"	=>["key"	=>"gneiss_h_t",		"name"	=>"Gne",	"hardness"	=>1.5],
 				"res"	=>["key"	=>"mineral_h",		"name"	=>"Mih"],
 				"variants"=>["medium"]
 			],

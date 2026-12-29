@@ -129,7 +129,18 @@ final class BlockMaterialCatalog{
 				new Material(Material::TARGET_WEST,"pluginfd:fvoid",RenderMethod::ALPHA_TEST)
 			];
 		}
-		if(in_array($column,["basalt","tourbe","gneissb","gneisse","gneissh"],true)){
+		if(in_array($column,["basalt"],true)){
+			return [
+				new Material(Material::TARGET_UP,"pluginfd:".$material."_t",RenderMethod::OPAQUE,TintMethod::NONE,1.0,true,true),
+				new Material(Material::TARGET_DOWN,"pluginfd:".$material."_t",RenderMethod::OPAQUE,TintMethod::NONE,1.0,true,true),
+				new Material(Material::TARGET_NORTH,"pluginfd:".$material."_s",RenderMethod::OPAQUE),
+				new Material(Material::TARGET_EAST,"pluginfd:".$material."_s",RenderMethod::OPAQUE),
+				new Material(Material::TARGET_SOUTH,"pluginfd:".$material."_s",RenderMethod::OPAQUE),
+				new Material(Material::TARGET_WEST,"pluginfd:".$material."_s",RenderMethod::OPAQUE)
+			];
+			
+		}
+		if(in_array($material,["gneiss_b","gneiss_e","gneiss_h","peat_a"],true)){
 			return [
 				new Material(Material::TARGET_UP,"pluginfd:".$material."_t",RenderMethod::OPAQUE,TintMethod::NONE,1.0,true,true),
 				new Material(Material::TARGET_DOWN,"pluginfd:".$material."_t",RenderMethod::OPAQUE,TintMethod::NONE,1.0,true,true),
