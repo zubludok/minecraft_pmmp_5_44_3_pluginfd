@@ -131,6 +131,11 @@ class pluginfd extends PluginBase{
 			"clay_h"		=>["name"=>"Clay_h",	"hardness"=>0.2],
 			"clay_i"		=>["name"=>"Clay_g",	"hardness"=>0.2],
 			
+			"pebble_a"		=>["name"=>"Pebble_a",	"hardness"=>0.2],
+			"pebble_b"		=>["name"=>"Pebble_b",	"hardness"=>0.2],
+			"pebble_c"		=>["name"=>"Pebble_c",	"hardness"=>0.2],
+			"pebble_d"		=>["name"=>"Pebble_d",	"hardness"=>0.2],
+			
 			"basalt_a"		=>["name"=>"Basalt_a",	"hardness"=>0.2],
 			"basalt_b"		=>["name"=>"Basalt_b",	"hardness"=>0.2],
 			"basalt_c"		=>["name"=>"Basalt_c",	"hardness"=>0.2],
@@ -202,7 +207,7 @@ class pluginfd extends PluginBase{
 			"mineral_b"		=>["name"=>"Mineral_b",	"hardness"=>0.2],	//jasper
 			"mineral_c"		=>["name"=>"Mineral_c",	"hardness"=>0.2],	//obsidian
 			"mineral_d"		=>["name"=>"Mineral_d",	"hardness"=>0.2],	//malachit
-			"mineral_e"		=>["name"=>"Mineral_e",	"hardness"=>0.2],	//ljewel_c
+			"mineral_e"		=>["name"=>"Mineral_e",	"hardness"=>0.2],	//lazurite
 			"mineral_f"		=>["name"=>"Mineral_f",	"hardness"=>0.2],	//turquoise
 			"mineral_g"		=>["name"=>"Mineral_g",	"hardness"=>0.2],	//sulfur
 			"mineral_h"		=>["name"=>"Mineral_h",	"hardness"=>0.2],	//jade
@@ -265,7 +270,10 @@ class pluginfd extends PluginBase{
 		$materials = [
 			"grass" 		=>["name"=>"Grass", 		"hardness"=>0.5,	"voxel"=>"layh"],
 			"dirt" 			=>["name"=>"Dirt", 			"hardness"=>0.5,	"voxel"=>"layh"],
-			"gravel" 		=>["name"=>"Gravel", 		"hardness"=>0.5, 	"gravity"=>true,	"voxel"=>"layh"],
+			"pebble_a" 		=>["name"=>"Pebble_a", 		"hardness"=>0.5, 	"gravity"=>true,	"voxel"=>"layh"],
+			"pebble_a" 		=>["name"=>"Pebble_a", 		"hardness"=>0.5, 	"gravity"=>true,	"voxel"=>"layh"],
+			"pebble_a" 		=>["name"=>"Pebble_a", 		"hardness"=>0.5, 	"gravity"=>true,	"voxel"=>"layh"],
+			"pebble_a" 		=>["name"=>"Pebble_a", 		"hardness"=>0.5, 	"gravity"=>true,	"voxel"=>"layh"],
 			
 			"sand_w" 		=>["name"=>"Sand_w", 		"hardness"=>0.5, 	"gravity"=>true,	"voxel"=>"layh"],
 			"sand_b" 		=>["name"=>"Sand_b", 		"hardness"=>0.5, 	"gravity"=>true,	"voxel"=>"layh"],

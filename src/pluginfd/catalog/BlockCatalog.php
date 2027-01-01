@@ -18,6 +18,7 @@ final class BlockCatalog{
 		"calcite"=>"CALCITE",
 		"sand"=>"SAND",
 		"gravel"=>"GRAVEL",
+		"pebble"=>"PEBBLE",
 		"clay"=>"CLAY",
 		"limestone"=>"LIMESTONE",
 		"dirt"=>"DIRT",

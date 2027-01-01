@@ -5,7 +5,7 @@ import shutil
 from pathlib import Path
 from datetime import datetime
 
-REPO="zubludok/minecraft_pmmp_5_44_3_pluginfd"
+REPO="zubludok/pluginfd"
 BRANCH="main"
 
 TARGET=Path(__file__).resolve().parent

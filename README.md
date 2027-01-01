@@ -5,7 +5,7 @@
 ░█░█░█▀▀░█░█░█▀▀░█▀▄░█▀█░░█░░█░█░█▀▄  
 ░▀▀▀░▀▀▀░▀░▀░▀▀▀░▀░▀░▀░▀░░▀░░▀▀▀░▀░▀  
   
-Данный плагин отвечает за регистрацию блоков для WorldGenerator: https://github.com/zubludok/minecraft_pmmp_5_44_3_worldgenerator  
+Данный плагин отвечает за регистрацию блоков для WorldGenerator: https://github.com/zubludok/worldgenerator  
 Реализованно:  
 - Регистрация стандартных блоков  
 - Регистрация нескольких типов воксельных блоков  
@@ -22,7 +22,7 @@
 	-- colum - блок состоящий из 4 костей и имеющий 16 вариантов (многовато для него). Выглядит как смещённая столбчатая вертикальная стуктура.  
 	Подходит для естественных образований в виде ячеек или колонн.  
 - Регистрация двух типов ресурсны блоков  
-	-- Ресурсный блок medium - состоит из 6 костей и ядра. А так же двух материалов, оболочка и ядро (res). При первом ударе, открывается ядро.  
+	-- Ресурсный блок medium - состоит из 2 костей и ядра. А так же двух материалов, оболочка и ядро (res). При первом ударе, открывается ядро.  
 	Позволяет использовать в качестве оболочки один материал, а для ядра другой, комбинируя не только природные блоки и ресурсы, но и ресурсы между собой.  
 	-- Ресурсный блок large - цельный блок, но состоит из двух материалов - основания и оболочки в виде вкраплений (используется метод ALPHA_TEST_SINGLE_SIDED).  
 	Позволяет использовать в качестве основания один материал, а для вкраплений другой, так же позволяет комбинировать ресурсы между собой.  
@@ -31,69 +31,46 @@
   
 Так же, данный плагин регестрирует предметы, которые в дальнейшем будут кнопками быстрого открытия разных меню.  
   
-Перечень природных блоков:  
-  
-Простые:  
-grass,stone,dirt,sand_w,sand_b,sand_o,gravel  
-  
-Глина:  
-clay_a,clay_b,clay_c,clay_d,clay_e,clay_f,clay_g,clay_h,clay_i  
-  
-Песчаник:  
-sandstone_a,sandstone_b,sandstone_c,sandstone_d  
-  
-Андезит:  
-andesite_a,andesite_b,andesite_c,andesite_d  
-  
-Базальт:  
-basalt_a,basalt_b,basalt_c,basalt_d,basalt_e  
-  
-Кальцит:  
-calcite_a,calcite_b,calcite_c,calcite_d,calcite_e,calcite_f  
-  
-Диорит:  
-diorite_a,diorite_b,diorite_c,diorite_d  
-  
-Гранит:  
-granit_a,granit_b,granit_c,granit_d,granit_e,granit_f,granit_g,granit_h,granit_i,granit_j,granit_k  
-  
-Гнейс:  
-gneiss_a,gneiss_b,gneiss_c,gneiss_d,gneiss_e,gneiss_f
-
-Известняк:  
-limestone_a,limestone_b,limestone_c,limestone_d  
-  
-Мрамор:  
-marble_a,marble_b,marble_c,marble_d,marble_e,marble_f  
-  
-Кварцит:  
-quartzites_a,quartzites_b,quartzites_c,quartzites_d,quartzites_e,quartzites_f,quartzites_g,quartzites_h,quartzites_i,quartzites_j,quartzites_k  
-  
-Сланец:  
-shales_a,shales_b,shales_c,shales_d,shales_e  
-  
-Туфф:  
-tuff_a,tuff_b,tuff_c,tuff_d,tuff_e  
-  
-Габбро:  
-gabbro_a,gabbro_b,gabbro_c  
-  
-Перечень ресурсов:  
-Медь (Ferrou_a),  
-Золото (Ferrou_b),  
-Серебро (Ferrou_c),  
-Олово (Stannum),  
-Свинец (Plumbum),  
-Железо (Ferrum),  
-Цинк (Zinc),  
-Никель (Nickel),  
-Хром (Chrome),  
-Марганец (Manganese),  
-Вольфрам (Wolframium),  
-Алюминий (Aluminum),  
-Кобальт (Cobalt),  
-Ртуть (Mercury)  
-  
-Каменный уголь (Coal_l),  
-Серый уголь (Coal_g),  
-Сера (mineral_gs)
+Перечень блоков:  
+grass, 
+dirt, 
+sand, 
+gravel, 
+глина (clay), 
+песчаник (sandstone), 
+андезит (andesite), 
+базальт (basalt), 
+кальцит (calcite),
+диорит (diorite),
+гранит (granit),
+гнейс (gneiss),
+известняк (limestone),
+мрамор (marble),
+кварцит (quartzites),
+сланец (shales),
+туфф (tuff),
+габбро (gabbro), 
+медь (cuprum),  
+золото (aurum),  
+серебро (silver),  
+олово (stannum),  
+свинец (plumbum),  
+железо (ferrum),  
+цинк (zinc),  
+никель (nickel),  
+хром (chrome),  
+марганец (manganese),  
+вольфрам (wolframium),  
+алюминий (aluminum),  
+кобальт (cobalt),  
+ртуть (mercury),
+уголь (coal),  
+сера (mineral),
+оникс (onyx),
+яшма (jasper),
+обсидиан (obsidian),
+малахит (malachit),
+лазурит (lazurite),
+юирюза (turquoise),
+сера (sulfur),
+нефрит (jade).
