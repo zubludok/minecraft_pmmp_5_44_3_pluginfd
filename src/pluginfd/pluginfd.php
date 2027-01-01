@@ -271,9 +271,9 @@ class pluginfd extends PluginBase{
 			"grass" 		=>["name"=>"Grass", 		"hardness"=>0.5,	"voxel"=>"layh"],
 			"dirt" 			=>["name"=>"Dirt", 			"hardness"=>0.5,	"voxel"=>"layh"],
 			"pebble_a" 		=>["name"=>"Pebble_a", 		"hardness"=>0.5, 	"gravity"=>true,	"voxel"=>"layh"],
-			"pebble_a" 		=>["name"=>"Pebble_a", 		"hardness"=>0.5, 	"gravity"=>true,	"voxel"=>"layh"],
-			"pebble_a" 		=>["name"=>"Pebble_a", 		"hardness"=>0.5, 	"gravity"=>true,	"voxel"=>"layh"],
-			"pebble_a" 		=>["name"=>"Pebble_a", 		"hardness"=>0.5, 	"gravity"=>true,	"voxel"=>"layh"],
+			"pebble_b" 		=>["name"=>"Pebble_b", 		"hardness"=>0.5, 	"gravity"=>true,	"voxel"=>"layh"],
+			"pebble_c" 		=>["name"=>"Pebble_c", 		"hardness"=>0.5, 	"gravity"=>true,	"voxel"=>"layh"],
+			"pebble_d" 		=>["name"=>"Pebble_d", 		"hardness"=>0.5, 	"gravity"=>true,	"voxel"=>"layh"],
 			
 			"sand_w" 		=>["name"=>"Sand_w", 		"hardness"=>0.5, 	"gravity"=>true,	"voxel"=>"layh"],
 			"sand_b" 		=>["name"=>"Sand_b", 		"hardness"=>0.5, 	"gravity"=>true,	"voxel"=>"layh"],
